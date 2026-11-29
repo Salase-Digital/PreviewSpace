@@ -123,15 +123,17 @@ Het kanaal voor dagelijkse teamcommunicatie wordt gezamenlijk afgesproken.
 
 ### 6.4 Kanbanbord
 
-We gebruiken de volgende voorgestelde kolommen:
+We gebruiken de volgende kolommen om de voortgang van taken bij te houden:
 
-- **Backlog:** ideeën en taken die nog moeten worden uitgewerkt.
-- **Todo:** taken die klaarstaan om opgepakt te worden.
-- **In progress:** taken waaraan wordt gewerkt.
-- **Review:** taken die gecontroleerd of getest moeten worden.
-- **Done:** taken die voldoen aan het afgesproken resultaat.
+- **Todo:** taken die nog moeten worden gestart.
+- **In Progress:** taken waaraan actief wordt gewerkt.
+- **Needs Help:** taken waarbij hulp nodig is. De verantwoordelijke beschrijft bij de taak wat vastloopt en welke hulp nodig is.
+- **In Review:** taken waarvan de uitvoering klaar is en die door een ander groepslid moeten worden gecontroleerd.
+- **Done:** taken die zijn gecontroleerd en voldoen aan het afgesproken resultaat.
 
-Een taak is afgerond wanneer het afgesproken resultaat is bereikt, door een ander groepslid is beoordeeld en waar nodig is gedocumenteerd.
+Iedere taak heeft een verantwoordelijke. Wanneer een taak naar **Needs Help** gaat, blijft deze persoon verantwoordelijk. Zodra het probleem is opgelost, gaat de taak terug naar **In Progress**.
+
+Als bij een review aanpassingen nodig blijken, gaat de taak terug naar **In Progress**. Een taak gaat pas naar **Done** wanneer het afgesproken resultaat is bereikt, een ander groepslid het werk heeft goedgekeurd en de nodige documentatie is bijgewerkt.
 
 ## 7. Planning in fasen
 
