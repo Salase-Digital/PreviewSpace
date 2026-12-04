@@ -48,3 +48,39 @@ Begin met beperkte gelijktijdigheid en meet CPU/RAM. Eén controller met een afz
 Identiteit: repository + numeriek PR-id. Versie: commit-SHA en image-tag/digest. Resources: projectgebonden labels/namen. Update vervangt dezelfde preview; cleanup verwijdert uitsluitend die preview. Eén feedbackbericht per PR bijwerken. Oudere builds mogen nieuwere commits niet overschrijven. Afgesloten PR’s mogen geen nieuwe preview krijgen door een nog lopende build.
 
 Bij een falende update: rapporteer fout; meld eerlijk of een vorige versie nog draait. Een healthcheck vóór publicatie van succes is onderdeel van het ontwerp. Verwijderde targets verdwijnen ook uit monitoring.
+
+## Visuele PR-levenscyclus
+
+Dit schema beschrijft het gewenste gedrag. Het bevestigt geen reeds werkende pipeline. Het triggertransport wordt in P07/P09 gekozen.
+
+```mermaid
+sequenceDiagram
+  participant Team as Groepslid
+  participant Git as GitHub
+  participant CI as Jenkins
+  participant Reg as GHCR
+  participant Run as Docker en Traefik
+  participant Mon as Prometheus
+  Team->>Git: Open of update pull request
+  Git-->>CI: Event of periodieke detectie
+  CI->>CI: Controleer vertrouwde bron en actuele PR-status
+  CI->>CI: pytest en image-build
+  alt Controle of build mislukt
+    CI-->>Git: Meld fout; geen nieuwe deployment
+  else Build geslaagd
+    CI->>Reg: Publiceer image per commit
+    CI->>CI: Controleer nieuwste commit, limiet en PR-status
+    CI->>Run: Maak of update uitsluitend deze preview
+    Run-->>CI: HTTP-health en versie
+    CI-->>Git: Werk status en preview-URL bij
+    Mon->>Run: Controleer bereikbaarheid en resources
+  end
+  Team->>Git: Sluit of merge pull request
+  Git-->>CI: Event of reconciliatie
+  CI->>CI: Voorkom opnieuw deployen door oudere runs
+  CI->>Run: Verwijder eigen preview en route
+  CI->>Mon: Verwijder bijbehorend target
+  CI-->>Git: Markeer preview als opgeruimd
+```
+
+Geen succesmelding vóór geslaagde HTTP-controle. Bij een falende update benoemt de status of een oudere versie nog draait. Een gesloten PR krijgt geen nieuwe preview door een vertraagde build.
