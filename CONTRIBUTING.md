@@ -41,3 +41,7 @@ Discord is voor overleg. Reproduceerbare beslissingen horen in GitHub. Assignees
 ## Technische mappen tijdens implementatie
 
 `app/` applicatie; `tests/` tests; `infra/terraform/` VM’s; `infra/ansible/` serverconfiguratie; `deploy/` Compose/Traefik; `scripts/preview/` lifecycle; `monitoring/` metrics/dashboards. Maak bestanden zodra ze echte inhoud hebben. Voeg geen niet-werkende pipeline toe alleen voor een groene badge.
+
+## Ondersteuning door AI
+
+AI kan uitleg geven, voorstellen doen en op verzoek helpen bij bestanden of controles. Het groepslid blijft verantwoordelijk voor besluiten, uitvoering, begrip en testresultaten. Vermeld relevant gebruik kort en feitelijk; een wijziging door een hulpmiddel wordt niet als uitsluitend handwerk gepresenteerd. Zie [AI-gebruik](docs/08-ai-gebruik.md).
