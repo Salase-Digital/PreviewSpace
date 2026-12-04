@@ -1,0 +1,24 @@
+# Samenwerken aan PreviewSpace
+
+1. Lees de startgids en neem een issue op. Spreek uitvoerder en een andere reviewer af.
+2. Synchroniseer main vóór een nieuwe branch. Bewaar de clone lokaal buiten OneDrive; GitHub synchroniseert code.
+3. Gebruik bijvoorbeeld `docs/onderwerp`, `feat/onderwerp`, `infra/onderwerp` of `fix/onderwerp`.
+4. Maak kleine commits met een duidelijk doel, bijvoorbeeld `docs: beschrijf VPN-toegang`.
+5. Test passend bij de wijziging. Voor documentatie: links, consistentie en render; voor code/infrastructuur: relevante functionele controles.
+6. Open een pull request, verwijs naar de issue en vul de template in. Vermeld niet-uitgevoerde tests eerlijk.
+7. Laat een ander groepslid reviewen. Een aanpassing die later nog nodig is, is geen Done-taak.
+8. Werk besluiten, documentatie en overdracht mee bij; voeg geen secrets of echte clientprofielen toe.
+
+## Kanban
+
+- Todo: nog niet gestart.
+- In Progress: actief werk; één verantwoordelijke.
+- Needs Help: beschrijf probleem, verwachte hulp en laatst bekende toestand; eigenaar blijft toegewezen.
+- In Review: uitvoering klaar, controle door een ander nodig.
+- Done: resultaat bereikt, relevante controles geslaagd, review en documentatie bijgewerkt.
+
+Discord is voor overleg. Reproduceerbare beslissingen horen in GitHub. Assignees, streefdata en review zijn teamafspraken; een Codex mag die niet verzinnen. Eén infrastructuurwijziging tegelijk zolang geen veilige state-locking geregeld is.
+
+## Technische mappen tijdens implementatie
+
+`app/` applicatie; `tests/` tests; `infra/terraform/` VM’s; `infra/ansible/` serverconfiguratie; `deploy/` Compose/Traefik; `scripts/preview/` lifecycle; `monitoring/` metrics/dashboards. Maak bestanden zodra ze echte inhoud hebben. Voeg geen niet-werkende pipeline toe alleen voor een groene badge.
