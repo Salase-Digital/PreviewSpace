@@ -17,6 +17,25 @@
 - In Review: uitvoering klaar, controle door een ander nodig.
 - Done: resultaat bereikt, relevante controles geslaagd, review en documentatie bijgewerkt.
 
+```mermaid
+stateDiagram-v2
+  state "To-do" as Todo
+  state "In Progress" as Working
+  state "Needs Help" as Help
+  state "In Review" as Review
+  state "Done" as Done
+  [*] --> Todo
+  Todo --> Working: Uitvoerder pakt taak op
+  Working --> Help: Blokkering of hulpvraag
+  Help --> Working: Hulp of besluit beschikbaar
+  Working --> Review: Resultaat en bewijs gereed
+  Review --> Working: Aanpassing nodig
+  Review --> Done: Controle en documentatie akkoord
+  Done --> Working: Heropenen bij vastgesteld probleem
+```
+
+Dit is de afgesproken werkwijze, geen bewijs dat alle overgangen al geautomatiseerd zijn.
+
 Discord is voor overleg. Reproduceerbare beslissingen horen in GitHub. Assignees, streefdata en review zijn teamafspraken; een Codex mag die niet verzinnen. Eén infrastructuurwijziging tegelijk zolang geen veilige state-locking geregeld is.
 
 ## Technische mappen tijdens implementatie
