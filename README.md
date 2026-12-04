@@ -14,6 +14,7 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 - [Installatie- en voorbereidingsmatrix](docs/04-installatie-en-voorbereiding.md)
 - [Validatie- en opleverplan](docs/05-validatieplan.md)
 - [Voortgang en overdracht](docs/06-voortgang-en-overdracht.md)
+- [Fase-issues en actuele taakchecklists](docs/07-fase-issues.md)
 - [Projectbord](https://github.com/orgs/Salase-Digital/projects/1)
 - [Werkafspraken](CONTRIBUTING.md) en [instructies voor Codex](AGENTS.md)
 
