@@ -1,0 +1,50 @@
+# Architectuur en verbindingen
+
+## Vast ontwerpprincipe
+
+Proxmox beheert Ubuntu Server LTS-VM’s. Docker draait binnen geschikte Ubuntu-VM’s. Een preview is een Compose-project per pull request, niet automatisch een nieuwe Proxmox-VM. Terraform beheert blijvende VM-infrastructuur; Ansible configureert Ubuntu en services. Jenkins verwerkt codewijzigingen en lifecycle. GitHub/GHCR blijven externe diensten; er wordt geen AWS/Azure-hosting gebruikt.
+
+```mermaid
+flowchart LR
+  Dev["Sam / Lars / Senne"] -->|code en PR| GitHub["GitHub repository"]
+  GitHub <-->|webhook of periodieke controle: nog kiezen| Jenkins["Jenkins controller"]
+  Jenkins --> Agent["Afzonderlijke buildagent-context"]
+  Agent -->|pytest en image-build| GHCR["GHCR: image per commit"]
+  Agent -->|gerichte deployment| Runtime["Ubuntu: Docker previews"]
+  GHCR -->|image ophalen| Runtime
+  Dev --> VPN["OpenVPN"] --> Proxy["Traefik"] --> Runtime
+  Monitor["Prometheus + Grafana"] -->|metingen| Runtime
+  Terraform["Terraform"] --> PVE["Proxmox: blijvende VM’s"]
+  Ansible["Ansible"] -->|configuratie| Jenkins
+  Ansible --> Runtime
+  PVE --> Backups["Lokale backups op dezelfde Lenovo-SSD"]
+```
+
+De agentpijl stelt een functie voor, niet een al toegewezen VM. Jenkins-controller, agent, runtime, VPN en monitoring zijn logische rollen. Het definitieve aantal VM’s en de plaatsing worden pas na capaciteitsmeting gekozen.
+
+## Twee afzonderlijke verbindingen
+
+1. Groepsleden buiten huis -> OpenVPN -> interne diensten. Vereist routerbereikbaarheid en individuele clienttoegang.
+2. GitHub -> wijzigingsdetectie -> Jenkins. Een thuis-VPN maakt GitHub niet automatisch een VPN-client. Kies een bereikbaar beperkt webhookendpoint of periodieke scanning/reconciliatie. PR-sluiting apart verwerken.
+
+Beheer intern via VPN. Of previews ook publiek worden gemaakt, is nog open. HTTPS en DNS moeten passen bij die keuze. Geen ongevraagde publieke beheerpoorten.
+
+## Resourceplanning
+
+Bekende chatgegevens Lenovo: 16 GB RAM, 512 GB SSD, Ryzen 7 5700U. Meet huidige capaciteit opnieuw. Reserveer ruimte voor host, builds, images, metrics, twee backupgeneraties en herstelproef. Circa 150 GB backupopslag is een raming; geen reeds ingerichte partitie.
+
+Begin met beperkte gelijktijdigheid en meet CPU/RAM. Eén controller met een afzonderlijke buildcontext voorkomt builds in JENKINS_HOME, maar een extra VM biedt meer scheiding dan alleen een andere gebruiker. Kies bewust en documenteer de beperking.
+
+## Geheimen en beveiligingsgrenzen
+
+- Jenkins Credentials: GHCR-publicatie, gerichte deployment, GitHub-feedback en eventueel vault-unlock, elk met zo beperkt mogelijke toegang.
+- Ansible Vault: gevoelige configuratie, met het wachtwoord apart. Geen plaintext voorbeeldsecrets.
+- Terraform-state kan gevoelige waarden bevatten: niet in Git en herstel/locking regelen.
+- Docker-API-toegang kan grote hostrechten geven. Traefik alleen benodigde toegang; containers niet standaard publiceren.
+- Onbeheerde forks mogen geen privileged jobs of secrets gebruiken. Alleen eigen vertrouwde code in de basis.
+
+## Levenscycluscontract
+
+Identiteit: repository + numeriek PR-id. Versie: commit-SHA en image-tag/digest. Resources: projectgebonden labels/namen. Update vervangt dezelfde preview; cleanup verwijdert uitsluitend die preview. Eén feedbackbericht per PR bijwerken. Oudere builds mogen nieuwere commits niet overschrijven. Afgesloten PR’s mogen geen nieuwe preview krijgen door een nog lopende build.
+
+Bij een falende update: rapporteer fout; meld eerlijk of een vorige versie nog draait. Een healthcheck vóór publicatie van succes is onderdeel van het ontwerp. Verwijderde targets verdwijnen ook uit monitoring.
