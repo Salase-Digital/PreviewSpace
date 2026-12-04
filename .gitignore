@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+# Secrets and environment
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ovpn
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+.vault-pass*
+vault-password*
+secrets.local.*
+# Terraform: track .terraform.lock.hcl, never state or saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# Runtime and backups
+*.log
+backups/
+*.vma*
+*.qcow2
+*.vmdk
+*.iso
+*.tar.gz
+*.zst
+artifacts/
+# Local editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
