@@ -10,7 +10,8 @@
 4. [Architectuur](02-architectuur.md): componenten en verbindingen.
 5. [Besluiten](03-besluiten-en-open-punten.md): gekozen versus nog te onderzoeken.
 6. [Installatiematrix](04-installatie-en-voorbereiding.md): wat waar nodig is.
-7. [Validatie](05-validatieplan.md) en [overdracht](06-voortgang-en-overdracht.md): controleren en hervatten.
+7. [Fase-issues](07-fase-issues.md): de actuele taakchecklists en het projectbord.
+8. [Validatie](05-validatieplan.md) en [overdracht](06-voortgang-en-overdracht.md): controleren en hervatten.
 
 ## Context om aan je eigen Codex te geven
 
