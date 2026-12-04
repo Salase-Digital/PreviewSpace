@@ -1,8 +1,14 @@
-# PreviewSpace - instructies voor groepsleden en Codex
+# PreviewSpace - aanvullende instructies voor AI-hulpmiddelen
+
+Deze instructies ondersteunen het werk van Sam, Lars en Senne. AI is geen taakverantwoordelijke: groepsleden blijven beslissen, uitvoering aansturen, wijzigingen begrijpen, testen en reviewen. Beschrijf eigen toolhandelingen eerlijk; stel door AI gemaakte wijzigingen niet voor als uitsluitend handmatige uitvoering. Zie docs/08-ai-gebruik.md.
 
 ## Eerst lezen
 
-Lees README.md, docs/00-start-hier.md, docs/01-faseplan.md, docs/03-besluiten-en-open-punten.md en docs/06-voortgang-en-overdracht.md. Bekijk de betreffende issue, actuele branch, wijzigingen en relevante broncode voordat je werk hervat. Neem geen context uit een andere chat aan.
+Lees README.md, docs/00-start-hier.md, docs/01-faseplan.md, docs/03-besluiten-en-open-punten.md en docs/06-voortgang-en-overdracht.md. Bekijk de betreffende issue, actuele branch, wijzigingen en relevante broncode voordat je werk hervat. Raadpleeg relevante andere projectchats wanneer toegankelijk, maar verifieer actuele besluiten en uitgevoerde controles. Neem geen ontoegankelijke chatcontext aan. Leg blijvende context ook in de repository vast zodat andere groepsleden ermee kunnen werken.
+
+## Teamverantwoordelijkheid
+
+Lars beheert Proxmox en centrale inrichting/integratie. De andere groepsleden krijgen eigen app-/container- en monitoring-/validatiepakketten; de naamtoewijzing is nog open. Lees docs/09-werkverdeling.md. Werk begeleidend en licht voorstellen toe; voer alleen expliciet aangewezen handelingen uit. Verzin geen individuele bijdragen of afgeronde controles.
 
 ## Scope en besluiten
 
