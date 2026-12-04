@@ -7,7 +7,7 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 
 ## Start hier
 
-- [Startgids voor groepsleden en hun Codex](docs/00-start-hier.md)
+- [Startgids voor groepsleden](docs/00-start-hier.md)
 - [Volledig faseplan: 14 fasen, 112 concrete taken](docs/01-faseplan.md)
 - [Architectuur en verbindingen](docs/02-architectuur.md)
 - [Besluiten en open uitvoeringskeuzes](docs/03-besluiten-en-open-punten.md)
@@ -15,8 +15,10 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 - [Validatie- en opleverplan](docs/05-validatieplan.md)
 - [Voortgang en overdracht](docs/06-voortgang-en-overdracht.md)
 - [Fase-issues en actuele taakchecklists](docs/07-fase-issues.md)
+- [Werkverdeling met Lars als centraal beheerder](docs/09-werkverdeling.md)
+- [AI als ondersteuning: werkwijze en verantwoordelijkheid](docs/08-ai-gebruik.md)
 - [Projectbord](https://github.com/orgs/Salase-Digital/projects/1)
-- [Werkafspraken](CONTRIBUTING.md) en [instructies voor Codex](AGENTS.md)
+- [Werkafspraken](CONTRIBUTING.md) en [aanvullende instructies voor AI-hulpmiddelen](AGENTS.md)
 
 ## Doel, doelgroep en scope
 
@@ -73,6 +75,10 @@ flowchart TD
 Iedere actieve taak heeft een uitvoerder, reviewer en controleerbaar resultaat. De verdeling over Sam, Lars en Senne is nog samen vast te leggen. Discord dient voor overleg; besluiten, code, tests en voortgang blijven in GitHub.
 
 Bordstatussen: **Todo**, **In Progress**, **Needs Help**, **In Review**, **Done**. Een taak is pas Done na geslaagde relevante controle, review en documentatie. Automatische checks en branchbescherming moeten nog worden ingericht; dit document beweert niet dat die al actief zijn.
+
+## AI-ondersteuning
+
+We gebruiken AI voor uitleg, voorstellen, foutanalyse en ondersteuning bij documentatie. Sam, Lars en Senne voeren het project uit en sturen eventuele toolhandelingen aan; zij beslissen, controleren, testen en verdedigen hun eigen werk. Zie de [werkwijze en transparantieafspraken](docs/08-ai-gebruik.md).
 
 ## Oplevering
 
