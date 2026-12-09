@@ -19,6 +19,8 @@
 - Proxmox in plaats van publieke cloud; docenttoestemming door Lars gemeld op 4 december 2026.
 - Backups lokaal op Lenovo; twee recente geslaagde generaties. Later externe opslag toevoegen indien beschikbaar.
 - Grafana-logoptimalisatie is later onderzoek; geen extra logbackend gekozen.
+- Pakketverdeling op 9 december 2026 door Lars bevestigd: onderdeel 1 Lars; onderdeel 2 Sam; onderdeel 3 Senne. Zie [werkverdeling](09-werkverdeling.md).
+- App- en monitoringcontract blijven open; zie [aansluitafspraken](10-aansluitafspraken.md).
 - Details worden per fase uitgewerkt; deze documentatie autoriseert geen SSD-wisactie of serverinstallatie.
 
 ## Open keuzes die de uitvoering nog moet oplossen
@@ -36,7 +38,7 @@
 | O09 | Maximumaantal (voorstel twee), derde aanvraag en update-/retrybeleid | P09 |
 | O10 | Exporters, monitoringplaatsing, retentie en resourcelimieten | P10 |
 | O11 | Backupschema, gastconsistentie, werkelijke omvang en host/secretherstel | P11 |
-| O12 | Namen uitvoerders/reviewers, planning en actuele Canvas-eisen | P00/P13 |
+| O12 | Reviewers per taak, planning en actuele Canvas-eisen; pakketverdeling is bevestigd | P00/P13 |
 
 Keuzes vastleggen met datum, reden, betrokken issue en validatie. Een voorstel is niet automatisch een teamakkoord. Vul geen namen, adressen, domeinen of deadlines in op basis van aannames.
 

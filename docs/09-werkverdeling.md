@@ -1,16 +1,16 @@
 # PreviewSpace - werkverdeling met centraal beheer door Lars
 
-**Bijgewerkt:** 5 december 2026. **Status:** Lars’ centrale beheerrol is bevestigd; verdeling van de twee andere pakketten over Sam en Senne nog samen te kiezen.
+**Bijgewerkt:** 9 december 2026. **Status:** definitieve pakketverdeling door Lars bevestigd: onderdeel 1 Lars, onderdeel 2 Sam en onderdeel 3 Senne. Dit is een taaktoewijzing, geen bewijs van uitvoering.
 
-Dit voorstel vervangt de eerdere verdeling waarin infrastructuur en automatisering twee aparte personen waren. Lars beheert de Proxmox-omgeving, neemt de meeste complexe integratie op en bewaakt het totaal. De anderen krijgen eigen technische pakketten die grotendeels los voorbereid kunnen worden.
+Deze verdeling vervangt de eerdere verdeling waarin infrastructuur en automatisering twee aparte personen waren. Lars beheert de Proxmox-omgeving, neemt de meeste complexe integratie op en bewaakt het totaal. De anderen krijgen eigen technische pakketten die grotendeels los voorbereid kunnen worden.
 
 ## 1. De drie categorieën
 
 | Persoon / pakket | Omvang | Resultaat |
 | --- | --- | --- |
 | Lars - platform en centrale automatisering | Proxmox, Ubuntu-VM’s, Terraform, Ansible-basis, OpenVPN, Jenkins/GHCR, Traefik/DNS/TLS, PR-levenscyclus, backups en eindintegratie | Een beheersbaar platform dat de aangeleverde app automatisch bouwt, publiceert, bijwerkt en opruimt |
-| Sam of Senne - applicatie, tests en containers | Flask-website, Python-dependencies, health/versie, pytest, Dockerfile, Compose-basis en apphandleiding | Een zelfstandig geteste containerapp die Lars op het platform kan aansluiten |
-| De andere persoon - monitoring, onafhankelijke validatie en opleverondersteuning | Prometheus/Grafana/exporters, dashboards, storingsproeven, testregistratie en samenbrengen van bewijs/presentatie | Zicht op de werking en aantoonbare controle van het project |
+| Sam - applicatie, tests en containers | Flask-website, Python-dependencies, health/versie, pytest, Dockerfile, Compose-basis en apphandleiding | Een zelfstandig geteste containerapp die Lars op het platform kan aansluiten |
+| Senne - monitoring, onafhankelijke validatie en opleverondersteuning | Prometheus/Grafana/exporters, dashboards, storingsproeven, testregistratie en samenbrengen van bewijs/presentatie | Zicht op de werking en aantoonbare controle van het project |
 
 De centrale werking blijft bij Lars. De app- en monitoringuitvoerder schrijven en testen hun eigen onderdelen, leveren documentatie en verwerken feedback. Lars hoeft hun werk niet opnieuw te maken. Iedereen begrijpt daarnaast de algemene werking en kan zijn eigen bijdrage verdedigen.
 
@@ -30,7 +30,7 @@ Lars heeft 64 primaire fase-taken; de app-uitvoerder 16 en de monitoring-uitvoer
 
 Lars maakt de centrale VM’s en gedeelde basis. De monitoringuitvoerder levert zelf de monitoringconfiguratie/Ansible-rol; de app-uitvoerder de app en containerconfiguratie. Er is geen reden dat Lars ook alle dashboardcode of app-tests overneemt.
 
-## 3. App-uitvoerder - applicatie, tests en containers
+## 3. Sam (onderdeel 2) - applicatie, tests en containers
 
 Dit pakket kan vrijwel direct op een eigen laptop beginnen. Het vraagt geen Proxmox-adminrechten.
 
@@ -47,7 +47,7 @@ Dit pakket kan vrijwel direct op een eigen laptop beginnen. Het vraagt geen Prox
 
 Lars verzorgt GHCR-credentials, Jenkins en automatische deployment. De app-uitvoerder verzorgt de juistheid van het image en de werking van de app. De Traefik-koppeling wordt samen besproken, met Lars als eigenaar van de centrale routing.
 
-## 4. Monitoring-uitvoerder - metingen, tests en opleverondersteuning
+## 4. Senne (onderdeel 3) - metingen, tests en opleverondersteuning
 
 Dit is een technisch pakket, niet alleen verslagen of screenshots maken. Het kan vooraf worden voorbereid met configuratie en een lokale testomgeving; definitieve servermetingen wachten op de betreffende infrastructuur.
 
@@ -68,8 +68,8 @@ De andere teamleden blijven hun eigen testresultaten, runbooks en presentatiestu
 
 ```mermaid
 flowchart TD
-  A["App-uitvoerder: Flask + pytest + Docker"] -->|"Werkende app en containercontract"| L["Lars: platform + Jenkins + routing + lifecycle"]
-  L -->|"Test-URL, targetcontract en beperkte toegang"| M["Monitoring-uitvoerder: metrics + dashboards + validatie"]
+  A["Sam: Flask + pytest + Docker"] -->|"Werkende app en containercontract"| L["Lars: platform + Jenkins + routing + lifecycle"]
+  L -->|"Test-URL, targetcontract en beperkte toegang"| M["Senne: metrics + dashboards + validatie"]
   M -->|"Config, testresultaten en bevindingen"| L
   L --> I["Samen: integratie, restore, demo en verdediging"]
   A --> I
@@ -80,8 +80,8 @@ flowchart TD
 
 | Afspraak | Samen bepalen | Waarom |
 | --- | --- | --- |
-| Appcontract | Lars + app-uitvoerder | Python/startproces, interne poort, health/versie, image-identiteit en Compose-parameters |
-| Monitoringcontract | Lars + monitoringuitvoerder | Targets toevoegen/verwijderen, gewenste metingen, netwerktoegang en resourcebudget |
+| Appcontract | Lars + Sam | Python/startproces, interne poort, health/versie, image-identiteit en Compose-parameters |
+| Monitoringcontract | Lars + Senne | Targets toevoegen/verwijderen, gewenste metingen, netwerktoegang en resourcebudget |
 | Werkwijze | Alle drie | Eigen branches/PR’s, reviewer, concrete taken en korte integratiemomenten |
 
 Leg die afspraken kort vast in GitHub. Regel persoonlijke VPN/SSH-toegang vroeg. Waar mogelijk krijgt iedere persoon toegang tot zijn eigen testomgeving; niet iedere kleine app- of dashboardwijziging hoeft door Lars handmatig uitgevoerd te worden.
@@ -92,9 +92,9 @@ Leg die afspraken kort vast in GitHub. Regel persoonlijke VPN/SSH-toegang vroeg.
 | --- | --- | --- |
 | infra/terraform/, centrale inventory, Ubuntu-basis, OpenVPN | Lars | Andere persoon controleert runbook/werking |
 | Jenkinsfile, scripts/preview/, GHCR-configuratie, deploy/traefik/ | Lars | App-uitvoerder levert build/testcontract; monitoringuitvoerder controleert werking |
-| app/, tests/, Dockerfile, .dockerignore | App-uitvoerder | Lars reviewt integratie; ander groepslid volgt de handleiding |
-| deploy/compose.preview.yml | App-uitvoerder voor appbasis | Lars verwerkt/reviewt de centrale routing- en lifecyclekoppeling; niet tegelijk conflicterend wijzigen |
-| monitoring/, dashboards, monitoringrol | Monitoringuitvoerder | Lars maakt VM/toegang en integreert centrale configuratie |
+| app/, tests/, Dockerfile, .dockerignore | Sam | Lars reviewt integratie; ander groepslid volgt de handleiding |
+| deploy/compose.preview.yml | Sam voor appbasis | Lars verwerkt/reviewt de centrale routing- en lifecyclekoppeling; niet tegelijk conflicterend wijzigen |
+| monitoring/, dashboards, monitoringrol | Senne | Lars maakt VM/toegang en integreert centrale configuratie |
 | Runbook en bewijs per onderdeel | Maker van dat onderdeel | Een ander controleert uitvoerbaarheid |
 | Hoofddocumentatie en presentatie | Iedereen levert eigen inhoud | Monitoringuitvoerder brengt samen; Lars reviewt totaalarchitectuur |
 
@@ -102,7 +102,7 @@ Lars bewaakt de uiteindelijke integratie. Dat betekent niet dat alle commits ond
 
 ## 7. Alle oorspronkelijke taken, zonder verlies of overlap
 
-De primaire categorisering hieronder dekt alle 112 taak-ID’s precies één keer. De checklists zijn planning; huidige uitvoering en tests worden niet automatisch afgevinkt. Sam/Senne zijn nog niet aan een pakket gekoppeld.
+De primaire categorisering hieronder dekt alle 112 taak-ID’s precies één keer. De checklists zijn planning; huidige uitvoering en tests worden niet automatisch afgevinkt. Sam is verantwoordelijk voor P05/P06; Senne voor P10 en de coördinatie van P12/P13. Lars blijft eigenaar van centrale technische ingrepen. Reviewers en streefdata worden per taak afgesproken.
 
 ### Lars
 
@@ -194,7 +194,7 @@ De primaire categorisering hieronder dekt alle 112 taak-ID’s precies één kee
 - [ ] **P11.07** Herstel een VM naar nieuw id en geïsoleerd netwerk; voorkom dubbele IP’s, dubbele pipelines en dubbele VPN-services.
 - [ ] **P11.08** Test app/configuratie na herstel, noteer tijd en beperkingen; beschrijf hoe later een externe kopie wordt toegevoegd.
 
-### App-uitvoerder
+### Sam - applicatie, tests en containers
 
 #### P05 - Voorbeeldapplicatie en pytest ([issue #10](https://github.com/Salase-Digital/PreviewSpace/issues/10))
 
@@ -218,7 +218,7 @@ De primaire categorisering hieronder dekt alle 112 taak-ID’s precies één kee
 - [ ] **P06.07** Verwijder één Compose-project gericht en controleer dat de tweede preview en gedeelde services blijven werken.
 - [ ] **P06.08** Documenteer build, start, stop, update en foutopsporing; laat de proef op de runtime-VM herhalen.
 
-### Monitoring-uitvoerder
+### Senne - monitoring, validatie en oplevercoördinatie
 
 #### P10 - Prometheus en Grafana ([issue #5](https://github.com/Salase-Digital/PreviewSpace/issues/5))
 
@@ -288,10 +288,10 @@ Sam/Senne en hun hulpmiddelen hebben niet vanzelf toegang tot Lars’ chats. Leg
 
 ## 10. Te bevestigen met de groep
 
-1. Wie van Sam/Senne neemt app/tests/containers, wie monitoring/validatie?
+1. Pakketverdeling is bevestigd: Sam doet onderdeel 2 en Senne onderdeel 3. Spreek nog reviewers per taak en werkmomenten af.
 2. Welke eerste afgebakende taak neemt ieder op en wie reviewt?
 3. Wat is het appcontract en monitoringcontract?
 4. Wanneer is de testomgeving bereikbaar, en wat kunnen de anderen tot dan lokaal voorbereiden?
 5. Wanneer komen jullie samen voor integratie, en wie bewaakt actiepunten?
 
-Pas na akkoord de issue-assignees en deadlines invullen. Dit document verandert nog geen GitHub-toewijzingen.
+De bevestigde pakketverdeling bepaalt de fase-eigenaren. Vul geen deadlines of taakreviewers in zonder afspraak. Zie [aansluitafspraken](10-aansluitafspraken.md) voor de nog open technische keuzes en eerste resultaten. De actuele GitHub-assignees worden apart gecontroleerd; een tekstwijziging bewijst geen toegewezen issue.
