@@ -15,7 +15,9 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 - [Validatie- en opleverplan](docs/05-validatieplan.md)
 - [Voortgang en overdracht](docs/06-voortgang-en-overdracht.md)
 - [Fase-issues en actuele taakchecklists](docs/07-fase-issues.md)
-- [Werkverdeling met Lars als centraal beheerder](docs/09-werkverdeling.md)
+- [Definitieve werkverdeling: Lars, Sam en Senne](docs/09-werkverdeling.md)
+- [Aansluitafspraken en eerste resultaten](docs/10-aansluitafspraken.md)
+- [Lokale Git-setup voor Sam en Senne](docs/11-lokale-git-setup.md)
 - [AI als ondersteuning: werkwijze en verantwoordelijkheid](docs/08-ai-gebruik.md)
 - [Projectbord](https://github.com/orgs/Salase-Digital/projects/1)
 - [Werkafspraken](CONTRIBUTING.md) en [aanvullende instructies voor AI-hulpmiddelen](AGENTS.md)
@@ -72,9 +74,9 @@ flowchart TD
   P12 --> P13["P13 Oplevering / demo"]
 ```
 
-Iedere actieve taak heeft een uitvoerder, reviewer en controleerbaar resultaat. De verdeling over Sam, Lars en Senne is nog samen vast te leggen. Discord dient voor overleg; besluiten, code, tests en voortgang blijven in GitHub.
+Iedere actieve taak heeft een uitvoerder, reviewer en controleerbaar resultaat. Op 9 december 2026 bevestigt Lars de verdeling: Lars beheert platform en integratie, Sam applicatie/tests/containers en Senne monitoring/validatie. Reviewers en werkmomenten worden per taak afgesproken. Discord dient voor overleg; besluiten, code, tests en voortgang blijven in GitHub.
 
-Bordstatussen: **Todo**, **In Progress**, **Needs Help**, **In Review**, **Done**. Een taak is pas Done na geslaagde relevante controle, review en documentatie. Automatische checks en branchbescherming moeten nog worden ingericht; dit document beweert niet dat die al actief zijn.
+Bordstatussen: **Todo**, **In Progress**, **Needs Help**, **In Review**, **Done**. Een taak is pas Done na geslaagde relevante controle, review en documentatie. Branchbescherming van main is op 9 december 2026 gecontroleerd: Pull Request, twee goedkeuringen, vervallen van goedkeuringen bij nieuwe commits, opgeloste reviewgesprekken en geen beheerder-bypass. Automatische functionele checks zijn daarmee nog niet ingericht.
 
 ## AI-ondersteuning
 

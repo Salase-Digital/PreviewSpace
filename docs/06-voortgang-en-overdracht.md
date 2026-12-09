@@ -29,3 +29,11 @@ Controleer actuele main, lokale wijzigingen en de betreffende issue. Lees de laa
 ## Aanvulling - 5 december 2026
 
 Lars bevestigt zijn centrale rol voor Proxmox, platform en integratie. Het voorstel voor zelfstandige app-/container- en monitoring-/validatiepakketten staat in docs/09-werkverdeling.md; Sam/Senne zijn nog niet aan die pakketten toegewezen. AI ondersteunt het werkproces volgens docs/08-ai-gebruik.md. De relevante projectchat over Proxmox is geraadpleegd; de laatst gelezen stappen betreffen een Ubuntu-beheer-VM-installatie op de MSI. Daarmee is nog geen afgeronde server- of VPN-test bevestigd.
+
+## Aanvulling - 9 december 2026: definitieve verdeling en Git-werkwijze
+
+Lars bevestigt het groepsbesluit: onderdeel 1 platform/integratie blijft bij Lars; onderdeel 2 app/tests/containers gaat naar Sam; onderdeel 3 monitoring/validatie gaat naar Senne. Senne coördineert P12/P13; iedereen blijft verantwoordelijk voor eigen technische uitvoering, bewijs en presentatie-inhoud. De open naamtoewijzing uit de notitie van 5 december is hiermee vervallen.
+
+De werkverdeling, startgids, fase-eigenaren, besluiten, AI-instructies en werkafspraken zijn met Codex-ondersteuning bijgewerkt op dev-lars. Aansluitafspraken zijn als open beslispunten vastgelegd, zonder poorten, versies, toegang of deadlines te verzinnen. Eerste voorbereidingsresultaten zijn beschreven; ze zijn nog niet uitgevoerd of afgevinkt.
+
+GitHub-branches dev-lars/dev-sam/dev-senne bestaan. Op Lars’ laptop staan de eigen werkmap en afzonderlijke reviewmappen onder Documents/GitHub. Dit bewijst niet dat de laptops van Sam en Senne al ingericht zijn. Mainbeveiliging met PR en twee goedkeuringen is in Chrome gecontroleerd. De documentwijzigingen moeten via peer review naar main; GitHub-issuewijzigingen en publicatie worden apart op hun resultaat gecontroleerd. Geen services geïnstalleerd of serverrechten gewijzigd in deze sessie.

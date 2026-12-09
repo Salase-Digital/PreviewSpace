@@ -8,7 +8,7 @@ Lees README.md, docs/00-start-hier.md, docs/01-faseplan.md, docs/03-besluiten-en
 
 ## Teamverantwoordelijkheid
 
-Lars beheert Proxmox en centrale inrichting/integratie. De andere groepsleden krijgen eigen app-/container- en monitoring-/validatiepakketten; de naamtoewijzing is nog open. Lees docs/09-werkverdeling.md. Werk begeleidend en licht voorstellen toe; voer alleen expliciet aangewezen handelingen uit. Verzin geen individuele bijdragen of afgeronde controles.
+Lars beheert Proxmox en centrale inrichting/integratie. Sam beheert applicatie, tests en containers (onderdeel 2); Senne beheert monitoring en validatie met Prometheus/Grafana (onderdeel 3). Deze verdeling is op 9 december 2026 door Lars bevestigd. Reviewers per taak, planning en technische aansluitafspraken blijven afzonderlijk vast te leggen. Lees docs/09-werkverdeling.md. Werk begeleidend en licht voorstellen toe; voer alleen expliciet aangewezen handelingen uit. Verzin geen individuele bijdragen of afgeronde controles.
 
 ## Scope en besluiten
 

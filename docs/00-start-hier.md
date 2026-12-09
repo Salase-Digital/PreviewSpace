@@ -35,4 +35,4 @@ Een blokkerende keuze wordt als open punt vastgelegd, niet door een andere tool 
 
 ## Verdeling van het werk
 
-[Lars beheert platform en integratie; de andere twee krijgen eigen pakketten](09-werkverdeling.md). De namen bij app/tests/containers en monitoring/validatie worden nog gezamenlijk gekozen.
+[Definitieve verdeling, bevestigd op 9 december 2026](09-werkverdeling.md): Lars doet platform en integratie (1), Sam applicatie/tests/containers (2) en Senne monitoring/validatie (3). Begin met de [aansluitafspraken en eerste resultaten](10-aansluitafspraken.md) en richt de [persoonlijke Git-werkmappen](11-lokale-git-setup.md) in. Reviewers per taak en werkmomenten blijven af te spreken.

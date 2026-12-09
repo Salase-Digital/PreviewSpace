@@ -1,6 +1,6 @@
 # Volledig faseplan - PreviewSpace
 
-**Versie 1.0 - 4 december 2026.** Tools zijn vastgelegd; uitvoeringsdetails worden in de betreffende fase onderzocht en bevestigd. De 112 stappen hieronder zijn planning, geen installatie- of testbewijs. Uitvoerders, reviewers en streefdata worden door de groep ingevuld.
+**Versie 1.0 - 4 december 2026.** Tools zijn vastgelegd; uitvoeringsdetails worden in de betreffende fase onderzocht en bevestigd. De 112 stappen hieronder zijn planning, geen installatie- of testbewijs. Pakketverdeling bevestigd op 9 december 2026: Lars platform/integratie, Sam P05/P06, Senne P10 en coördinatie P12/P13. Reviewers en streefdata worden door de groep afgesproken.
 
 ## Visueel overzicht
 
@@ -45,7 +45,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** teamstart.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Gezamenlijk. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -74,7 +74,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P00.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -103,7 +103,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P01.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -132,7 +132,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P02.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -161,7 +161,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P03.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -190,7 +190,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P00.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Sam. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -219,7 +219,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P05, P03.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Sam. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -248,7 +248,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P06, P03.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -277,7 +277,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P06, P04.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -306,7 +306,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P07, P08.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -335,7 +335,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P03, P08.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Senne. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -364,7 +364,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P03.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Lars. **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -393,7 +393,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P09, P10, P11.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Senne (coördinatie; uitvoering door het team). **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
@@ -422,7 +422,7 @@ Startvoorwaarden controleren > uitvoering in kleine stappen > testresultaten bew
 
 **Startvoorwaarden:** P12.
 
-**Uitvoerder / reviewer / streefdatum:** door de groep vast te leggen.
+**Primair verantwoordelijk:** Senne (coördinatie; uitvoering door het team). **Reviewer per taak / streefdatum:** nog samen af te spreken.
 
 ### Stappen
 
