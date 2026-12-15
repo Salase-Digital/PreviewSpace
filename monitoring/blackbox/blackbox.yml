@@ -1,0 +1,13 @@
+modules:
+  # HTTP-proef op het healthpad uit Sams appcontract (pad nog open; de
+  # lifecycle schrijft de volledige health-URL in het targetbestand).
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      valid_status_codes: []   # leeg = elke 2xx
+      method: GET
+      follow_redirects: true
+      preferred_ip_protocol: ip4
+      # Bij een interne CA (P08) hier tls_config.ca_file toevoegen in plaats
+      # van certificaatcontrole uit te schakelen.

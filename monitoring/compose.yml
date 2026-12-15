@@ -1,0 +1,91 @@
+# PreviewSpace monitoring (onderdeel 3, P10) - Prometheus, Grafana en exporters.
+# Lokale proef: zie monitoring/README.md. Op de server sluit Lars dit aan op
+# de afgesproken VM, netwerken en inventory; dit bestand bevat geen secrets.
+name: previewspace-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROM_RETENTION_TIME:-15d}
+      - --storage.tsdb.retention.size=${PROM_RETENTION_SIZE:-2GB}
+      - --web.enable-lifecycle
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - ./targets:/etc/prometheus/targets:ro
+      - prometheus-data:/prometheus
+    ports:
+      # Alleen lokaal bereikbaar; nooit publiek openzetten (P10.07).
+      - "${BIND_ADDRESS:-127.0.0.1}:9090:9090"
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?zet GRAFANA_ADMIN_PASSWORD in monitoring/.env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:3000:3000"
+    networks: [monitoring]
+    depends_on: [prometheus]
+    restart: unless-stopped
+    # 256m bleek in de lokale proef te krap voor Grafana 13 (vastlopende
+    # requests op het geheugenplafond); 512m werkt.
+    mem_limit: 512m
+    cpus: 0.5
+    logging: *logging
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.30.0
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.2
+    logging: *logging
+
+  # Meet de host waarop deze stack draait. Andere VM's krijgen hun eigen
+  # node-exporter via de monitoringrol (zie docs/12-monitoring-meetplan.md).
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    command:
+      - --path.rootfs=/host
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)
+    pid: host
+    volumes:
+      # Zonder rslave, zodat dit ook op Docker Desktop (Windows/WSL) start.
+      # Mounts die na de start bijkomen, ziet de exporter pas na een herstart.
+      - /:/host:ro
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.2
+    logging: *logging
+
+networks:
+  monitoring:
+    name: previewspace-monitoring
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -30,13 +30,13 @@ Sam levert appcode, tests, Dockerfile, .dockerignore, Compose-basis en het eigen
 
 | Afspraak | Te bepalen | Status |
 | --- | --- | --- |
-| Metingen | Previewbereikbaarheid, CPU, RAM, opslag en actieve previews; definitieve beperkte set | Open |
-| Targets | Formaat, locatie, eigenaar en update-/verwijdergedrag bij lifecycle-events | Open |
+| Metingen | Previewbereikbaarheid, CPU, RAM, opslag en actieve previews; definitieve beperkte set | Voorstel in [meetplan](12-monitoring-meetplan.md) |
+| Targets | Formaat, locatie, eigenaar en update-/verwijdergedrag bij lifecycle-events | Voorstel in [meetplan](12-monitoring-meetplan.md) |
 | HTTP-proef | Gebruik van Sams healthcontract, verwacht resultaat en detectie-interval | Open |
-| Services | Prometheus/Grafana/exporters: versies, deploymentvorm en locatie | Open |
-| Resources | Retentie, RAM-/schijfbudget en loglimieten | Open |
-| Toegang | Benodigde endpoints en beperkte service-/leesrechten; geen Proxmox-admin als standaard | Open |
-| Validatie | Verschil tussen storing en bewust opgeruimde preview, met reproduceerbare proef | Open |
+| Services | Prometheus/Grafana/exporters: versies, deploymentvorm en locatie | Voorstel in [meetplan](12-monitoring-meetplan.md); locatie open |
+| Resources | Retentie, RAM-/schijfbudget en loglimieten | Voorstel in [meetplan](12-monitoring-meetplan.md) |
+| Toegang | Benodigde endpoints en beperkte service-/leesrechten; geen Proxmox-admin als standaard | Voorstel in [meetplan](12-monitoring-meetplan.md) |
+| Validatie | Verschil tussen storing en bewust opgeruimde preview, met reproduceerbare proef | Lokale proef geslaagd; serverproef open |
 
 Senne beheert monitoringconfiguratie, dashboards en monitoringrol. Lars maakt afgesproken VM's/toegang en koppelt de centrale inventory en lifecycle. Geef pas echte targets of toegang als de bedoelde services en grenzen bevestigd zijn. Een lokale proef is geen bewijs van serverintegratie.
 
