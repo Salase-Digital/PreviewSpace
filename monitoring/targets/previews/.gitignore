@@ -1,0 +1,2 @@
+# Previewtargets worden door de lifecycle geschreven en horen niet in Git.
+*.json
