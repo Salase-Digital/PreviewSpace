@@ -37,3 +37,13 @@ Lars bevestigt het groepsbesluit: onderdeel 1 platform/integratie blijft bij Lar
 De werkverdeling, startgids, fase-eigenaren, besluiten, AI-instructies en werkafspraken zijn met Codex-ondersteuning bijgewerkt op dev-lars. Aansluitafspraken zijn als open beslispunten vastgelegd, zonder poorten, versies, toegang of deadlines te verzinnen. Eerste voorbereidingsresultaten zijn beschreven; ze zijn nog niet uitgevoerd of afgevinkt.
 
 GitHub-branches dev-lars/dev-sam/dev-senne bestaan. Op Lars’ laptop staan de eigen werkmap en afzonderlijke reviewmappen onder Documents/GitHub. Dit bewijst niet dat de laptops van Sam en Senne al ingericht zijn. Mainbeveiliging met PR en twee goedkeuringen is in Chrome gecontroleerd. De documentwijzigingen moeten via peer review naar main; GitHub-issuewijzigingen en publicatie worden apart op hun resultaat gecontroleerd. Geen services geïnstalleerd of serverrechten gewijzigd in deze sessie.
+
+## Aanvulling - 15 december 2026: Senne, P10.01-P10.02 ([issue #5](https://github.com/Salase-Digital/PreviewSpace/issues/5))
+
+1. **Begintoestand en doel:** repository nog zonder monitoringcode. Doel: beperkt meetplan, voorstel voor targets en resources, en een lokale proefopzet op dev-senne (eerste afgebakende resultaat uit [docs/10](10-aansluitafspraken.md)).
+2. **Gewijzigd:** [docs/12-monitoring-meetplan.md](12-monitoring-meetplan.md), map `monitoring/`, `docs/bewijs/T14-lokale-proef-2026-12-15.md`, statuscellen van het monitoringcontract in docs/10, link in README. Pull Request vanaf dev-senne naar main.
+3. **Geïnstalleerd/geconfigureerd:** niets op Proxmox of de VM's. Prometheus, Grafana, blackbox- en node-exporter zijn alleen lokaal geconfigureerd als Compose-stack.
+4. **Controles:** `promtool check config/rules` geslaagd; lokale proef T14 met twee nep-previews 10/10 geslaagd; dashboard visueel gecontroleerd. Uitgevoerd met Claude-ondersteuning in een cloudtestcontainer onder aansturing van Senne; nog niet door Senne zelf op de eigen pc herhaald. T14 in het validatieplan blijft "niet uitgevoerd" tot de serverproef.
+5. **Open:** geen Docker op Sennes pc; Grafana 13 heeft 512 MB nodig (256 MB liep vast); plaatsing monitoring-VM, targetschrijver en healthpad zijn nog af te spreken.
+6. **Volgende taak:** review door Lars en Sam; met Lars plaatsing en targetcontract afspreken, met Sam het healthpad. Daarna Ansible-rol voor de monitoringstack en node-exporter.
+7. **Besluiten en reviewer:** docs/12 is een voorstel, geen besluit. Reviewers: Lars en Sam (twee goedkeuringen voor main).
