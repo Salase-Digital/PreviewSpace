@@ -53,3 +53,13 @@ GitHub-branches dev-lars/dev-sam/dev-senne bestaan. Op Lars’ laptop staan de e
 Senne spreekt af dat documentatie in het Nederlands blijft en dat apps, scripts en code in het Engels zijn. Op dev-senne is de monitoringcode daarom met Claude-ondersteuning naar het Engels omgezet: commentaar, scriptuitvoer en foutmeldingen, alertnamen (`PreviewOnbereikbaar` werd `PreviewUnreachable`, `HostCPUHoog` werd `HostCPUHigh`, `HostRAMHoog` werd `HostRAMHigh`, `HostSchijfBijnaVol` werd `HostDiskAlmostFull`), de recording rule (`previewspace:active_previews:count`), het hostlabel `role` en de paneeltitels van het dashboard. Codebestanden zijn hernoemd: `monitoring/proef/` werd `monitoring/trial/` (`t14-trial.sh`, `compose.trial.yml`) en het dashboard werd `previewspace-overview.json`. Documentatiebestanden behouden hun Nederlandse namen. De regel staat ook in AGENTS.md.
 
 Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.sh add/list/remove` in een tijdelijke map geslaagd. `promtool` en de T14-proef zijn na de hernoeming niet opnieuw uitgevoerd (geen Docker in deze omgeving); Senne herhaalt de proef lokaal.
+
+## Aanvulling - 16 december 2026: monitoringinterface in PreviewSpace-stijl (P10.04)
+
+1. **Begintoestand en doel:** één algemeen dashboard in standaardstijl. Senne vraagt een moderne, futuristische en makkelijk bruikbare interface die bij het product past.
+2. **Gewijzigd:** vier dashboards (overview als startpagina, previews, servers, monitoring health), een Grafana-image met logo en stylesheet (`monitoring/grafana/Dockerfile`, `branding/`), een eigen statuspagina in Prometheus (`monitoring/prometheus/consoles/`), `compose.yml`, de monitoringhandleiding en docs/12. Alertregels en targetcontract zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** alleen lokaal op de pc van Senne; niets op Proxmox.
+4. **Controles:** T14-proef lokaal 10/10 geslaagd, met de Engelstalige scripts; zie [bewijs](bewijs/P10-monitoring-ui-2026-12-16.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** de branding van Grafana is geen officieel ondersteunde instelling en moet na elke versie-update gecontroleerd worden. De ingebouwde interface van Prometheus kan geen eigen stijl krijgen. Lokaal geeft een WSL-mount altijd `HostDiskAlmostFull`.
+6. **Volgende taak:** review door Lars en Sam. Lars houdt er bij de Ansible-rol rekening mee dat het Grafana-image op de server gebouwd wordt.
+7. **Besluiten en reviewer:** nog geen review.

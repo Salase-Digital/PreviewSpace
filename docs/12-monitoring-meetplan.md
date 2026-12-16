@@ -8,18 +8,18 @@ Bewust een kleine set: genoeg om te tonen dat previews werken en de server niet 
 
 | Meting | Bron | Waarom | Dashboardpaneel |
 | --- | --- | --- | --- |
-| Previewbereikbaarheid | blackbox-exporter, HTTP GET op health-URL per preview | Kernvraag van het project: werkt de preview van deze PR? | Status per preview, Preview reachability, Preview response time |
-| Actieve previews | Aantal targets in `targets/previews/` | Toont hoeveel previews er zijn en of opruimen werkt | Active previews |
-| CPU | node-exporter per VM | Builds en previews delen een kleine host (Ryzen 7 5700U) | CPU usage |
-| RAM | node-exporter per VM | 16 GB voor alle VM's samen is de krapste resource | RAM usage |
-| Opslag | node-exporter per VM | Images, metrics en backups vullen de 512 GB SSD | Storage in use |
-| Targetstatus | Prometheus `up` | Ziet of een exporter of VM zelf wegvalt | Monitoring targets (up) |
+| Previewbereikbaarheid | blackbox-exporter, HTTP GET op health-URL per preview | Kernvraag van het project: werkt de preview van deze PR? | overview en previews: Preview status, Preview reachability, response time |
+| Actieve previews | Aantal targets in `targets/previews/` | Toont hoeveel previews er zijn en of opruimen werkt | overview: Previews |
+| CPU | node-exporter per VM | Builds en previews delen een kleine host (Ryzen 7 5700U) | overview: Peak CPU; servers: CPU usage |
+| RAM | node-exporter per VM | 16 GB voor alle VM's samen is de krapste resource | overview: Peak RAM; servers: RAM usage |
+| Opslag | node-exporter per VM | Images, metrics en backups vullen de 512 GB SSD | overview: Peak disk; servers: Storage in use |
+| Targetstatus | Prometheus `up` | Ziet of een exporter of VM zelf wegvalt | monitoring health: Targets down, Monitoring targets |
 
 Niet in de basis: Proxmox-hostmetingen (zie 6), containermetingen via cAdvisor, logs in Grafana (Loki valt buiten scope, zie AGENTS.md) en meldingen via Alertmanager.
 
 ## 2. Alerts
 
-Alerts zijn zichtbaar in Prometheus (`/alerts`) en op het dashboard; er wordt nog niets verstuurd.
+Alerts zijn zichtbaar in Prometheus (`/alerts` en de statuspagina) en op de dashboards overview en monitoring health; er wordt nog niets verstuurd.
 
 | Alert | Voorwaarde | Wachttijd |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ Open vraag voor Lars: draait de lifecycle op een andere VM dan monitoring? Dan m
 | Service | Image (vast gepind) | Geheugenlimiet | CPU-limiet |
 | --- | --- | --- | --- |
 | Prometheus | `prom/prometheus:v3.17.0` | 512 MB | 0,5 |
-| Grafana | `grafana/grafana:13.4.0` | 512 MB | 0,5 |
+| Grafana | `previewspace/grafana:13.4.0`, lokaal gebouwd op `grafana/grafana:13.4.0` | 512 MB | 0,5 |
 | blackbox-exporter | `prom/blackbox-exporter:v0.30.0` | 64 MB | 0,2 |
 | node-exporter | `prom/node-exporter:v1.13.1` | 64 MB | 0,2 |
 
