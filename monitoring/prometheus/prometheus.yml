@@ -1,4 +1,4 @@
-# Prometheus-configuratie PreviewSpace (P10.02).
+# PreviewSpace Prometheus configuration (P10.02).
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
@@ -9,21 +9,21 @@ rule_files:
   - /etc/prometheus/rules/*.yml
 
 scrape_configs:
-  # Prometheus zelf.
+  # Prometheus itself.
   - job_name: prometheus
     static_configs:
       - targets: ["localhost:9090"]
 
-  # Hostbelasting: CPU, RAM, opslag. Eén bestand per host in targets/hosts/.
+  # Host load: CPU, RAM, storage. One file per host in targets/hosts/.
   - job_name: hosts
     file_sd_configs:
       - files: ["/etc/prometheus/targets/hosts/*.yml"]
         refresh_interval: 30s
 
-  # Previewbereikbaarheid via blackbox-exporter. Eén JSON-bestand per preview
-  # in targets/previews/, geschreven en verwijderd door de previewlifecycle
-  # (zie scripts/preview-target.sh en het targetcontract in docs/12).
-  # Verwijderd bestand = verwijderde preview = target verdwijnt, geen alarm.
+  # Preview reachability via blackbox-exporter. One JSON file per preview
+  # in targets/previews/, written and removed by the preview lifecycle
+  # (see scripts/preview-target.sh and the target contract in docs/12).
+  # Removed file = removed preview = target disappears, no alert.
   - job_name: previews
     metrics_path: /probe
     params:
@@ -39,7 +39,7 @@ scrape_configs:
       - target_label: __address__
         replacement: blackbox-exporter:9115
 
-  # Gezondheid van de exporter zelf.
+  # Health of the exporter itself.
   - job_name: blackbox
     static_configs:
       - targets: ["blackbox-exporter:9115"]

@@ -8,12 +8,12 @@ Bewust een kleine set: genoeg om te tonen dat previews werken en de server niet 
 
 | Meting | Bron | Waarom | Dashboardpaneel |
 | --- | --- | --- | --- |
-| Previewbereikbaarheid | blackbox-exporter, HTTP GET op health-URL per preview | Kernvraag van het project: werkt de preview van deze PR? | Status per preview, bereikbaarheid, responstijd |
-| Actieve previews | Aantal targets in `targets/previews/` | Toont hoeveel previews er zijn en of opruimen werkt | Actieve previews |
-| CPU | node-exporter per VM | Builds en previews delen een kleine host (Ryzen 7 5700U) | CPU-gebruik |
-| RAM | node-exporter per VM | 16 GB voor alle VM's samen is de krapste resource | RAM-gebruik |
-| Opslag | node-exporter per VM | Images, metrics en backups vullen de 512 GB SSD | Opslag in gebruik |
-| Targetstatus | Prometheus `up` | Ziet of een exporter of VM zelf wegvalt | Monitoringtargets |
+| Previewbereikbaarheid | blackbox-exporter, HTTP GET op health-URL per preview | Kernvraag van het project: werkt de preview van deze PR? | Status per preview, Preview reachability, Preview response time |
+| Actieve previews | Aantal targets in `targets/previews/` | Toont hoeveel previews er zijn en of opruimen werkt | Active previews |
+| CPU | node-exporter per VM | Builds en previews delen een kleine host (Ryzen 7 5700U) | CPU usage |
+| RAM | node-exporter per VM | 16 GB voor alle VM's samen is de krapste resource | RAM usage |
+| Opslag | node-exporter per VM | Images, metrics en backups vullen de 512 GB SSD | Storage in use |
+| Targetstatus | Prometheus `up` | Ziet of een exporter of VM zelf wegvalt | Monitoring targets (up) |
 
 Niet in de basis: Proxmox-hostmetingen (zie 6), containermetingen via cAdvisor, logs in Grafana (Loki valt buiten scope, zie AGENTS.md) en meldingen via Alertmanager.
 
@@ -23,11 +23,11 @@ Alerts zijn zichtbaar in Prometheus (`/alerts`) en op het dashboard; er wordt no
 
 | Alert | Voorwaarde | Wachttijd |
 | --- | --- | --- |
-| PreviewOnbereikbaar | `probe_success == 0` voor een bestaand previewtarget | 1 min |
+| PreviewUnreachable | `probe_success == 0` voor een bestaand previewtarget | 1 min |
 | TargetDown | exporter of Prometheus niet bereikbaar | 2 min |
-| HostCPUHoog | CPU > 90% | 10 min |
-| HostRAMHoog | RAM > 90% | 5 min |
-| HostSchijfBijnaVol | bestandssysteem > 85% vol | 5 min |
+| HostCPUHigh | CPU > 90% | 10 min |
+| HostRAMHigh | RAM > 90% | 5 min |
+| HostDiskAlmostFull | bestandssysteem > 85% vol | 5 min |
 
 Detectietijd voor een uitgevallen preview: scrape-interval 15 s + 1 min wachttijd, dus binnen ongeveer 75 s zichtbaar als "firing". Meldingen naar Discord kunnen later via Grafana-alerting of Alertmanager met de bestaande webhook, maar dat is een aparte afspraak.
 
@@ -35,10 +35,10 @@ Detectietijd voor een uitgevallen preview: scrape-interval 15 s + 1 min wachttij
 
 Het verschil zit in het targetbestand, niet in een uitzonderingsregel:
 
-- **Storing:** de preview bestaat nog, dus het targetbestand staat er nog. De proef faalt, `probe_success` wordt 0 en na 1 minuut gaat `PreviewOnbereikbaar` af.
+- **Storing:** de preview bestaat nog, dus het targetbestand staat er nog. De proef faalt, `probe_success` wordt 0 en na 1 minuut gaat `PreviewUnreachable` af.
 - **Bewust opgeruimd:** de lifecycle verwijdert het targetbestand samen met de preview. Prometheus stopt met proeven, de reeks verdwijnt en er blijft geen alert hangen.
 
-Dit is lokaal nagespeeld met [`monitoring/proef/t14-proef.sh`](../monitoring/proef/t14-proef.sh); zie [bewijs](bewijs/T14-lokale-proef-2026-12-15.md).
+Dit is lokaal nagespeeld met [`monitoring/trial/t14-trial.sh`](../monitoring/trial/t14-trial.sh); zie [bewijs](bewijs/T14-lokale-proef-2026-12-15.md).
 
 ## 4. Targetcontract (voorstel voor Lars, P10.05)
 
@@ -52,7 +52,7 @@ Dit is lokaal nagespeeld met [`monitoring/proef/t14-proef.sh`](../monitoring/pro
 | Wanneer schrijven | `add` pas na een geslaagde deployment en HTTP-controle; bij een update opnieuw `add` met de nieuwe commit |
 | Wanneer verwijderen | `remove` als onderdeel van cleanup en reconciliatie van gesloten/gemergede PR's |
 | Gedrag | Idempotent; schrijven gebeurt atomisch (tijdelijk bestand + `mv`), zodat Prometheus nooit een half bestand leest |
-| Hosts | Statische lijst in `targets/hosts/<host>.yml` met labels `host` en `rol`; Lars levert de VM-namen/adressen via inventory |
+| Hosts | Statische lijst in `targets/hosts/<host>.yml` met labels `host` en `role`; Lars levert de VM-namen/adressen via inventory |
 
 Open vraag voor Lars: draait de lifecycle op een andere VM dan monitoring? Dan moet het script via SSH/Ansible op de monitoring-VM uitgevoerd worden, of schrijft Jenkins naar een gedeelde map. Een HTTP-gebaseerde service discovery kan later, maar is voor twee previews onnodig complex.
 

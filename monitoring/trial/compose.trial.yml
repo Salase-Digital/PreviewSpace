@@ -1,0 +1,19 @@
+# Two fake previews for the local trial (T14). These are not real PreviewSpace
+# apps: traefik/whoami returns a 200 on /health, which is enough to practise
+# reachability, outages and cleanup until Sam's app exists.
+name: previewspace-trial
+
+services:
+  pr-1:
+    image: traefik/whoami:v1.11
+    container_name: trial-pr-1
+    networks: [monitoring]
+  pr-2:
+    image: traefik/whoami:v1.11
+    container_name: trial-pr-2
+    networks: [monitoring]
+
+networks:
+  monitoring:
+    name: previewspace-monitoring
+    external: true

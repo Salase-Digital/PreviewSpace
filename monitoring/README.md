@@ -16,8 +16,8 @@ Prometheus, Grafana, blackbox-exporter en node-exporter als Docker Compose-stack
 | `targets/hosts/` | Eén bestand per VM met node-exporter |
 | `targets/previews/` | Eén JSON per preview; geschreven door de lifecycle, niet in Git |
 | `scripts/preview-target.sh` | `add` / `remove` / `list` van previewtargets (targetcontract) |
-| `grafana/` | Datasource, dashboardprovider en dashboard "PreviewSpace - overzicht" |
-| `proef/` | Twee nep-previews en het automatische proefscript T14 |
+| `grafana/` | Datasource, dashboardprovider en dashboard "PreviewSpace - overview" |
+| `trial/` | Twee nep-previews en het automatische proefscript T14 |
 
 ## Lokaal starten
 
@@ -47,7 +47,7 @@ Prometheus leest de map elke 15 seconden opnieuw; herstarten is niet nodig. De U
 ## Proef T14: storing versus opgeruimde preview
 
 ```bash
-./proef/t14-proef.sh
+./trial/t14-trial.sh
 ```
 
 Het script start de stack en twee nep-previews (`traefik/whoami`), registreert beide, stopt dan één container (storing) en ruimt hem daarna bewust op. Het controleert via de Prometheus-API dat de storing een alert geeft en dat de opgeruimde preview geen blijvend fouttarget achterlaat. Uitvoer is een Markdown-tabel voor `docs/bewijs/`. Duurt ongeveer 3 minuten.
@@ -56,14 +56,18 @@ Opruimen na de proef:
 
 ```bash
 ./scripts/preview-target.sh remove 1
-docker compose -f proef/compose.proef.yml down
+docker compose -f trial/compose.trial.yml down
 docker compose down
 ```
+
+## Code en taal
+
+Code, configuratie, commentaar in de code, alert- en metricnamen en scriptuitvoer zijn in het Engels; documentatie is in het Nederlands.
 
 ## Configuratie wijzigen
 
 - Alertregels of scrapeconfig: pas aan en voer `curl -X POST http://127.0.0.1:9090/-/reload` uit. Controleer vooraf met `docker run --rm --entrypoint promtool -v "$PWD/prometheus:/p:ro" prom/prometheus:v3.17.0 check rules /p/rules/previewspace.rules.yml`.
-- Dashboard: in Grafana is het alleen-lezen. Wijzig `grafana/dashboards/previewspace-overzicht.json` (bijvoorbeeld via een kopie in de UI, daarna JSON exporteren) en herstart Grafana.
+- Dashboard: in Grafana is het alleen-lezen. Wijzig `grafana/dashboards/previewspace-overview.json` (bijvoorbeeld via een kopie in de UI, daarna JSON exporteren) en herstart Grafana.
 
 ## Bekende beperkingen
 

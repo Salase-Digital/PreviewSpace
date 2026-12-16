@@ -1,6 +1,6 @@
 {
-  "uid": "previewspace-overzicht",
-  "title": "PreviewSpace - overzicht",
+  "uid": "previewspace-overview",
+  "title": "PreviewSpace - overview",
   "tags": [
     "previewspace"
   ],
@@ -29,18 +29,18 @@
     },
     {
       "type": "stat",
-      "title": "Actieve previews",
+      "title": "Active previews",
       "gridPos": {
         "h": 5,
         "w": 6,
         "x": 0,
         "y": 1
       },
-      "description": "Aantal previewtargets in targets/previews/ (één per open PR).",
+      "description": "Number of preview targets in targets/previews/ (one per open PR).",
       "targets": [
         {
           "refId": "A",
-          "expr": "previewspace:actieve_previews:count",
+          "expr": "previewspace:active_previews:count",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -75,14 +75,14 @@
     },
     {
       "type": "stat",
-      "title": "Previews onbereikbaar",
+      "title": "Previews unreachable",
       "gridPos": {
         "h": 5,
         "w": 6,
         "x": 6,
         "y": 1
       },
-      "description": "Previews die nog bestaan maar geen geldig HTTP-antwoord geven.",
+      "description": "Previews that still exist but do not return a valid HTTP response.",
       "targets": [
         {
           "refId": "A",
@@ -191,7 +191,7 @@
                     "type": "value",
                     "options": {
                       "0": {
-                        "text": "Onbereikbaar",
+                        "text": "Unreachable",
                         "color": "red",
                         "index": 0
                       },
@@ -219,7 +219,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Previewbereikbaarheid (1 = OK)",
+      "title": "Preview reachability (1 = OK)",
       "gridPos": {
         "h": 8,
         "w": 12,
@@ -256,7 +256,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Responstijd previews",
+      "title": "Preview response time",
       "gridPos": {
         "h": 5,
         "w": 12,
@@ -301,7 +301,7 @@
     },
     {
       "type": "timeseries",
-      "title": "CPU-gebruik",
+      "title": "CPU usage",
       "gridPos": {
         "h": 8,
         "w": 8,
@@ -335,7 +335,7 @@
     },
     {
       "type": "timeseries",
-      "title": "RAM-gebruik",
+      "title": "RAM usage",
       "gridPos": {
         "h": 8,
         "w": 8,
@@ -369,7 +369,7 @@
     },
     {
       "type": "bargauge",
-      "title": "Opslag in gebruik",
+      "title": "Storage in use",
       "gridPos": {
         "h": 8,
         "w": 8,
@@ -431,7 +431,7 @@
     },
     {
       "type": "table",
-      "title": "Monitoringtargets (up)",
+      "title": "Monitoring targets (up)",
       "gridPos": {
         "h": 6,
         "w": 24,

@@ -1,22 +1,22 @@
-# Alertregels PreviewSpace. Er is (nog) geen Alertmanager: alerts zijn zichtbaar
-# in Prometheus (/alerts) en in het Grafana-dashboard. Meldingen naar Discord
-# zijn een latere, af te spreken uitbreiding.
+# PreviewSpace alert rules. There is no Alertmanager (yet): alerts are visible
+# in Prometheus (/alerts) and in the Grafana dashboard. Notifications to Discord
+# are a later extension still to be agreed.
 groups:
   - name: previews
     rules:
-      - record: previewspace:actieve_previews:count
+      - record: previewspace:active_previews:count
         expr: count(probe_success{job="previews"}) or vector(0)
 
-      - alert: PreviewOnbereikbaar
-        # Alleen targets die nog in targets/previews/ staan. Een bewust
-        # opgeruimde preview heeft geen target meer en kan dus niet afgaan.
+      - alert: PreviewUnreachable
+        # Only targets that are still in targets/previews/. A deliberately
+        # cleaned-up preview no longer has a target and therefore cannot fire.
         expr: probe_success{job="previews"} == 0
         for: 1m
         labels:
           severity: warning
         annotations:
-          summary: "Preview PR {{ $labels.pr }} is onbereikbaar"
-          description: "{{ $labels.instance }} (commit {{ $labels.commit }}) geeft al 1 minuut geen geldig HTTP-antwoord."
+          summary: "Preview PR {{ $labels.pr }} is unreachable"
+          description: "{{ $labels.instance }} (commit {{ $labels.commit }}) has not returned a valid HTTP response for 1 minute."
 
   - name: hosts
     rules:
@@ -26,28 +26,28 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "Monitoringtarget {{ $labels.instance }} ({{ $labels.job }}) is down"
+          summary: "Monitoring target {{ $labels.instance }} ({{ $labels.job }}) is down"
 
-      - alert: HostCPUHoog
+      - alert: HostCPUHigh
         expr: 100 * (1 - avg by (instance, host) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 90
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: "CPU op {{ $labels.host }} al 10 minuten boven 90%"
+          summary: "CPU on {{ $labels.host }} above 90% for 10 minutes"
 
-      - alert: HostRAMHoog
+      - alert: HostRAMHigh
         expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: "RAM op {{ $labels.host }} boven 90%"
+          summary: "RAM on {{ $labels.host }} above 90%"
 
-      - alert: HostSchijfBijnaVol
+      - alert: HostDiskAlmostFull
         expr: 100 * (1 - node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"}) > 85
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: "Schijf {{ $labels.mountpoint }} op {{ $labels.host }} meer dan 85% vol"
+          summary: "Disk {{ $labels.mountpoint }} on {{ $labels.host }} more than 85% full"

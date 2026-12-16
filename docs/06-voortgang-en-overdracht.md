@@ -47,3 +47,9 @@ GitHub-branches dev-lars/dev-sam/dev-senne bestaan. Op Lars’ laptop staan de e
 5. **Open:** geen Docker op Sennes pc; Grafana 13 heeft 512 MB nodig (256 MB liep vast); plaatsing monitoring-VM, targetschrijver en healthpad zijn nog af te spreken.
 6. **Volgende taak:** review door Lars en Sam; met Lars plaatsing en targetcontract afspreken, met Sam het healthpad. Daarna Ansible-rol voor de monitoringstack en node-exporter.
 7. **Besluiten en reviewer:** docs/12 is een voorstel, geen besluit. Reviewers: Lars en Sam (twee goedkeuringen voor main).
+
+## Aanvulling - 16 december 2026: code in het Engels, documentatie in het Nederlands
+
+Senne spreekt af dat documentatie in het Nederlands blijft en dat apps, scripts en code in het Engels zijn. Op dev-senne is de monitoringcode daarom met Claude-ondersteuning naar het Engels omgezet: commentaar, scriptuitvoer en foutmeldingen, alertnamen (`PreviewOnbereikbaar` werd `PreviewUnreachable`, `HostCPUHoog` werd `HostCPUHigh`, `HostRAMHoog` werd `HostRAMHigh`, `HostSchijfBijnaVol` werd `HostDiskAlmostFull`), de recording rule (`previewspace:active_previews:count`), het hostlabel `role` en de paneeltitels van het dashboard. Codebestanden zijn hernoemd: `monitoring/proef/` werd `monitoring/trial/` (`t14-trial.sh`, `compose.trial.yml`) en het dashboard werd `previewspace-overview.json`. Documentatiebestanden behouden hun Nederlandse namen. De regel staat ook in AGENTS.md.
+
+Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.sh add/list/remove` in een tijdelijke map geslaagd. `promtool` en de T14-proef zijn na de hernoeming niet opnieuw uitgevoerd (geen Docker in deze omgeving); Senne herhaalt de proef lokaal.

@@ -1,2 +1,2 @@
-# Previewtargets worden door de lifecycle geschreven en horen niet in Git.
+# Preview targets are written by the lifecycle and do not belong in Git.
 *.json

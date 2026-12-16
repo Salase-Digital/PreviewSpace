@@ -9,7 +9,7 @@
 | Reviewer | nog af te spreken |
 | Omgeving | Linux-container, Docker Engine 29.9.3, Compose v2; geen Proxmox, geen echte app |
 | Previews | Twee containers `traefik/whoami:v1.11` als nep-preview, health-URL `/health` |
-| Commando | `monitoring/proef/t14-proef.sh` |
+| Commando | `monitoring/proef/t14-proef.sh` (sinds 16 december: `monitoring/trial/t14-trial.sh`) |
 | Versies | Prometheus v3.17.0, Grafana 13.4.0, node-exporter v1.13.1, blackbox-exporter v0.30.0 |
 
 ## Uitvoer
@@ -28,6 +28,8 @@
 | 3. PR 1 blijft bereikbaar | 1 | 1 | geslaagd |
 
 Resultaat: 10 geslaagd, 0 mislukt.
+
+De uitvoer hierboven is vastgelegd met de Nederlandstalige versie van het script. Sinds 16 december zijn code en scriptuitvoer in het Engels: de alert heet nu `PreviewUnreachable`, de recording rule `previewspace:active_previews:count` en de nep-previews `trial-pr-1`/`trial-pr-2`. De werking is niet veranderd; de proef is na die hernoeming nog niet opnieuw uitgevoerd.
 
 ## Opmerkingen
 
