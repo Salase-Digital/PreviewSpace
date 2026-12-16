@@ -1,0 +1,67 @@
+/* PreviewSpace look on top of Grafana's built-in "tron" theme.
+   Only hooks on stable names (data-testid, data-nav-id, ids, own ps-* classes),
+   never on Grafana's generated css-xxxx classes. If a hook disappears after an
+   upgrade, Grafana falls back to its normal look; nothing breaks. */
+:root {
+  --ps-accent: #00e5ff;
+  --ps-blue: #338ced;
+  --ps-line: rgba(0, 229, 255, 0.16);
+  --ps-text: #e6f1f8;
+  --ps-muted: #9db2c4;
+  --ps-logo: url("salase-icon.svg");
+}
+
+/* ---- Logo: loading screen, login page, navigation ---- */
+.preloader__logo { background-image: var(--ps-logo) !important; }
+img[alt="Grafana"] { content: var(--ps-logo); }
+
+a[title="Home"] > span { font-size: 0 !important; }
+a[title="Home"] > span::after { content: "PreviewSpace"; font-size: 14px; font-weight: 600; }
+
+/* ---- Login page ---- */
+body:has(.login-content-box) main > div,
+body:has(.login-content-box) .main-view {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(51, 140, 237, 0.28), transparent 70%),
+    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
+    #070c14 !important;
+}
+div:has(> div > .login-content-box)::before { background-image: none !important; }
+.login-content-box {
+  background: rgba(13, 21, 33, 0.86) !important;
+  border: 1px solid var(--ps-line);
+  border-radius: 16px !important;
+  box-shadow: 0 0 60px rgba(0, 229, 255, 0.1);
+}
+.login-content-box:has(input[name="user"]) h1 { font-size: 0 !important; }
+.login-content-box:has(input[name="user"]) h1::before {
+  content: "PreviewSpace";
+  display: block;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  color: var(--ps-text);
+}
+.login-content-box:has(input[name="user"]) h1::after {
+  content: "Monitoring by Salase Digital";
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ps-muted);
+}
+
+/* ---- Dashboard canvas and panels ---- */
+section[data-testid*="Panel header"] {
+  border: 1px solid var(--ps-line) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, rgba(21, 34, 52, 0.96), rgba(13, 21, 33, 0.96)) !important;
+  overflow: hidden;
+}
+section[data-testid*="Panel header"]:hover { border-color: rgba(0, 229, 255, 0.4) !important; }
+
+/* ---- Hero on the overview dashboard (text panel) ---- */
+.ps-hero { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; height: 100%; padding: 4px 8px; }
+.ps-hero img { width: 52px; height: 54px; }
+.ps-hero-title { font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--ps-text); }
+.ps-hero-sub { font-size: 14px; color: var(--ps-muted); }

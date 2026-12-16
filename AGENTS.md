@@ -13,6 +13,7 @@ Lars beheert Proxmox en centrale inrichting/integratie. Sam beheert applicatie, 
 ## Scope en besluiten
 
 - Antwoord en documenteer begrijpelijk in het Nederlands. Licht belangrijke keuzes toe zodat de student ze kan verdedigen.
+- Schrijf code, configuratie, commentaar in de code, namen (alerts, metrics, labels, variabelen) en uitvoer van scripts en apps in het Engels.
 - Toolset is gekozen: Git/GitHub, VS Code/GitHub Desktop, Proxmox, Ubuntu Server LTS, Python/Flask, Docker/Compose, Terraform/Ansible, Jenkins, GHCR, Traefik, pytest, Prometheus/Grafana, OpenVPN, Jenkins Credentials/Ansible Vault.
 - Publieke cloudhosting is vervangen door Proxmox op de Lenovo; Lars meldt docenttoestemming op 4 december 2026. Heropen deze keuze niet zonder nieuwe informatie.
 - Jenkins/Docker-logs volstaan voor de basis; Grafana-logweergave vereist later een logbron. Geen Loki, Kubernetes, database of n8n toevoegen zonder afgesproken uitbreiding.

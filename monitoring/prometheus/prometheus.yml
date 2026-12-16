@@ -1,0 +1,45 @@
+# PreviewSpace Prometheus configuration (P10.02).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: previewspace
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+scrape_configs:
+  # Prometheus itself.
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Host load: CPU, RAM, storage. One file per host in targets/hosts/.
+  - job_name: hosts
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/hosts/*.yml"]
+        refresh_interval: 30s
+
+  # Preview reachability via blackbox-exporter. One JSON file per preview
+  # in targets/previews/, written and removed by the preview lifecycle
+  # (see scripts/preview-target.sh and the target contract in docs/12).
+  # Removed file = removed preview = target disappears, no alert.
+  - job_name: previews
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    file_sd_configs:
+      - files: ["/etc/prometheus/targets/previews/*.json"]
+        refresh_interval: 15s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+  # Health of the exporter itself.
+  - job_name: blackbox
+    static_configs:
+      - targets: ["blackbox-exporter:9115"]

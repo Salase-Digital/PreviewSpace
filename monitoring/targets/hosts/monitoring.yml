@@ -1,0 +1,6 @@
+# Host on which the monitoring stack itself runs. Other VMs: one file per host,
+# for example runtime.yml, with their node-exporter on port 9100.
+- targets: ["node-exporter:9100"]
+  labels:
+    host: monitoring
+    role: monitoring
