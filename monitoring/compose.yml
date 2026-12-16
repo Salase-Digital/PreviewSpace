@@ -12,9 +12,16 @@ services:
       - --storage.tsdb.retention.time=${PROM_RETENTION_TIME:-15d}
       - --storage.tsdb.retention.size=${PROM_RETENTION_SIZE:-2GB}
       - --web.enable-lifecycle
+      # Branded status page on /consoles/index.html; the built-in web UI itself
+      # only lets us set the page title.
+      - --web.page-title=PreviewSpace - Prometheus
+      - --web.console.templates=/etc/prometheus/consoles
+      - --web.user-assets=/etc/prometheus/assets
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./prometheus/rules:/etc/prometheus/rules:ro
+      - ./prometheus/consoles:/etc/prometheus/consoles:ro
+      - ./prometheus/assets:/etc/prometheus/assets:ro
       - ./targets:/etc/prometheus/targets:ro
       - prometheus-data:/prometheus
     ports:
@@ -29,7 +36,10 @@ services:
       options: { max-size: "10m", max-file: "3" }
 
   grafana:
-    image: grafana/grafana:13.4.0
+    # grafana/grafana:13.4.0 plus PreviewSpace branding (see grafana/Dockerfile).
+    build: ./grafana
+    image: previewspace/grafana:13.4.0
+    pull_policy: build
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in monitoring/.env}
@@ -38,6 +48,12 @@ services:
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_NEWS_NEWS_FEED_ENABLED: "false"
+      # Look and navigation: built-in dark theme, overview as start page, and no
+      # app plugins we do not use (Assistant, Advisor, logs/traces/profiles).
+      GF_USERS_DEFAULT_THEME: tron
+      GF_USERS_HOME_PAGE: /d/previewspace-overview
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_DISABLE_PLUGINS: grafana-assistantonboarding-app,grafana-assistant-app,grafana-advisor-app,grafana-lokiexplore-app,grafana-exploretraces-app,grafana-pyroscope-app
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro

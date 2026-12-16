@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="15">
+  <title>PreviewSpace - status</title>
+  <link rel="icon" type="image/svg+xml" href="{{ pathPrefix }}/user/salase-icon.svg">
+  <link rel="stylesheet" href="{{ pathPrefix }}/user/status.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="{{ pathPrefix }}/user/salase-icon.svg" alt="Salase Digital">
+    <div>
+      <h1>PreviewSpace status</h1>
+      <p>Live from Prometheus, refreshes every 15 seconds</p>
+    </div>
+    <nav aria-label="Prometheus">
+      <a id="grafana" href="#" hidden>Grafana dashboards</a>
+      <a href="{{ pathPrefix }}/query">Query</a>
+      <a href="{{ pathPrefix }}/alerts">Alerts</a>
+      <a href="{{ pathPrefix }}/targets">Targets</a>
+    </nav>
+  </header>
+
+  {{ $active := query "count(probe_success{job='previews'}) or vector(0)" | first | value }}
+  {{ $failing := query "count(probe_success{job='previews'} == 0) or vector(0)" | first | value }}
+  {{ $firing := query "count(ALERTS{alertstate='firing'}) or vector(0)" | first | value }}
+  {{ $down := query "count(up == 0) or vector(0)" | first | value }}
+  <div class="tiles">
+    <div class="tile">Active previews<b>{{ $active }}</b></div>
+    <div class="tile">Previews unreachable<b{{ if gt $failing 0.0 }} class="bad"{{ end }}>{{ $failing }}</b></div>
+    <div class="tile">Alerts firing<b{{ if gt $firing 0.0 }} class="bad"{{ end }}>{{ $firing }}</b></div>
+    <div class="tile">Targets down<b{{ if gt $down 0.0 }} class="bad"{{ end }}>{{ $down }}</b></div>
+  </div>
+
+  <section>
+    <h2>Previews</h2>
+    {{ with query "probe_success{job='previews'}" }}
+    <table>
+      <tr><th>PR</th><th>Status</th><th>Commit</th><th>Health URL</th></tr>
+      {{ range . | sortByLabel "pr" }}
+      <tr>
+        <td>{{ .Labels.pr }}</td>
+        <td>{{ if eq .Value 1.0 }}<span class="state">Reachable</span>{{ else }}<span class="state bad">Unreachable</span>{{ end }}</td>
+        <td>{{ .Labels.commit }}</td>
+        <td>{{ .Labels.instance }}</td>
+      </tr>
+      {{ end }}
+    </table>
+    {{ else }}<p>No active previews. A preview appears here after its pull request is deployed.</p>{{ end }}
+  </section>
+
+  <section>
+    <h2>Active alerts</h2>
+    {{ with query "ALERTS" }}
+    <table>
+      <tr><th>Alert</th><th>State</th><th>Concerns</th></tr>
+      {{ range . | sortByLabel "alertname" }}
+      <tr>
+        <td>{{ .Labels.alertname }}</td>
+        <td><span class="state bad">{{ .Labels.alertstate }}</span></td>
+        <td>{{ if .Labels.pr }}PR {{ .Labels.pr }}{{ else }}{{ .Labels.host }} {{ if .Labels.mountpoint }}{{ .Labels.mountpoint }}{{ else }}{{ .Labels.instance }}{{ end }}{{ end }}</td>
+      </tr>
+      {{ end }}
+    </table>
+    {{ else }}<p>No active alerts. All clear.</p>{{ end }}
+  </section>
+
+  <footer>Powered by Prometheus</footer>
+</main>
+<script>
+  // Grafana runs on the same host as Prometheus, on port 3000 (compose.yml).
+  const link = document.getElementById("grafana");
+  link.href = location.protocol + "//" + location.hostname + ":3000/";
+  link.hidden = false;
+</script>
+</body>
+</html>
