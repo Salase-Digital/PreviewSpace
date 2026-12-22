@@ -1,0 +1,107 @@
+# PreviewSpace monitoring (part 3, P10) - Prometheus, Grafana and exporters.
+# Local trial: see monitoring/README.md. On the server Lars connects this to
+# the agreed VM, networks and inventory; this file contains no secrets.
+name: previewspace-monitoring
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=${PROM_RETENTION_TIME:-15d}
+      - --storage.tsdb.retention.size=${PROM_RETENTION_SIZE:-2GB}
+      - --web.enable-lifecycle
+      # Branded status page on /consoles/index.html; the built-in web UI itself
+      # only lets us set the page title.
+      - --web.page-title=PreviewSpace - Prometheus
+      - --web.console.templates=/etc/prometheus/consoles
+      - --web.user-assets=/etc/prometheus/assets
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules:/etc/prometheus/rules:ro
+      - ./prometheus/consoles:/etc/prometheus/consoles:ro
+      - ./prometheus/assets:/etc/prometheus/assets:ro
+      - ./targets:/etc/prometheus/targets:ro
+      - prometheus-data:/prometheus
+    ports:
+      # Reachable locally only; never expose publicly (P10.07).
+      - "${BIND_ADDRESS:-127.0.0.1}:9090:9090"
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 0.5
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  grafana:
+    # grafana/grafana:13.4.0 plus PreviewSpace branding (see grafana/Dockerfile).
+    build: ./grafana
+    image: previewspace/grafana:13.4.0
+    pull_policy: build
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in monitoring/.env}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      # Look and navigation: built-in dark theme, overview as start page, and no
+      # app plugins we do not use (Assistant, Advisor, logs/traces/profiles).
+      GF_USERS_DEFAULT_THEME: tron
+      GF_USERS_HOME_PAGE: /d/previewspace-overview
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_PLUGINS_DISABLE_PLUGINS: grafana-assistantonboarding-app,grafana-assistant-app,grafana-advisor-app,grafana-lokiexplore-app,grafana-exploretraces-app,grafana-pyroscope-app
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:3000:3000"
+    networks: [monitoring]
+    depends_on: [prometheus]
+    restart: unless-stopped
+    # 256m proved too tight for Grafana 13 in the local trial (requests hung
+    # at the memory ceiling); 512m works.
+    mem_limit: 512m
+    cpus: 0.5
+    logging: *logging
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:v0.30.0
+    command: ["--config.file=/etc/blackbox/blackbox.yml"]
+    volumes:
+      - ./blackbox/blackbox.yml:/etc/blackbox/blackbox.yml:ro
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.2
+    logging: *logging
+
+  # Measures the host this stack runs on. Other VMs get their own
+  # node-exporter via the monitoring role (see docs/12-monitoring-meetplan.md).
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    command:
+      - --path.rootfs=/host
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)
+    pid: host
+    volumes:
+      # Without rslave, so this also starts on Docker Desktop (Windows/WSL).
+      # Mounts added after startup are only seen by the exporter after a restart.
+      - /:/host:ro
+    networks: [monitoring]
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.2
+    logging: *logging
+
+networks:
+  monitoring:
+    name: previewspace-monitoring
+
+volumes:
+  prometheus-data:
+  grafana-data:

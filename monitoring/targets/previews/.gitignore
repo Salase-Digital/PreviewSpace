@@ -1,0 +1,2 @@
+# Preview targets are written by the lifecycle and do not belong in Git.
+*.json

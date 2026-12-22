@@ -18,6 +18,7 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 - [Definitieve werkverdeling: Lars, Sam en Senne](docs/09-werkverdeling.md)
 - [Aansluitafspraken en eerste resultaten](docs/10-aansluitafspraken.md)
 - [Lokale Git-setup voor Sam en Senne](docs/11-lokale-git-setup.md)
+- [Monitoring: meetplan en voorstel monitoringcontract](docs/12-monitoring-meetplan.md)
 - [AI als ondersteuning: werkwijze en verantwoordelijkheid](docs/08-ai-gebruik.md)
 - [Projectbord](https://github.com/orgs/Salase-Digital/projects/1)
 - [Werkafspraken](CONTRIBUTING.md) en [aanvullende instructies voor AI-hulpmiddelen](AGENTS.md)

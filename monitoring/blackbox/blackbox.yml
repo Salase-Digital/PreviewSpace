@@ -1,0 +1,13 @@
+modules:
+  # HTTP probe on the health path from Sam's app contract (path still open; the
+  # lifecycle writes the full health URL into the target file).
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      valid_status_codes: []   # empty = any 2xx
+      method: GET
+      follow_redirects: true
+      preferred_ip_protocol: ip4
+      # With an internal CA (P08), add tls_config.ca_file here instead of
+      # disabling certificate verification.
