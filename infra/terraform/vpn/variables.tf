@@ -1,0 +1,34 @@
+variable "node_name" {
+  type = string
+}
+
+variable "datastore" {
+  type = string
+}
+
+variable "bridge" {
+  type = string
+}
+
+variable "dns_servers" {
+  type = list(string)
+}
+
+variable "gateway" {
+  type = string
+}
+
+variable "ssh_public_key_path" {
+  type = string
+}
+
+variable "proxmox_endpoint" {
+  type = string
+}
+
+
+
+
+variable "vpn_ipv4" {
+  type = string
+}

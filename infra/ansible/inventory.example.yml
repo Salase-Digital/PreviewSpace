@@ -1,0 +1,23 @@
+all:
+  children:
+    runtime:
+      hosts:
+        ps-runtime01:
+          ansible_host: 192.0.2.12
+          ansible_user: ubuntu
+          ansible_ssh_private_key_file: ~/.ssh/your_management_key
+          ansible_python_interpreter: /usr/bin/python3
+    review:
+      hosts:
+        ps-test01:
+          ansible_host: 192.0.2.14
+          ansible_user: ubuntu
+          ansible_ssh_private_key_file: ~/.ssh/your_management_key
+          ansible_python_interpreter: /usr/bin/python3
+    monitoring:
+      hosts:
+        ps-monitor01:
+          ansible_host: 192.0.2.13
+          ansible_user: ubuntu
+          ansible_ssh_private_key_file: ~/.ssh/your_management_key
+          ansible_python_interpreter: /usr/bin/python3

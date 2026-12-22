@@ -1,0 +1,11 @@
+---
+- name: Werk Ubuntu bij op de runtime-VM
+  hosts: runtime
+  become: true
+
+  tasks:
+    - name: Vernieuw de pakketindex en installeer beschikbare updates
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+        upgrade: safe
