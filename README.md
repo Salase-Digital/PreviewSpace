@@ -1,7 +1,7 @@
 # PreviewSpace
 
 **Salase Digital - Sam, Lars en Senne - DevOps, Thomas More**  
-**Planversie:** 1.0, 4 december 2026. **Status:** tools gekozen; infrastructuur en applicatie nog uit te voeren en te testen.
+**Planversie:** 1.0, 4 december 2026. **Stand op 22 december 2026:** Proxmox, VPN, runtime- en test-VM draaien. De monitoringstack is op de test-VM beproefd. Zie de [voortgang en overdracht](docs/06-voortgang-en-overdracht.md).
 
 PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren, image bouwen, eigen URL aanbieden, bijwerken bij nieuwe commits en opruimen bij sluiten of samenvoegen.
 
@@ -49,7 +49,7 @@ De basis omvat vertrouwde code uit deze repository, tests, build, deployment, up
 
 Proxmox vervangt publieke cloudhosting. **Lars heeft op 4 december 2026 gemeld dat de docent dit toestaat.** Dit is een door de student gerapporteerde afspraak; geen nieuwe schriftelijke docentbron. AWS en Azure zijn geen vereiste onderdelen van ons ontwerp meer. GitHub en GHCR blijven externe diensten.
 
-De Lenovo is eerder beschreven als model 82R4, Ryzen 7 5700U, 16 GB RAM en 512 GB SSD. Dit is context, geen actuele capaciteitsmeting. Proxmox-installatie, Windows-herstelimage en OpenVPN-werking zijn nog niet aangetoond.
+De Lenovo is eerder beschreven als model 82R4, Ryzen 7 5700U, 16 GB RAM en 512 GB SSD. Dit is context, geen actuele capaciteitsmeting. De Proxmox-host is operationeel en OpenVPN is eerder extern getest. Toegang tot de nieuwe VM’s via VPN en herstel vanuit de Windows-image vragen nog afzonderlijke controles.
 
 ## Fasen en samenwerking
 
@@ -89,7 +89,7 @@ De eindversie moet PR openen, bijwerken en sluiten aantoonbaar verwerken, twee p
 
 Backups op dezelfde SSD helpen tegen configuratiefouten, maar dekken geen SSD-/hostverlies. Twee herstelpunten en circa 150 GB zijn het gekozen beleid en een voorlopige opslagraming; capaciteit eerst meten.
 
-Exacte VM-indeling, versies, Terraform-provider/state, DNS/HTTPS, Jenkins-triggers en rechten worden tijdens de betreffende fase getest en vastgelegd. Er staan nog geen uitvoerbare applicatie, Jenkinsfile of infrastructuurconfiguraties in deze documentatiestart.
+Exacte VM-indeling, versies, Terraform-provider/state, DNS/HTTPS, Jenkins-triggers en rechten worden tijdens de betreffende fase getest en vastgelegd. De monitoringcode staat op main via PR #18. De Flask-app is getest in PR #19. De platformcode staat voorlopig op de Management-VM.
 
 ## Later mogelijke extra’s
 
