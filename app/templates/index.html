@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PreviewSpace demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="kaart">
+        <p class="label">Voorbeeldapplicatie</p>
+        <h1>PreviewSpace demo</h1>
+        <p>Deze website laat zien welke versie van onze app draait.</p>
+        <p class="versie">Versie: <strong>{{ version }}</strong></p>
+    </main>
+</body>
+</html>
