@@ -37,3 +37,7 @@ variable "monitoring_ipv4" {
 variable "test_ipv4" {
   type = string
 }
+
+variable "ci_ipv4" {
+  type = string
+}
