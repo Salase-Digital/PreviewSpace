@@ -45,3 +45,6 @@ artifacts/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local Ansible inventory
+/infra/ansible/inventory.yml

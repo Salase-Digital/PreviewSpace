@@ -1,0 +1,57 @@
+---
+- name: Installeer Docker voor de PR-review
+  hosts: "runtime:review:monitoring"
+  become: true
+
+  tasks:
+    - name: Installeer de benodigde hulpmiddelen
+      ansible.builtin.apt:
+        name:
+          - ca-certificates
+          - curl
+          - git
+          - jq
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Maak de map voor APT-sleutels aan
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    - name: Haal de officiële Docker-sleutel op
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: "0644"
+
+    - name: Voeg de Docker-pakketbron toe
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/docker.sources
+        mode: "0644"
+        content: |
+          Types: deb
+          URIs: https://download.docker.com/linux/ubuntu
+          Suites: noble
+          Components: stable
+          Architectures: amd64
+          Signed-By: /etc/apt/keyrings/docker.asc
+
+    - name: Installeer Docker Engine, Buildx en Compose
+      ansible.builtin.apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+        update_cache: true
+
+    - name: Start Docker en schakel automatisch starten in
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true

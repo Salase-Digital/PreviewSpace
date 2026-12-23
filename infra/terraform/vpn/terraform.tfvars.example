@@ -1,0 +1,8 @@
+node_name = "pve-example"
+datastore = "local-lvm"
+bridge = "vmbr0"
+dns_servers = ["192.0.2.53"]
+gateway = "192.0.2.1"
+ssh_public_key_path = "~/.ssh/your_management_key.pub"
+proxmox_endpoint = "https://pve.example.invalid:8006/"
+vpn_ipv4 = "192.0.2.11/24"
