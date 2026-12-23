@@ -22,6 +22,12 @@ Alle tests staan op **niet uitgevoerd** tot echte resultaten zijn vastgelegd. De
 | T16 | P12 | Herstart en capaciteit | Beheer, previews en monitoring herstellen; RAM/opslag met marge. |
 | T17 | P13 | Overdracht en demo | Ander groepslid volgt docs; demo en presentatie gebruiken dezelfde release. |
 
+## Uitgevoerde voorproef T14 - 22 december 2026
+
+Lars herhaalde T14 op `ps-test01` met Ubuntu 24.04 LTS, Docker Engine 29.10.2 en Compose v5.8.1. Getest is commit `59556f927d1644f9d010fe32f571e39f9e914696` uit [PR #18](https://github.com/Salase-Digital/PreviewSpace/pull/18). Resultaat: **10 geslaagd, 0 mislukt**, exitcode 0.
+
+Met twee testpreviews gaf het stoppen van PR 2 de alert `PreviewUnreachable`. Na het verwijderen van de preview en het target verdwenen target en alert. PR 1 bleef bereikbaar. T14 met echte previews en automatische targetupdates blijft open.
+
 ## Resultaatregistratie per test
 
 - Test-ID, datum, tester en reviewer.

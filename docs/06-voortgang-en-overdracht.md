@@ -63,3 +63,10 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 5. **Open:** de branding van Grafana is geen officieel ondersteunde instelling en moet na elke versie-update gecontroleerd worden. De ingebouwde interface van Prometheus kan geen eigen stijl krijgen. Lokaal geeft een WSL-mount altijd `HostDiskAlmostFull`.
 6. **Volgende taak:** review door Lars en Sam. Lars houdt er bij de Ansible-rol rekening mee dat het Grafana-image op de server gebouwd wordt.
 7. **Besluiten en reviewer:** nog geen review.
+
+## Aanvulling - 22 december 2026: platform en onafhankelijke reviews
+
+- Proxmox draait met de bestaande VPN en de via Terraform aangemaakte runtime- en test-VM. SSH en Ansible zijn vanaf de Management-VM getest. De Ubuntu-updates en de daaropvolgende herstart van de runtime zijn gecontroleerd. De Terraform- en Ansible-configuratie staat voorlopig op de Management-VM.
+- Op de test-VM zijn Docker Engine 29.10.2 en Compose v5.8.1 geïnstalleerd en functioneel gecontroleerd. Lars herhaalde T14 op deze VM voor [PR #18](https://github.com/Salase-Digital/PreviewSpace/pull/18). De monitoringstack is gemerged.
+- Lars testte de Flask-app van [PR #19](https://github.com/Salase-Digital/PreviewSpace/pull/19) vanuit een schone Windows-kopie van commit `422fb81` met Python 3.12.10. Pytest gaf 5 geslaagde tests. De hoofdpagina, versie en healthcheck zijn via Flask en Waitress gecontroleerd.
+- Volgende stappen: Docker en persoonlijke toegang voor Sam op de runtime-VM. Daarna de monitoring-VM provisionen en Sennes toegang testen. De koppeling van monitoring aan echte previews volgt tijdens integratie.
