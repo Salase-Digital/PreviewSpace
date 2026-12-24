@@ -67,12 +67,812 @@
   ],
   "panels": [
     {
+      "id": 100,
+      "type": "stat",
+      "title": "100 · ps-vpn01 · VPN",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max(up{job=\"hosts\",host=\"vpn\"}) or vector(0))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Metrics available",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Exporter scrape status; no current data does not establish VM power status. 0 also covers an unconfigured target."
+    },
+    {
+      "id": 101,
+      "type": "stat",
+      "title": "101 · ps-runtime01 · runtime",
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max(up{job=\"hosts\",host=\"runtime\"}) or vector(0))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Metrics available",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Exporter scrape status; no current data does not establish VM power status. 0 also covers an unconfigured target."
+    },
+    {
+      "id": 102,
+      "type": "stat",
+      "title": "102 · ps-monitor01 · monitoring",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max(up{job=\"hosts\",host=\"monitoring\"}) or vector(0))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Metrics available",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Exporter scrape status; no current data does not establish VM power status. 0 also covers an unconfigured target."
+    },
+    {
+      "id": 103,
+      "type": "stat",
+      "title": "103 · ps-test01 · test",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max(up{job=\"hosts\",host=\"test\"}) or vector(0))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Metrics available",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Exporter scrape status; no current data does not establish VM power status. 0 also covers an unconfigured target."
+    },
+    {
+      "id": 104,
+      "type": "stat",
+      "title": "104 · ps-ci01 · CI",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(max(up{job=\"hosts\",host=\"ci\"}) or vector(0))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Metrics available",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Exporter scrape status; no current data does not establish VM power status. 0 also covers an unconfigured target."
+    },
+    {
+      "id": 110,
+      "type": "stat",
+      "title": "vCPU observed",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count by (host) (node_cpu_seconds_total{mode=\"idle\",host=~\"$host\"})",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 111,
+      "type": "stat",
+      "title": "RAM capacity",
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_memory_MemTotal_bytes{host=~\"$host\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 112,
+      "type": "stat",
+      "title": "RAM used",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_memory_MemTotal_bytes{host=~\"$host\"} - node_memory_MemAvailable_bytes{host=~\"$host\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 113,
+      "type": "stat",
+      "title": "Root filesystem capacity",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_filesystem_size_bytes{mountpoint=\"/\",host=~\"$host\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 114,
+      "type": "stat",
+      "title": "Root filesystem used",
+      "gridPos": {
+        "x": 6,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "node_filesystem_size_bytes{mountpoint=\"/\",host=~\"$host\"} - node_filesystem_free_bytes{mountpoint=\"/\",host=~\"$host\"}",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 115,
+      "type": "stat",
+      "title": "VPN status source",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "((previewspace_openvpn_read_success{job=\"hosts\",host=\"vpn\"} == 1) and on(instance,job,host) (time() - previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} < 120)) or vector(0)",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "No current data",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Current",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Fresh successful read is required; missing exporter, stopped timer and invalid status all show no current data."
+    },
+    {
+      "id": 116,
+      "type": "stat",
+      "title": "VPN active sessions",
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "previewspace_openvpn_sessions{job=\"hosts\",host=\"vpn\"} and on(instance,job,host) ((previewspace_openvpn_read_success{job=\"hosts\",host=\"vpn\"} == 1) and on(instance,job,host) (time() - previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} < 120))",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 117,
+      "type": "stat",
+      "title": "VPN last successful read",
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} > 0) * 1000",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso",
+          "noValue": "No current data",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00e5ff"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      }
+    },
+    {
+      "id": 118,
+      "type": "table",
+      "title": "VPN active clients · connected since",
+      "description": "No rows can mean zero sessions; check VPN status source and session count above.",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 9
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(previewspace_openvpn_client_connected_since_seconds{job=\"hosts\",host=\"vpn\"} and on(instance,job,host) ((previewspace_openvpn_read_success{job=\"hosts\",host=\"vpn\"} == 1) and on(instance,job,host) (time() - previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} < 120))) * 1000",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "instance": true,
+              "job": true,
+              "host": true,
+              "role": true,
+              "session_start": true
+            },
+            "renameByName": {
+              "client": "Client",
+              "Value": "Connected since"
+            },
+            "indexByName": {
+              "client": 0,
+              "Value": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "No current data"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Connected since"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsIso"
+              },
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
       "id": 1,
       "type": "gauge",
       "title": "CPU now",
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 25,
         "w": 6,
         "h": 6
       },
@@ -138,7 +938,7 @@
       "title": "RAM now",
       "gridPos": {
         "x": 6,
-        "y": 0,
+        "y": 25,
         "w": 6,
         "h": 6
       },
@@ -204,7 +1004,7 @@
       "title": "Fullest disk now",
       "gridPos": {
         "x": 12,
-        "y": 0,
+        "y": 25,
         "w": 6,
         "h": 6
       },
@@ -270,7 +1070,7 @@
       "title": "Uptime",
       "gridPos": {
         "x": 18,
-        "y": 0,
+        "y": 25,
         "w": 6,
         "h": 6
       },
@@ -317,7 +1117,7 @@
       "title": "CPU usage",
       "gridPos": {
         "x": 0,
-        "y": 6,
+        "y": 31,
         "w": 12,
         "h": 8
       },
@@ -419,7 +1219,7 @@
       "title": "RAM usage",
       "gridPos": {
         "x": 12,
-        "y": 6,
+        "y": 31,
         "w": 12,
         "h": 8
       },
@@ -521,7 +1321,7 @@
       "title": "Storage in use",
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 39,
         "w": 12,
         "h": 9
       },
@@ -589,7 +1389,7 @@
       "title": "Network traffic",
       "gridPos": {
         "x": 12,
-        "y": 14,
+        "y": 39,
         "w": 12,
         "h": 9
       },
