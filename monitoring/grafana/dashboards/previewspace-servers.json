@@ -643,7 +643,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "((previewspace_openvpn_read_success{job=\"hosts\",host=\"vpn\"} == 1) and on(instance,job,host) (time() - previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} < 120)) or vector(0)",
+          "expr": "max((previewspace_openvpn_read_success{job=\"hosts\",host=\"vpn\"} == 1) and on(instance,job,host) (time() - previewspace_openvpn_last_success_timestamp_seconds{job=\"hosts\",host=\"vpn\"} < 120)) or vector(0)",
           "instant": true,
           "range": false,
           "datasource": {
