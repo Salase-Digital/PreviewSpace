@@ -1,7 +1,7 @@
 # PreviewSpace
 
 **Salase Digital - Sam, Lars en Senne - DevOps, Thomas More**  
-**Planversie:** 1.0, 4 december 2026. **Stand op 22 december 2026:** Proxmox, VPN, runtime- en test-VM draaien. De monitoringstack is op de test-VM beproefd. Zie de [voortgang en overdracht](docs/06-voortgang-en-overdracht.md).
+**Planversie:** 1.0, 4 december 2026. **Projectstand:** De publieke HTTPS-demo draait. Jenkins heeft een geteste image naar GHCR gepubliceerd en heeft via een handmatige job een tijdelijke preview uitgerold en opgeruimd. Uitrol bij het openen, bijwerken en sluiten van pull requests staat nog open. Zie de [voortgang en overdracht](docs/06-voortgang-en-overdracht.md).
 
 PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren, image bouwen, eigen URL aanbieden, bijwerken bij nieuwe commits en opruimen bij sluiten of samenvoegen.
 
