@@ -67,4 +67,27 @@ pipeline {
             }
         }
     }
+    post {
+        success {
+            script {
+                if (env.JOB_NAME == 'previewspace-main-check') {
+                    def dashboardCommit = sh(
+                        returnStdout: true,
+                        script: 'git rev-parse HEAD'
+                    ).trim()
+                    def dashboardHash = sh(
+                        returnStdout: true,
+                        script: "sha256sum monitoring/grafana/dashboards/previewspace-servers.json | cut -d ' ' -f 1"
+                    ).trim()
+
+                    build job: 'previewspace-monitoring/dashboard-deploy-verify',
+                        wait: false,
+                        parameters: [
+                            string(name: 'DASHBOARD_COMMIT', value: dashboardCommit),
+                            string(name: 'DASHBOARD_SHA256', value: dashboardHash)
+                        ]
+                }
+            }
+        }
+    }
 }
