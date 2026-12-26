@@ -100,3 +100,35 @@ Code, configuratie, commentaar in de code, alert- en metricnamen en scriptuitvoe
 - De link naar Grafana op de statuspagina gaat uit van dezelfde host en poort 3000.
 - Geen Alertmanager: alerts worden niet verstuurd.
 - Geen HTTPS-vertrouwen ingesteld voor previews met een interne CA; zie de opmerking in `blackbox/blackbox.yml`.
+
+## Hostoverzicht en OpenVPN: eerste reviewversie
+
+Het Servers-dashboard behoudt de bestaande grafieken en toont vijf vaste VM-rollen, met een afzonderlijke status voor de scrape. `No current data` betekent dat een target ontbreekt of niet succesvol scraped; dit zegt niets over de energiestatus van de VM. De capaciteit en uptime zijn wat node-exporter in de guest waarneemt, geen Proxmox-toewijzing. De selector bevat alleen hosts waarvoor metrics zijn gezien. De bovenste vijf statuskaarten blijven altijd zichtbaar. Schijfmetingen betreffen het rootbestandssysteem; overige mountpoints staan in de bestaande grafiek.
+
+Voorbeeld van het bestaande hosttargetformaat, pas na afspraak invullen:
+
+```yaml
+- targets: ["REPLACE_WITH_INTERNAL_ADDRESS:9100"]
+  labels:
+    host: vpn  # kies vpn, runtime, test of ci
+    role: vpn
+```
+
+### Voorstel voor Lars na review
+
+1. Vergelijk eerst de draaiende Prometheus Targets-pagina en de huidige configuratie met deze repository; dit is in deze opdracht niet op de VM gecontroleerd. Behoud vooraf de bestaande release en configuratie voor terugkeer.
+2. Gebruik node-exporter per Linux-VM, alleen via interne adressen bereikbaar; beperk met firewallregels de exporterpoort 9100 tot de monitoring-VM. Grafana en Prometheus blijven intern. Voeg eerst slechts één bijkomende VM toe: maak volgens het onderstaande bestaande targetformaat een bestand onder `targets/hosts/` en vervang de placeholders met de afgesproken interne bestemming en rol en controleer Targets, actuele metrics en het Servers-dashboard. Voeg pas na die proef de andere targets toe. `monitoring.yml` blijft zoals het is.
+3. Voor VPN: bevestig met Lars de werkelijke OpenVPN-statusversie en kolomkoppen. De omzetter ondersteunt status-versie 2 (CSV) en 3 (tabs), met `UPDATED`-epoch en de clientkolommen `Common Name` en `Connected Since (time_t)`. Een afwijkende, oude, onvolledige of onleesbare bron geeft `read_success 0` en geen sessiemetrics. Geen publiek IP, sleutel, wachtwoord of clientprofielbestand wordt overgenomen; de Common Name is wel zichtbaar als label voor bevoegde interne dashboardgebruikers. Stem die zichtbaarheid en bewaartermijn af.
+4. Op ps-vpn01: installeer Python 3 en de omzetter volgens de afgesproken beheerprocedure; maak een beperkte serviceaccount die uitsluitend het statusbestand kan lezen en de textfile-map kan schrijven. Activeer voor de node-exporter de textfile collector met `--collector.textfile.directory=/var/lib/node_exporter/textfile_collector`. Richt volgens de bestaande beheerprocedure een periodieke taak in die `python3 status_to_metrics.py --status /run/openvpn-server/status-previewspace.log --output /var/lib/node_exporter/textfile_collector/openvpn.prom --max-age 120` uitvoert. Stem daadwerkelijk account, pad, rechten en sandboxing af. De timer loopt elke 30 seconden; zowel het statusbestand als de laatste geslaagde uitlezing mag maximaal 120 seconden oud zijn. De OpenVPN-statusupdate moet daarom aantoonbaar vaker dan elke 120 seconden plaatsvinden en de VM-klokken moeten juist lopen.
+5. Controleer in Prometheus `up{job="hosts",host="vpn"}`, `previewspace_openvpn_read_success`, `previewspace_openvpn_sessions` en `previewspace_openvpn_last_success_timestamp_seconds`. Bekijk in Grafana zowel een nulwaarde met actuele bron als een ontbrekende/verouderde bron. Test met toestemming een fictief testprofiel verbinden en verbreken, en apart een gecontroleerd verouderde of onleesbare bron; leg geen echte labels of adressen vast in openbaar bewijs. Controleer dat de oude sessie uit de tabel verdwijnt. Deze echte praktijktests zijn niet uitgevoerd.
+6. Terugzetten: schakel alleen de nieuwe timer uit, herstel de eerder bewaarde exporterinstellingen en herstart de betrokken exporter volgens de lokale beheerprocedure; verwijder uitsluitend de voor deze wijziging toegevoegde textfile en targetbestanden. Zet op de monitoring-VM de eerder bewaarde release/dashboardbestanden terug en herlaad Prometheus/herstart Grafana volgens de bestaande procedure. Controleer Targets en de bestaande dashboards opnieuw. Laat volumes en historische data intact.
+
+De omzetter schrijft atomair een `.prom`-bestand. Bij fout blijven alleen `read_success 0` en de laatste geslaagde uitlezing over; een stilgevallen timer wordt door de tijdscontrole in het dashboard zichtbaar. Een exporter die zelf wegvalt, levert ook geen actuele sessiegegevens. De tabel kan bij nul clients leeg zijn: onderscheid dit via de bronstatus en de sessieteller. De implementatie veronderstelt dat gelijktijdige sessies van dezelfde Common Name niet in dezelfde seconde beginnen; bij een dubbele combinatie weigert de omzetter de volledige uitlezing. Dan moet het sessiecontract worden uitgebreid zonder IP-adressen te publiceren.
+
+Lokale fixturetests: `python -m unittest discover -s monitoring/tests -v`. De fixtures gebruiken verzonnen labels, geen netwerk of echte VPN. Dit bewijst de weergave in een draaiende Grafana niet.
+
+### Vervolg buiten deze eerste wijziging
+
+- Containers: bepaal samen met Sam en Lars welke PreviewSpace-containers zichtbaar zijn en kies een bron voor status, image, CPU, geheugen en limieten. Een Docker-API/socket heeft gevoelige rechten; stem die eerst af. Eerste proef: één draaiende en één gestopte container vergelijken met een afzonderlijk onbereikbaar HTTP-target. De bestaande blackbox-job levert alleen preview-HTTP-status en responstijd.
+- Jenkins: bevestig een beperkte bron voor controllerstatus, agentstatus en laatste build, inclusief rechten en agentlocatie op ps-test01. Test eerst controller en agent afzonderlijk; er zijn hier geen bewezen CI-metrics beschikbaar.
+- Proxmox-powerstatus en toegewezen hardware vereisen eventueel een afzonderlijke alleen-lezen bron na akkoord van Lars. Een weggevallen exporter kan geen onderscheid maken tussen een stilgelegde VM en een netwerk- of exporterstoring.
