@@ -1,0 +1,14 @@
+http:
+  routers:
+    preview:
+      entryPoints:
+        - websecure
+      rule: "Host(`previewspace-salase.duckdns.org`)"
+      service: preview
+      tls:
+        certResolver: duckdns
+  services:
+    preview:
+      loadBalancer:
+        servers:
+          - url: "http://previewspace-ghcr-preview-app-1:8080"

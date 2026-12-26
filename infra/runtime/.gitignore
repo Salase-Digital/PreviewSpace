@@ -1,0 +1,3 @@
+/traefik/acme/
+/traefik/duckdns.token
+/app/.env

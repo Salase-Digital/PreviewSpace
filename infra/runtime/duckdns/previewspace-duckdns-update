@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
+
+token_path = Path("/home/ubuntu/previewspace-traefik-https/duckdns.token")
+token = token_path.read_text(encoding="utf-8").strip()
+if not token:
+    raise SystemExit("DuckDNS token file is empty")
+
+query = urlencode({"domains": "previewspace-salase", "token": token, "ip": ""})
+try:
+    with urlopen(f"https://www.duckdns.org/update?{query}", timeout=15) as response:
+        result = response.read().decode().strip()
+except OSError:
+    raise SystemExit("Could not complete the DuckDNS update") from None
+
+if result != "OK":
+    raise SystemExit("DuckDNS did not accept the update")
+print("DuckDNS IPv4 update accepted")
