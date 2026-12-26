@@ -1,0 +1,24 @@
+services:
+  traefik:
+    image: traefik@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
+    restart: unless-stopped
+    ports:
+      - "192.168.0.12:443:8443"
+    volumes:
+      - ./routes:/etc/traefik/routes:ro
+      - ./acme:/acme
+      - ./duckdns.token:/run/secrets/duckdns_token:ro
+    environment:
+      DUCKDNS_TOKEN_FILE: /run/secrets/duckdns_token
+    command:
+      - --entrypoints.websecure.address=:8443
+      - --providers.file.directory=/etc/traefik/routes
+      - --certificatesresolvers.duckdns.acme.storage=/acme/acme.json
+      - --certificatesresolvers.duckdns.acme.dnschallenge.provider=duckdns
+    networks:
+      - preview
+
+networks:
+  preview:
+    external: true
+    name: previewspace-ghcr-preview_default

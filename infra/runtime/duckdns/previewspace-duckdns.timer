@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep PreviewSpace DuckDNS IPv4 record up to date
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

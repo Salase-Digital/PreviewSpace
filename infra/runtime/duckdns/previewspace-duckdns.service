@@ -1,0 +1,10 @@
+[Unit]
+Description=Update PreviewSpace DuckDNS IPv4 record
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/local/bin/previewspace-duckdns-update
+NoNewPrivileges=true

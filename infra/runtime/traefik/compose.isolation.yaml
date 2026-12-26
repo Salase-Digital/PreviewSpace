@@ -1,0 +1,10 @@
+services:
+  traefik:
+    networks:
+      - preview
+      - internal_preview
+
+networks:
+  internal_preview:
+    external: true
+    name: previewspace-preview-internal
