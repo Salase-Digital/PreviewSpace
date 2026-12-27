@@ -1,17 +1,98 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en" style="{% for name, value in colors.items() %}--{{ name }}: {{ value }}; {% endfor %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PreviewSpace demo</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {# Relative URLs on purpose: a preview is served under /pr-<number>/, and Traefik strips that prefix. #}
+    <link rel="icon" href="static/salase-icon.svg">
+    <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
-    <main class="kaart">
-        <p class="label">Voorbeeldapplicatie</p>
-        <h1>PreviewSpace demo</h1>
-        <p>Deze website laat zien welke versie van onze app draait.</p>
-        <p class="versie">Versie: <strong>{{ version }}</strong></p>
+    <header class="bar">
+        <a class="brand" href="#launch"><img src="static/salase-icon.svg" alt="" width="28" height="29">PreviewSpace demo</a>
+        <span class="badge" id="where">Demo</span>
+        <nav>
+            <a href="#game">Bug Blaster</a>
+            <a href="#pipeline">How it works</a>
+            <button type="button" id="sound" aria-pressed="false">Sound off</button>
+            <button type="button" id="present" aria-pressed="false">Big screen</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="stage" id="launch">
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <div class="console">
+                <h1>{{ headline }}</h1>
+                <p class="lead">Next stop: <b>{{ planet.name }}</b>, the {{ planet.kind }} world that belongs to this commit. Another commit gets another planet.</p>
+                <div class="gauge" id="gauge" role="progressbar" aria-label="Fuel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gauge-fill"></i></div>
+                <p class="gauge-text"><span id="fuel">Connecting…</span><span id="crew"></span></p>
+                <button type="button" class="boost" id="boost">Add fuel</button>
+                <p class="you">You fly as <b id="callsign">…</b><span id="taps"></span></p>
+                <ol class="boosters" id="boosters" aria-label="Top boosters of this mission"></ol>
+            </div>
+            <div class="join" id="join" hidden>
+                <div id="qr"></div>
+                <p><b>Scan and join the crew</b><span id="join-url"></span></p>
+            </div>
+            <p class="countdown" id="countdown" aria-live="assertive"></p>
+        </section>
+
+        <section class="game" id="game">
+            <div class="game-text">
+                <h2>Bug Blaster</h2>
+                <p>Stop the bugs before they reach production. Five hits and the release is over.</p>
+                <ul class="legend">
+                    <li><i class="dot bug"></i>Bug: 10 points</li>
+                    <li><i class="dot conflict"></i>Merge conflict: 40 points, splits in two</li>
+                    <li><i class="dot hotfix"></i>Hotfix: triple shot</li>
+                    <li><i class="dot rollback"></i>Rollback: restores one health</li>
+                </ul>
+                <h3>Best pilots on this preview</h3>
+                <ol class="scores" id="scores"><li class="empty">No scores yet. Set the first one.</li></ol>
+            </div>
+            <div class="arcade">
+                <canvas id="arcade" width="480" height="600" aria-label="Bug Blaster playing field"></canvas>
+                <div class="overlay" id="overlay">
+                    <p id="overlay-title">Ready for release?</p>
+                    <p id="overlay-text">Move with your mouse, finger or arrow keys. Your ship fires by itself.</p>
+                    <button type="button" class="boost" id="play">Start game</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pipeline" id="pipeline">
+            <h2>How this version got here</h2>
+            <ol class="steps">
+                <li><b>Pull request</b>A teammate proposes a change on GitHub.</li>
+                <li><b>Tests</b>Jenkins runs pytest. If a test fails, nothing is deployed.</li>
+                <li><b>Image</b>The tested commit becomes one Docker image in GHCR.</li>
+                <li class="here"><b>Preview</b>Traefik gives the container its own address. You are here.</li>
+                <li><b>Clean-up</b>When the pull request closes, this preview disappears.</li>
+            </ol>
+            <dl class="facts">
+                <div><dt>Commit</dt><dd class="version"><strong>{{ version }}</strong> <a id="commit-link" hidden>View commit</a></dd></div>
+                <div><dt>Planet</dt><dd>{{ planet.name }}, {{ planet.kind }} world{% if planet.rings %} with rings{% endif %}, {{ planet.moons }} moon{{ "" if planet.moons == 1 else "s" }}</dd></div>
+                <div><dt>Running for</dt><dd id="uptime">…</dd></div>
+                <div><dt>Missions flown</dt><dd id="launches">…</dd></div>
+            </dl>
+            <p class="note">Crew, fuel and scores live in the memory of this one container. Two previews never share them, and a new deployment starts clean.</p>
+        </section>
     </main>
+
+    <footer>
+        <p><b>Version {{ release }}, build {{ build }}</b></p>
+        <p>The build number changes by itself with every change to the app.</p>
+    </footer>
+
+    <div class="notice" id="notice" role="status" hidden><p id="notice-text"></p><button type="button" id="notice-action" hidden>Load it now</button></div>
+
+    <script type="application/json" id="boot">{{ boot | tojson }}</script>
+    <script src="static/vendor/qrcode.js" defer></script>
+    <script src="static/js/sound.js" defer></script>
+    <script src="static/js/scene.js" defer></script>
+    <script src="static/js/game.js" defer></script>
+    <script src="static/js/main.js" defer></script>
 </body>
 </html>

@@ -78,3 +78,12 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 - **P08:** [PR #29](https://github.com/Salase-Digital/PreviewSpace/pull/29) legt de runtimeconfiguratie vast. De hoofddemo was via 5G bereikbaar na een herstart van de runtime-VM. De automatische DuckDNS-update is bevestigd. Een volledige heropbouw vanuit Git en een echte WAN-IP-wissel zijn nog te testen.
 - **P09:** [PR #30](https://github.com/Salase-Digital/PreviewSpace/pull/30) voegt het beheerscript voor PR-previews toe. Een update naar een tweede image en herstel bij een gesimuleerde verificatiefout zijn op de runtime-VM getest met scriptcommit `44e5679`. Jenkins-job `previewspace-images/runtime-ssh-check #2` weigerde een niet-toegestane opdracht, rolde testpreview `999999` met een reeds opgehaald image uit en verifieerde de URL via HTTPS. De job ruimde de route en container daarna op. De hoofddemo gaf aan het einde status ok.
 - **Volgende integratie:** Laat Jenkins handmatig een echte PR-preview uitrollen met de commit en digest uit de bijbehorende geteste build. Test daarna automatisch ophalen uit GHCR, koppeling aan openen/bijwerken/sluiten van PR's en het toevoegen en opruimen van monitoringtargets.
+
+## Aanvulling - 27 december 2026: uitgebreide demo-app (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** de app toonde alleen een versie. Senne vraagt een leukere, uitgebreide app om het project mee voor te stellen.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd. De QR-code gebruikt `qrcode-generator` 2.0.4 (MIT), opgenomen in `app/static/vendor/`.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 37 geslaagd. In een testcontainer met de limieten van de server (128 MB, 0,5 CPU, geen capabilities) draaiden drie versies achter Traefik v3.5 onder `/`, `/pr-12/` en `/pr-13/`. Met 60 gelijktijdige gebruikers gaven 2280 verzoeken geen fouten; de container gebruikte ongeveer 23 MB. Uitgevoerd door Claude in opdracht van Senne.
+5. **Opgelost:** de vorige app laadde `/static/style.css` vanaf de hoofdmap. Onder `/pr-<nummer>/` kwam die stijl daardoor van de hoofddemo en niet van de preview.
+6. **Open:** nog niet uitgerold op `ps-runtime01`. De app valt onder het onderdeel van Sam; review door Sam en Lars.
