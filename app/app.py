@@ -8,12 +8,21 @@ from flask import Flask, abort, jsonify, render_template, request, send_from_dir
 
 from app.build import build_id
 from app.control import GAMES, LAUNCH_SECONDS, REACTIONS, TAP_BURST, MissionControl
-from app.planet import planet_for
 
 ID_PATTERN = re.compile(r"[0-9a-f]{16}")
 MAX_SCORE = 1_000_000
 STATIC = Path(__file__).parent / "static"
 COMPRESSED = {".js", ".css", ".svg", ".txt"}
+
+# The planet in the scene. It is the same for every commit until somebody changes it here.
+PLANET = {
+    "name": "Zaneilia",
+    "kind": "lava",  # ocean, lava, ice, gas, jungle or desert
+    "hue": 262,
+    "rings": False,
+    "moons": 3,
+    "seed": 1002885671,  # shape of the surface
+}
 
 
 @cache
@@ -60,16 +69,15 @@ def create_app(control=None):
     @app.get("/")
     def index():
         version = current_version()
-        planet = planet_for(version)
         return render_template(
             "index.html",
             version=version,
-            planet=planet,
+            planet=PLANET,
             build=build,
             boot={
                 "version": version,
                 "build": build,
-                "planet": planet,
+                "planet": PLANET,
                 "launchSeconds": LAUNCH_SECONDS,
                 "maxTaps": TAP_BURST,
             },

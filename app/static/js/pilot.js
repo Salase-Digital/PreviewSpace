@@ -42,7 +42,7 @@ export function createPilot(theme, toast, onPaint) {
   }
 
   function render() {
-    swatches($("liveries"), "livery", LIVERIES, (o) => `linear-gradient(135deg, ${o.hull} 50%, ${o.trim === "theme" ? theme.accent2 : o.trim} 50%)`);
+    swatches($("liveries"), "livery", LIVERIES, (o) => `linear-gradient(135deg, ${o.hull} 50%, ${o.trim === "theme" ? theme.rocket : o.trim} 50%)`);
     swatches($("trails"), "trail", FLAMES, (o) => `linear-gradient(${o.colors.join(", ")})`);
     $("badges").replaceChildren(...Object.entries(BADGES).map(([id, badge]) =>
       el("li", { className: pilot.earned.includes(id) ? "earned" : "" }, el("b", { textContent: badge.name }), el("span", { textContent: badge.text }))));
@@ -59,7 +59,7 @@ export function createPilot(theme, toast, onPaint) {
       save("pilot", pilot);
       const [type, name] = BADGES[id].unlocks;
       const prize = type === "livery" ? `${LIVERIES[name].name} paint` : `${FLAMES[name].name} flame`;
-      toast(`Badge earned: ${BADGES[id].name}. ${prize} is waiting in the hangar.`, "Open hangar", () => { location.hash = "hangar"; });
+      toast(`${BADGES[id].name}: ${prize} unlocked`, "Hangar", () => { location.hash = "hangar"; });
       sound.right();
       render();
     },

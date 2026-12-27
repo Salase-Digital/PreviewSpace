@@ -9,8 +9,9 @@ Deze Flask-app is de demo voor de presentatie: een website in een
 - **Launch:** iedereen die de pagina opent, vult samen dezelfde tank. Is die
   vol, dan vertrekt de raket op alle schermen tegelijk. Reacties (emoji's)
   verschijnen ook bij iedereen.
-- **Planeet per commit:** naam, soort en kleur volgen uit `APP_VERSION`.
-  Een andere commit geeft een andere planeet.
+- **Vast uiterlijk:** planeet, thema en raketkleur zijn vaste instellingen.
+  Een andere commit toont dus dezelfde scène, tot iemand een instelling
+  wijzigt. Alleen de commit en het build-id veranderen vanzelf.
 - **Arcade:** Bug Blaster (golven, upgrades, eindbazen) en Warp Runner (3D).
   Elke preview heeft een eigen scorebord.
 - **Quiz:** zes vragen over PreviewSpace, op alle schermen tegelijk. Iedereen
@@ -38,13 +39,21 @@ gegenereerd: bezoekers kunnen geen eigen tekst op het scherm zetten.
    met **Big screen**.
 2. Open op GitHub de branch van die pull request en pas één regel aan met het
    potlood:
-   - kleuren: bovenaan in `app/static/style.css`, bijvoorbeeld
+   - raketkleur, van blauw naar groen: `--rocket: #2fd36b;` bovenaan in
+     `app/static/style.css`. Alleen de neus en de vinnen veranderen;
+   - alle kleuren samen: bovenaan in `app/static/style.css`, bijvoorbeeld
      `--accent: #ffb020;` en `--accent2: #ff5a36;`;
    - titel: `Fuel the rocket together` in `app/templates/index.html`;
    - versie: `Version 3.0` onderaan in datzelfde bestand.
 3. Commit op dezelfde branch en laat de preview opnieuw uitrollen.
 4. De open pagina merkt de nieuwe versie zelf op, herlaadt en toont de oude
-   en de nieuwe versie. Ook de planeet is veranderd.
+   en de nieuwe versie. De rest van de
+   scène blijft gelijk.
+
+Wie in de hangar een andere verf koos, ziet de raketkleur niet veranderen in
+die browser. Kies daar eerst **Classic**, of gebruik een nieuw venster.
+
+De planeet staat als `PLANET` in `app/app.py`.
 
 Het build-id naast de versie wordt berekend uit de bestanden in `app/`. Het
 verandert dus bij elke wijziging aan de app, ook als niemand het

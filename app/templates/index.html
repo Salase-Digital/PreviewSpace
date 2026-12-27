@@ -32,7 +32,7 @@
     <main>
         <section class="view" id="view-home">
             <h1>Fuel the rocket together</h1>
-            <p class="lead">Everybody on this page fills the same tank. When it is full, we fly to <b>{{ planet.name }}</b>, the {{ planet.kind }} world that belongs to this commit.</p>
+            <p class="lead">Everybody on this page fills the same tank. When it is full, we fly to <b>{{ planet.name }}</b>, the {{ planet.kind }} world.</p>
             <div class="gauge" id="gauge" role="progressbar" aria-label="Fuel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="gauge-fill"></i></div>
             <p class="gauge-text"><span id="fuel">Connecting…</span><span id="crew"></span></p>
             <button type="button" class="action big" id="boost">Add fuel</button>
@@ -78,7 +78,7 @@
             </div>
             <dl class="facts">
                 <div><dt>Commit of this page</dt><dd class="version"><strong>{{ version }}</strong> <a id="commit-link" hidden>View commit</a></dd></div>
-                <div><dt>Its planet</dt><dd>{{ planet.name }}, {{ planet.kind }} world{% if planet.rings %} with rings{% endif %}, {{ planet.moons }} moon{{ "" if planet.moons == 1 else "s" }}</dd></div>
+                <div><dt>Planet</dt><dd>{{ planet.name }}, {{ planet.kind }} world{% if planet.rings %} with rings{% endif %}, {{ planet.moons }} moon{{ "" if planet.moons == 1 else "s" }}</dd></div>
                 <div><dt>Running for</dt><dd id="uptime">…</dd></div>
                 <div><dt>Missions flown</dt><dd id="launches">…</dd></div>
             </dl>

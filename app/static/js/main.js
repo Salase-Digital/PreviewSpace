@@ -12,7 +12,7 @@ import { ARRIVAL, COUNTDOWN, createUniverse } from "./universe.js";
 const boot = JSON.parse($("boot").textContent);
 // The 3D world uses the colours at the top of style.css.
 const css = getComputedStyle(document.documentElement);
-boot.colors = Object.fromEntries(["bg", "panel", "accent", "accent2"].map((name) => [name, css.getPropertyValue(`--${name}`).trim()]));
+boot.colors = Object.fromEntries(["bg", "panel", "accent", "accent2", "rocket"].map((name) => [name, css.getPropertyValue(`--${name}`).trim()]));
 const PLACES = ["home", "arcade", "quiz", "pipeline", "hangar"];
 const REACTIONS = ["🚀", "🔥", "👏", "😂", "🤯", "🐛"];
 const POLL_MS = 1000;
@@ -46,15 +46,30 @@ let runRequest = null;
 
 const presenting = () => document.body.classList.contains("presenting");
 
+// Short messages, one at a time. They wait while somebody is playing a game.
+const messages = [];
 function toast(text, label, act) {
+  messages.push({ text, label, act });
+  nextToast();
+}
+
+function nextToast() {
+  if ($("toasts").childElementCount || !messages.length || (game && $("dialog").hidden)) return;
+  const { text, label, act } = messages.shift();
   const box = el("div", { className: "toast" }, el("p", { textContent: text }));
+  const close = () => {
+    clearTimeout(timer);
+    box.remove();
+    nextToast();
+  };
+  const timer = setTimeout(close, 3500);
+  box.addEventListener("click", close);
   if (label) {
     const button = el("button", { type: "button", textContent: label });
-    button.addEventListener("click", () => { box.remove(); act(); });
+    button.addEventListener("click", act);
     box.append(button);
   }
   $("toasts").append(box);
-  setTimeout(() => box.remove(), 8000);
 }
 
 function notice(text, withAction = false) {
@@ -273,6 +288,7 @@ function dialog(title, text, options) {
     return button;
   }));
   $("dialog").hidden = false;
+  nextToast();
   $("dialog-options").firstElementChild.focus({ preventScroll: true });
 }
 
@@ -298,6 +314,7 @@ function quit() {
   $("play").hidden = true;
   document.body.classList.remove("playing");
   if (updateReady) location.reload();
+  nextToast();
 }
 
 async function gameOver({ score, detail }) {

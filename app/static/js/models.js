@@ -33,6 +33,9 @@ export function random(seed) {
   };
 }
 
+// How many particles to add in this frame, so the look does not depend on the frame rate.
+export const portion = (perSecond, dt) => Math.floor(perSecond * dt + Math.random());
+
 const KINDS = ["ocean", "lava", "ice", "gas", "jungle", "desert"];
 const PALETTES = {
   ocean: (h) => ({ deep: [205 + h / 20, 0.85, 0.3], shore: [44, 0.5, 0.6], land: [95 + h / 8, 0.45, 0.3], high: [30, 0.2, 0.5], glow: [200, 0.95, 0.62], level: 0.5 }),
@@ -165,7 +168,7 @@ export function makeRocket(theme) {
       const livery = LIVERIES[name] || LIVERIES.classic;
       hull.color.set(livery.hull);
       hull.metalness = livery.metal;
-      trim.color.set(livery.trim === "theme" ? theme.accent2 : livery.trim);
+      trim.color.set(livery.trim === "theme" ? theme.rocket : livery.trim);
     },
     setFuel(share) {
       fuel.scale.y = Math.max(0.01, share);

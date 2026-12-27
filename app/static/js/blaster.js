@@ -39,7 +39,7 @@ export function createBlaster(canvas, theme, hooks) {
   let g = null;
   let running = false;
   let last = 0;
-  let trim = theme.accent2;
+  let trim = theme.rocket;
   let hullColor = "#eef4fa";
 
   const has = (id) => g.levels[id] || 0;
@@ -608,7 +608,7 @@ export function createBlaster(canvas, theme, hooks) {
 
   return {
     start(livery) {
-      trim = livery.trim === "theme" ? theme.accent2 : livery.trim;
+      trim = livery.trim === "theme" ? theme.rocket : livery.trim;
       hullColor = livery.hull;
       g = fresh();
       running = true;

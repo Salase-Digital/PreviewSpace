@@ -1,3 +1,4 @@
+import json
 import gzip
 import re
 from pathlib import Path
@@ -8,7 +9,6 @@ from app import control, quiz
 from app.app import create_app
 from app.build import build_id
 from app.control import MissionControl
-from app.planet import KINDS, planet_for
 
 CREW = "0123456789abcdef"
 OTHER = "fedcba9876543210"
@@ -134,21 +134,29 @@ def test_site_colours_are_valid():
     first_block = css[css.index(":root {"):css.index("}")]
     colours = dict(re.findall(r"--(\w+): ([^;]+);", first_block))
 
-    assert set(colours) == {"bg", "panel", "accent", "accent2"}
+    assert set(colours) == {"bg", "panel", "accent", "accent2", "rocket"}
     for name, colour in colours.items():
         assert re.fullmatch(r"#[0-9a-fA-F]{6}", colour), f"--{name}: {colour}"
 
 
-# Planet per commit.
+# The look of the scene does not depend on the commit.
 
 
-def test_same_version_gives_same_planet():
-    assert planet_for("abc") == planet_for("abc")
-    assert planet_for("abc") != planet_for("abd")
+def boot_data(monkeypatch, version):
+    monkeypatch.setenv("APP_VERSION", version)
+    page = create_app().test_client().get("/").get_data(as_text=True)
+    return page, json.loads(re.search(r'<script[^>]* id="boot">(.*?)</script>', page, re.S)[1])
 
 
-def test_every_kind_of_planet_can_appear():
-    assert {planet_for(str(i))["kind"] for i in range(200)} == set(KINDS)
+def test_other_commit_keeps_the_same_scene(monkeypatch):
+    first_page, first = boot_data(monkeypatch, "a" * 40)
+    second_page, second = boot_data(monkeypatch, "b" * 40)
+
+    assert (first.pop("version"), second.pop("version")) == ("a" * 40, "b" * 40)
+    assert first == second
+    assert "a" * 40 in first_page
+    # Apart from the visible commit the whole page is the same.
+    assert first_page.replace("a" * 40, "") == second_page.replace("b" * 40, "")
 
 
 # Shared launch.

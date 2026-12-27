@@ -1,7 +1,7 @@
 // Warp Runner: fly a commit through the pipeline tunnel, all the way to production.
 import * as T from "../vendor/three.js";
 import * as S from "./shaders.js";
-import { FLAMES, Particles, makeRocket } from "./models.js";
+import { FLAMES, Particles, makeRocket, portion } from "./models.js";
 import { sound } from "./sound.js";
 
 const RADIUS = 6.2;
@@ -236,7 +236,7 @@ export function createRunner(universe, theme, hooks) {
     if (!g.over) {
       const v = new T.Vector3();
       const at = new T.Vector3(g.x, g.y, 0.9);
-      for (let i = 0; i < 4; i++) particles.emit(at, v.set((Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 1.5, 9 + Math.random() * 9), flame[i % 3], g.boost ? 0.6 : 0.34, 0.25);
+      for (let n = portion(g.boost ? 90 : 55, dt); n > 0; n--) particles.emit(at, v.set((Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 1.5, 7 + Math.random() * 7), flame[Math.floor(Math.random() * 3)], g.boost ? 0.42 : 0.2, 0.2);
     }
     particles.update(dt);
     camera.position.set(g.x * 0.62 + (Math.random() - 0.5) * g.shake * 0.5, g.y * 0.62 + 0.75 + (Math.random() - 0.5) * g.shake * 0.5, 5.4);

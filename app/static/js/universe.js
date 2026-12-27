@@ -1,7 +1,7 @@
 // The 3D world behind every page. Pages are places; opening one flies the camera there.
 import * as T from "../vendor/three.js";
 import * as S from "./shaders.js";
-import { FLAMES, Particles, SUN, glow, makeBlackHole, makeLabel, makePad, makePipeline, makePlanet, makeRocket, makeStation, random } from "./models.js";
+import { FLAMES, Particles, SUN, glow, makeBlackHole, makeLabel, makePad, makePipeline, makePlanet, makeRocket, makeStation, portion, random } from "./models.js";
 
 const TAU = Math.PI * 2;
 const vec = (x, y, z) => new T.Vector3(x, y, z);
@@ -39,7 +39,7 @@ export function createUniverse(canvas, boot, sound) {
   const accent = new T.Color(theme.accent);
   const accent2 = new T.Color(theme.accent2);
   const pointScale = { value: 600 };
-  let ratio = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75);
+  let ratio = Math.min(devicePixelRatio || 1, small ? 1.4 : 1.75);
   let composer = null;
   let width = 1;
   let height = 1;
@@ -177,8 +177,9 @@ export function createUniverse(canvas, boot, sound) {
   const droneShape = new T.OctahedronGeometry(0.11);
 
   function resize() {
-    width = innerWidth;
-    height = innerHeight;
+    // The canvas ignores the address bar of a phone, so scrolling does not resize the scene.
+    width = canvas.clientWidth || innerWidth;
+    height = canvas.clientHeight || innerHeight;
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
@@ -200,7 +201,7 @@ export function createUniverse(canvas, boot, sound) {
     resize();
   }
 
-  const wide = () => width > 900 && width > height;
+  const wide = () => width > height && (width > 900 || height <= 500);
   function targetOf(name) {
     const p = PLACES[name];
     return { at: p.look.clone().lerp(p.at, wide() ? 1 : p.back), look: p.look, fov: p.fov, shift: p.shift[wide() ? 0 : 1] };
@@ -246,22 +247,23 @@ export function createUniverse(canvas, boot, sound) {
 
   const spray = vec(0, 0, 0);
   const speed = vec(0, 0, 0);
+  let tick = 0;
   function exhaust(amount, scale = 1, power = 1) {
     const down = vec(0, -1, 0).applyQuaternion(rocket.quaternion);
-    for (let i = 0; i < amount; i++) {
+    for (let n = portion(amount * 20, tick); n > 0; n--) {
       spray.copy(rocket.position).addScaledVector(down, -0.1 * scale);
       spray.x += (Math.random() - 0.5) * 0.24 * scale;
       spray.z += (Math.random() - 0.5) * 0.24 * scale;
       speed.copy(down).multiplyScalar((5 + Math.random() * 5) * scale * power);
       speed.x += (Math.random() - 0.5) * 1.6 * scale;
       speed.z += (Math.random() - 0.5) * 1.6 * scale;
-      particles.emit(spray, speed, flame[i % 3], (0.5 + Math.random() * 0.5) * scale, 0.25 + Math.random() * 0.4);
+      particles.emit(spray, speed, flame[Math.floor(Math.random() * 3)], (0.5 + Math.random() * 0.5) * scale, 0.25 + Math.random() * 0.4);
     }
   }
 
   function steam(amount) {
     const grey = new T.Color("#7f8da0");
-    for (let i = 0; i < amount; i++) {
+    for (let n = portion(amount * 20, tick); n > 0; n--) {
       const angle = Math.random() * TAU;
       spray.set(Math.cos(angle) * 0.8, 0.1, Math.sin(angle) * 0.8);
       speed.set(Math.cos(angle) * (3 + Math.random() * 5), 0.4 + Math.random(), Math.sin(angle) * (3 + Math.random() * 5));
@@ -367,6 +369,7 @@ export function createUniverse(canvas, boot, sound) {
 
   function update(dt) {
     clock += dt;
+    tick = dt;
     shake *= Math.exp(-3 * dt);
     thrust = Math.max(0, thrust - dt * 1.8);
     fuelShown = T.MathUtils.damp(fuelShown, fuelGoal, 6, dt);
@@ -401,6 +404,7 @@ export function createUniverse(canvas, boot, sound) {
   let game = null;
   let slow = 0;
   let judged = 0;
+  let before = Infinity;
   function frame(now) {
     requestAnimationFrame(frame);
     if (document.hidden || api.paused) { last = now; return; }
@@ -409,15 +413,21 @@ export function createUniverse(canvas, boot, sound) {
     last = now;
     const dt = Math.min(0.05, real);
     // Weak devices get fewer pixels first and lose the glow after that.
-    if (!api.locked && judged < 400) {
+    // Phones are watched all the time, because they slow down when they get warm.
+    if (!api.locked && real < 0.5 && (small || judged < 400)) {
       judged++;
       slow = slow * 0.95 + real * 0.05;
-      if (judged > 50 && slow > 0.03) {
+      if (judged > 50 && slow > (small ? 0.024 : 0.03)) {
+        // No gain from fewer pixels means that the browser itself limits the speed.
+        const helps = slow < before * 0.92;
+        if (composer) setBloom(false);
+        else if (helps && ratio > 0.8) { before = slow; ratio *= 0.75; resize(); }
+        else {
+          if (!helps) { ratio /= 0.75; resize(); }
+          api.locked = true;
+        }
         judged = 0;
         slow = 0;
-        if (composer) setBloom(false);
-        else if (ratio > 0.8) { ratio *= 0.75; resize(); }
-        else judged = 400;
       }
     }
     if (game) {
@@ -477,6 +487,7 @@ export function createUniverse(canvas, boot, sound) {
 
   addEventListener("resize", () => { resize(); if (!flight) go(place, true); if (game) game.resize(width, height); });
   addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
     pointer.x = event.clientX / width - 0.5;
     pointer.y = event.clientY / height - 0.5;
   });
