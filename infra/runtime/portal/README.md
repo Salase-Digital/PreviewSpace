@@ -49,7 +49,7 @@ cat "$TRAEFIK/routes/preview.yml"
 sudo docker network inspect previewspace-preview-internal --format '{{range .Containers}}{{.Name}} {{end}}'
 ```
 
-Ga alleen verder als `preview.yml` de service `preview` bevat met `http://previewspace-ghcr-preview-app-1:8080`, en als die app en Traefik allebei op het netwerk zitten. Bestaat `routes/portal.yml` al, bekijk dan eerst waar dat vandaan komt.
+Ga alleen verder als de huidige versie verschijnt, `preview.yml` de service `preview` bevat met `http://previewspace-ghcr-preview-app-1:8080`, en die app en Traefik allebei op het netwerk zitten. Bestaat `routes/portal.yml` al, bekijk dan eerst waar dat vandaan komt.
 
 ### 2. Homepage starten
 
@@ -85,7 +85,7 @@ Traefik leest het bestand vanzelf in. Een herstart is niet nodig.
 ```bash
 sleep 5
 curl -fsS --resolve "$RESOLVE" "$URL/" | grep 'id="pr-number"'
-curl -fsS --resolve "$RESOLVE" "$URL/demo/" | grep -o '<strong>[^<]*</strong>' | diff - "$BACKUP/app-version.txt" && echo "same commit"
+curl -fsS --resolve "$RESOLVE" "$URL/demo/" | grep -oF -f "$BACKUP/app-version.txt"
 curl -fsS --resolve "$RESOLVE" "$URL/health"
 curl -fsS --resolve "$RESOLVE" "$URL/demo/health"
 curl -sS --resolve "$RESOLVE" -o /dev/null -w '%{http_code}\n' "$URL/static/style.css"
@@ -93,7 +93,7 @@ curl -sS --resolve "$RESOLVE" -o /dev/null -w '%{http_code}\n' "$URL/pr-999998/h
 sudo docker logs --since 5m previewspace-traefik-traefik-1
 ```
 
-Verwacht: het invoerveld, `same commit`, twee keer status `ok`, `200` en `404`. In het Traefik-log staan geen fouten over `portal`, `demo` of `demo-slash`. Controleer daarna in een browser, op laptop en via 5G op gsm, de demo met stijl en een actieve testpreview: zoeken, openen, kopiëren en de getoonde commit.
+Verwacht: het invoerveld, dezelfde versie als in stap 1, twee keer status `ok`, `200` en `404`. In het Traefik-log staan geen fouten over `portal`, `demo` of `demo-slash`. Controleer daarna in een browser, op laptop en via 5G op gsm, de demo met stijl en een actieve testpreview: zoeken, openen, kopiëren en de getoonde commit.
 
 ## Terugzetten
 

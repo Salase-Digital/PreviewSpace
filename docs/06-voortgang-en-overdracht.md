@@ -78,3 +78,13 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 - **P08:** [PR #29](https://github.com/Salase-Digital/PreviewSpace/pull/29) legt de runtimeconfiguratie vast. De hoofddemo was via 5G bereikbaar na een herstart van de runtime-VM. De automatische DuckDNS-update is bevestigd. Een volledige heropbouw vanuit Git en een echte WAN-IP-wissel zijn nog te testen.
 - **P09:** [PR #30](https://github.com/Salase-Digital/PreviewSpace/pull/30) voegt het beheerscript voor PR-previews toe. Een update naar een tweede image en herstel bij een gesimuleerde verificatiefout zijn op de runtime-VM getest met scriptcommit `44e5679`. Jenkins-job `previewspace-images/runtime-ssh-check #2` weigerde een niet-toegestane opdracht, rolde testpreview `999999` met een reeds opgehaald image uit en verifieerde de URL via HTTPS. De job ruimde de route en container daarna op. De hoofddemo gaf aan het einde status ok.
 - **Volgende integratie:** Laat Jenkins handmatig een echte PR-preview uitrollen met de commit en digest uit de bijbehorende geteste build. Test daarna automatisch ophalen uit GHCR, koppeling aan openen/bijwerken/sluiten van PR's en het toevoegen en opruimen van monitoringtargets.
+
+## Aanvulling - 27 december 2026: homepage met previewzoeker (P08/P09)
+
+1. **Begintoestand en doel:** `/` toonde de Flask-app. Bezoekers moeten een actieve preview op PR-nummer kunnen vinden.
+2. **Gewijzigd:** nieuwe service in `infra/runtime/portal/`, routebestand `infra/runtime/traefik/routes/portal.yml` en de runtimehandleiding. De Flask-app verhuist op de publieke site naar `/demo/`. `/health` en de PR-routes blijven gelijk.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's.
+4. **Controles:** route-, browser- en terugzetproef lokaal geslaagd; zie [bewijs](bewijs/P08-homepage-2026-12-27.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** uitrol en live controles op `ps-runtime01`. Controleer of een Jenkins-job of monitor buiten deze repository op `/` de versie van de app verwacht; die moet dan `/demo/` gebruiken.
+6. **Volgende taak:** Lars en Senne stemmen de uitrol af volgens de [handleiding](../infra/runtime/portal/README.md).
+7. **Besluiten en reviewer:** nog geen review.
