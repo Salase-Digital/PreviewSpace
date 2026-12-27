@@ -1,13 +1,12 @@
-"""Version shown at the bottom of the page.
+"""The build id shown behind the version at the bottom of the page.
 
-RELEASE is raised by hand for a bigger step. The build id is calculated from
-the app files, so it changes by itself with every change to the app.
+It is calculated from the app files, so it changes by itself with every change
+to the app, also when nobody raised the version in index.html.
 """
 
 import hashlib
 from pathlib import Path
 
-RELEASE = "2.0"
 SOURCE = {".py", ".html", ".css", ".js", ".svg", ".txt"}
 
 

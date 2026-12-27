@@ -1,11 +1,12 @@
+import gzip
 import re
 from pathlib import Path
 
 import pytest
 
-from app import control, mission
+from app import control, quiz
 from app.app import create_app
-from app.build import RELEASE, build_id
+from app.build import build_id
 from app.control import MissionControl
 from app.planet import KINDS, planet_for
 
@@ -93,14 +94,14 @@ def test_page_only_uses_relative_urls(client):
     page = client.get("/").get_data(as_text=True)
     links = re.findall(r'(?:src|href)="([^"#]+)"', page)
 
-    assert "static/style.css" in links
+    assert f"assets/{build_id()}/style.css" in links
     for link in links:
         assert not link.startswith(("/", "http")), link
         assert client.get(f"/{link}").status_code == 200
 
     scripts = Path(__file__).parents[1] / "app" / "static" / "js"
     for script in scripts.glob("*.js"):
-        assert not re.search(r"""["'`]/(?:api|static)""", script.read_text()), script.name
+        assert not re.search(r"""["'`]/(?:api|assets)""", script.read_text()), script.name
 
 
 # Version at the bottom of the page.
@@ -109,7 +110,7 @@ def test_page_only_uses_relative_urls(client):
 def test_footer_shows_release_and_build(client):
     footer = client.get("/").get_data(as_text=True).split("<footer>")[1]
 
-    assert f"Version {RELEASE}, build {build_id()}" in footer
+    assert re.search(rf"Version \d+(\.\d+)+, build {build_id()}<", footer)
 
 
 def test_build_changes_with_the_app(tmp_path):
@@ -124,22 +125,18 @@ def test_build_changes_with_the_app(tmp_path):
     assert build_id(tmp_path) != first
 
 
-# Settings for a demo pull request.
+# Colours, easy to change in a demo pull request.
 
 
-def test_selected_theme_exists():
-    assert mission.THEME in mission.THEMES
+def test_site_colours_are_valid():
+    """A typing mistake in a colour stops the pipeline instead of going live."""
+    css = (Path(__file__).parents[1] / "app" / "static" / "style.css").read_text()
+    first_block = css[css.index(":root {"):css.index("}")]
+    colours = dict(re.findall(r"--(\w+): ([^;]+);", first_block))
 
-
-def test_unknown_theme_is_rejected():
-    with pytest.raises(ValueError, match="Unknown theme"):
-        mission.theme_colors("does-not-exist")
-
-
-def test_headline_is_shown(client, monkeypatch):
-    monkeypatch.setattr(mission, "HEADLINE", "A brand new headline")
-
-    assert b"<h1>A brand new headline</h1>" in client.get("/").data
+    assert set(colours) == {"bg", "panel", "accent", "accent2"}
+    for name, colour in colours.items():
+        assert re.fullmatch(r"#[0-9a-fA-F]{6}", colour), f"--{name}: {colour}"
 
 
 # Planet per commit.
@@ -202,7 +199,10 @@ def test_target_grows_with_the_crew(client, clock):
     # The first visitor after the launch starts the mission, so launch once more.
     for number in range(3):
         state = boost(client, control.TAP_BURST, f"{number:016x}")
-    clock.now += control.LAUNCH_SECONDS
+    clock.now += control.LAUNCH_SECONDS - 1
+    for number in range(10):
+        client.get(f"/api/state?crew={number:016x}")
+    clock.now += 1
     state = client.get(f"/api/state?crew={CREW}").get_json()
 
     assert state["target"] == control.TARGET_PER_CREW * 11
@@ -223,7 +223,7 @@ def test_state_needs_a_crew_id(client):
 def test_memory_use_stays_bounded(clock):
     mission_control = MissionControl(clock)
     for number in range(control.MAX_CREW + 50):
-        mission_control.start_run(f"{number:016x}")
+        mission_control.start_run(f"{number:016x}", "runner")
 
     assert len(mission_control._crew) == control.MAX_CREW
     assert len(mission_control._runs) == control.MAX_RUNS
@@ -232,8 +232,8 @@ def test_memory_use_stays_bounded(clock):
 # Game scores.
 
 
-def play(client, clock, score, crew=CREW, seconds=60):
-    run = client.post("/api/runs", json={"crew": crew}).get_json()["run"]
+def play(client, clock, score, crew=CREW, seconds=60, game="blaster"):
+    run = client.post("/api/runs", json={"crew": crew, "game": game}).get_json()["run"]
     clock.now += seconds
     return run, client.post(f"/api/runs/{run}", json={"crew": crew, "score": score})
 
@@ -243,7 +243,8 @@ def test_scoreboard_keeps_the_best_score_per_pilot(client, clock):
     play(client, clock, 200)
     _, response = play(client, clock, 250, OTHER)
 
-    assert [s["score"] for s in response.get_json()["scores"]] == [300, 250]
+    assert [s["score"] for s in response.get_json()["scores"]["blaster"]] == [300, 250]
+    assert response.get_json()["scores"]["runner"] == []
 
 
 def test_run_counts_only_once_and_only_for_its_pilot(client, clock):
@@ -252,7 +253,7 @@ def test_run_counts_only_once_and_only_for_its_pilot(client, clock):
     again = client.post(f"/api/runs/{run}", json={"crew": CREW, "score": 100})
     assert again.status_code == 409
 
-    run = client.post("/api/runs", json={"crew": CREW}).get_json()["run"]
+    run = client.post("/api/runs", json={"crew": CREW, "game": "runner"}).get_json()["run"]
     stolen = client.post(f"/api/runs/{run}", json={"crew": OTHER, "score": 1})
     assert stolen.status_code == 409
 
@@ -261,6 +262,125 @@ def test_impossible_score_is_refused(client, clock):
     _, response = play(client, clock, 100_000, seconds=5)
 
     assert response.status_code == 409
+
+
+def test_unknown_game_is_refused(client):
+    for game in ("chess", None, ["runner"]):
+        assert client.post("/api/runs", json={"crew": CREW, "game": game}).status_code == 400
+
+
+# Quiz.
+
+
+def quiz_state(client, crew=CREW):
+    return client.get(f"/api/state?crew={crew}").get_json()["quiz"]
+
+
+def answer(client, choice, crew=CREW, number=1):
+    body = {"crew": crew, "round": number, "choice": choice}
+    return client.post("/api/quiz/answer", json=body).get_json()["quiz"]
+
+
+def start_quiz(client, clock):
+    client.post("/api/quiz", json={"crew": CREW})
+    clock.now += quiz.LOBBY_SECONDS
+
+
+def right_choice(state):
+    right = {text: options[0] for text, options in quiz.QUESTIONS}[state["question"]]
+    return state["options"].index(right)
+
+
+def test_quiz_hides_the_answer_until_the_reveal(client, clock):
+    assert quiz_state(client) == {"phase": "idle"}
+    start_quiz(client, clock)
+    state = quiz_state(client)
+    assert state["phase"] == "question"
+
+    state = answer(client, right_choice(state))
+    assert "correct" not in state and "points" not in state
+    assert state["you"]["score"] == 0
+
+    clock.now += quiz.ANSWER_SECONDS
+    state = quiz_state(client)
+    assert state["phase"] == "reveal"
+    assert state["correct"] == state["choice"]
+    assert state["you"] == {"score": 1000, "rank": 1, "players": 1}
+
+
+def test_quick_right_answers_win(client, clock):
+    start_quiz(client, clock)
+    right = right_choice(quiz_state(client))
+    answer(client, (right + 1) % 4, "a" * 16)
+    clock.now += 3
+    answer(client, right, OTHER)
+    clock.now += 6
+    answer(client, right)
+    clock.now += 6
+
+    state = quiz_state(client)
+    scores = [row["score"] for row in state["ranking"]]
+    assert scores == [900, 700, 0]
+    assert sum(state["votes"]) == 3
+
+
+def test_only_the_first_answer_in_time_counts(client, clock):
+    start_quiz(client, clock)
+    right = right_choice(quiz_state(client))
+    answer(client, (right + 1) % 4)
+    assert answer(client, right)["choice"] == (right + 1) % 4
+    assert answer(client, right, OTHER, number=2)["choice"] is None
+
+    clock.now += quiz.ANSWER_SECONDS
+    assert answer(client, right, OTHER)["choice"] is None
+
+
+def test_quiz_ends_and_can_start_again(client, clock):
+    start_quiz(client, clock)
+    first = quiz_state(client)["question"]
+    client.post("/api/quiz", json={"crew": OTHER})
+    assert quiz_state(client)["question"] == first
+
+    clock.now += quiz.ROUNDS * quiz.ROUND_SECONDS
+    assert quiz_state(client)["phase"] == "podium"
+    clock.now += quiz.PODIUM_SECONDS
+    assert quiz_state(client)["phase"] == "idle"
+    client.post("/api/quiz", json={"crew": OTHER})
+    assert quiz_state(client)["phase"] == "lobby"
+
+
+def test_every_question_has_four_different_options():
+    for text, options in quiz.QUESTIONS:
+        assert len(set(options)) == 4, text
+
+
+# Reactions.
+
+
+def test_reactions_are_shared_briefly_and_limited(client, clock):
+    for _ in range(3):
+        client.post("/api/react", json={"crew": CREW, "kind": 2})
+    state = client.get(f"/api/state?crew={OTHER}").get_json()
+    assert state["reactions"] == [[1, 2]]
+
+    clock.now += control.REACTION_SECONDS + 1
+    assert client.get(f"/api/state?crew={OTHER}").get_json()["reactions"] == []
+    assert client.post("/api/react", json={"crew": CREW, "kind": 99}).status_code == 400
+
+
+# Files.
+
+
+def test_files_are_compressed_and_cached_per_build(client):
+    path = "vendor/three.js"
+    response = client.get(f"/assets/{build_id()}/{path}", headers={"Accept-Encoding": "gzip"})
+    assert response.headers["Content-Encoding"] == "gzip"
+    assert "immutable" in response.headers["Cache-Control"]
+    plain = client.get(f"/assets/{build_id()}/{path}")
+    assert gzip.decompress(response.data) == plain.data
+
+    assert client.get(f"/assets/old/{path}").headers["Cache-Control"] == "no-store"
+    assert client.get("/assets/x/../app.py").status_code == 404
 
 
 def test_previews_do_not_share_state(client):

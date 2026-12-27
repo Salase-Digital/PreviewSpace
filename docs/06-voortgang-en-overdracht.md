@@ -87,3 +87,11 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 4. **Controles:** pytest met Python 3.12: 37 geslaagd. In een testcontainer met de limieten van de server (128 MB, 0,5 CPU, geen capabilities) draaiden drie versies achter Traefik v3.5 onder `/`, `/pr-12/` en `/pr-13/`. Met 60 gelijktijdige gebruikers gaven 2280 verzoeken geen fouten; de container gebruikte ongeveer 23 MB. Uitgevoerd door Claude in opdracht van Senne.
 5. **Opgelost:** de vorige app laadde `/static/style.css` vanaf de hoofdmap. Onder `/pr-<nummer>/` kwam die stijl daardoor van de hoofddemo en niet van de preview.
 6. **Open:** nog niet uitgerold op `ps-runtime01`. De app valt onder het onderdeel van Sam; review door Sam en Lars.
+
+## Aanvulling - 27 december 2026: demo-app 3.0 met 3D-wereld (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** vervolg op de uitgebreide demo-app hierboven. Senne vraagt een gekker ontwerp als volledige website, en een eenvoudige codewijziging waarmee je toont dat een commit de draaiende preview aanpast.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md), met daarin een demoscenario. Nieuw in `app/static/`: three.js 0.188.0 (MIT) en de lettertypes Unbounded en Figtree (OFL). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 43 geslaagd. In testcontainers met de limieten van de server achter Traefik v3.5: 60 gelijktijdige gebruikers, 3800 verzoeken zonder fouten, ongeveer 31 MB geheugen. In Chromium: lancering, beide games, quiz, pipeline-simulatie en een nieuwe versie terwijl de pagina open stond. Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** vloeiendheid op echte gsm's en laptops is niet gemeten; de testomgeving heeft geen grafische kaart. Nog niet uitgerold op `ps-runtime01`.
