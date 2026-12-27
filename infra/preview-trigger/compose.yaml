@@ -1,0 +1,40 @@
+services:
+  trigger:
+    build: .
+    image: previewspace-trigger:local
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.25
+    # Only an internal address. The router must not forward this port.
+    ports:
+      - "${TRIGGER_BIND:-127.0.0.1}:${TRIGGER_PORT:-8090}:8080"
+    environment:
+      JENKINS_URL: ${JENKINS_URL:?}
+      JENKINS_JOB: ${JENKINS_JOB:?}
+      JENKINS_USER: ${JENKINS_USER:?}
+      JENKINS_TOKEN_FILE: /run/secrets/jenkins_token
+      USERS_FILE: /run/secrets/users
+      ALLOWED_PRS: ${ALLOWED_PRS:?}
+      PREVIEW_BASE_URL: https://previewspace-salase.duckdns.org
+    volumes:
+      - ./secrets/jenkins_token:/run/secrets/jenkins_token:ro
+      - ./secrets/users:/run/secrets/users:ro
+    extra_hosts:
+      - "previewspace-salase.duckdns.org:192.168.0.12"
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

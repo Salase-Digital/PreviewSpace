@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PreviewSpace team</title>
+  <link rel="icon" href="/static/salase-icon.svg">
+  <link rel="stylesheet" href="/static/trigger.css">
+  <script src="/static/trigger.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="/static/salase-icon.svg" alt="" width="40" height="42">
+    <h1>PreviewSpace team</h1>
+  </header>
+
+  <main>
+    <p class="intro">Laat Jenkins de preview van een pull request bouwen of vernieuwen.</p>
+
+    <form id="start" class="panel" novalidate>
+      <label for="pr-number">PR-nummer</label>
+      <div class="field">
+        <input id="pr-number" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off"
+          placeholder="Bijvoorbeeld 36" aria-describedby="status detail">
+        <button type="submit">Start of vernieuw preview</button>
+      </div>
+
+      <div class="feedback" role="status">
+        <p id="status"></p>
+        <p id="detail"></p>
+      </div>
+      <noscript><p>Zet JavaScript aan om een preview te starten.</p></noscript>
+
+      <div id="result" hidden>
+        <label for="preview-url">Link naar de preview</label>
+        <input id="preview-url" type="text" readonly>
+        <div class="actions">
+          <a id="open-preview" class="button" target="_blank" rel="noopener noreferrer">Open preview</a>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
