@@ -4,7 +4,7 @@ Codex voerde deze lokale proef uit in opdracht van Senne. Het is geen test op de
 
 | Onderdeel | Waarde |
 | --- | --- |
-| Code | Basis `0d49bd2629b6960115ac47d255436b7f3e070acb`, met ongecommitte wijzigingen op `monitoring/preview-status`; geen Jenkins-run |
+| Code | Basis `0d49bd2629b6960115ac47d255436b7f3e070acb`, met ten tijde van de proeven ongecommitte wijzigingen op `monitoring/preview-status`; geen Jenkins-run. Vervolgens vastgelegd in concept [PR #34](https://github.com/Salase-Digital/PreviewSpace/pull/34). |
 | Omgeving | Tijdelijke afzonderlijke Docker-in-Docker-engine 29.10.2, Compose v5.8.1, Prometheus v3.17.0, Grafana 13.4.0 en blackbox-exporter v0.30.0 |
 | Fixtures | `traefik/whoami:v1.11`; PR 4 kreeg in de testkopie een succesvolle scrape van Prometheus zelf zonder `probe_success`. Voor PR 5 wees de scrape naar een doelbewust ongeldige host. Deze twee relabelregels zijn uitsluitend testconfiguratie. |
 | Isolatie | Eigen engine, containers, netwerken en volumes; bestaande Docker Desktop-containers zijn niet gewijzigd. De tijdelijke resources zijn na afloop opgeruimd. |
