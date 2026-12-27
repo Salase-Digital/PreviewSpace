@@ -109,7 +109,21 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -169,7 +183,21 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -216,7 +244,21 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "#00e5ff"
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -264,7 +306,21 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "#00e5ff"
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -310,7 +366,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "noValue": "No active alerts. All clear."
+          "noValue": "No alert data"
         },
         "overrides": [
           {

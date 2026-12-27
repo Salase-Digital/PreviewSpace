@@ -71,6 +71,10 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 - Lars testte de Flask-app van [PR #19](https://github.com/Salase-Digital/PreviewSpace/pull/19) vanuit een schone Windows-kopie van commit `422fb81` met Python 3.12.10. Pytest gaf 5 geslaagde tests. De hoofdpagina, versie en healthcheck zijn via Flask en Waitress gecontroleerd.
 - Volgende stappen: Docker en persoonlijke toegang voor Sam op de runtime-VM. Daarna de monitoring-VM provisionen en Sennes toegang testen. De koppeling van monitoring aan echte previews volgt tijdens integratie.
 
+## Aanvulling - 27 december 2026: voorstel previewstatus
+
+Codex bereidde in opdracht van Senne op basis van main `0d49bd2` een lokale wijziging voor waarmee Grafana en de Prometheus-console dezelfde inventaris- en statusdefinities gebruiken. Een afzonderlijke waarschuwing signaleert individuele probe-scrapefouten wanneer de exporter bereikbaar is. De wijziging is nog niet gecommit of uitgerold. De scenario's op een afzonderlijke testengine, inclusief een echte HTTP-500-respons en screenshots in Chrome, staan in het [testbewijs](bewijs/preview-status-2026-12-27.md). Een aanvullende herstartproef vond een **blokkerende afwijking**: een target dat tijdens de Prometheus-stop werd opgeruimd bleef na herstart tijdelijk groen in de teller, hoewel het uit de actieve targetlijst verdwenen was. Los dit op en hertest vóór review. De live alertproef en controle van previewlabels en proxyconfiguratie blijven open met Lars. Niet alle bestaande grafieken en hostkaarten zijn op databronuitval gecontroleerd.
+
 ## Aanvulling - Jenkins, publieke runtime en previewproef
 
 - **P06:** De containerproef uit [PR #24](https://github.com/Salase-Digital/PreviewSpace/pull/24) startte op de runtime-VM twee Compose-projecten met resource- en loglimieten. Beide gaven HTTP 200. Na het opruimen van één project bleef het tweede bereikbaar. Duurbelasting is nog niet gemeten.

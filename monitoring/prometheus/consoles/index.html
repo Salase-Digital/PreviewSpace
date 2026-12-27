@@ -24,26 +24,28 @@
     </nav>
   </header>
 
-  {{ $active := query "count(probe_success{job='previews'}) or vector(0)" | first | value }}
-  {{ $failing := query "count(probe_success{job='previews'} == 0) or vector(0)" | first | value }}
+  {{ $active := query "previewspace:active_previews:count" | first | value }}
+  {{ $failing := query "previewspace:unreachable_previews:count" | first | value }}
+  {{ $unmeasurable := query "previewspace:unmeasurable_previews:count" | first | value }}
   {{ $firing := query "count(ALERTS{alertstate='firing'}) or vector(0)" | first | value }}
   {{ $down := query "count(up == 0) or vector(0)" | first | value }}
   <div class="tiles">
     <div class="tile">Active previews<b>{{ $active }}</b></div>
     <div class="tile">Previews unreachable<b{{ if gt $failing 0.0 }} class="bad"{{ end }}>{{ $failing }}</b></div>
+    <div class="tile">No probe data<b{{ if gt $unmeasurable 0.0 }} class="warning"{{ end }}>{{ $unmeasurable }}</b></div>
     <div class="tile">Alerts firing<b{{ if gt $firing 0.0 }} class="bad"{{ end }}>{{ $firing }}</b></div>
     <div class="tile">Targets down<b{{ if gt $down 0.0 }} class="bad"{{ end }}>{{ $down }}</b></div>
   </div>
 
   <section>
     <h2>Previews</h2>
-    {{ with query "probe_success{job='previews'}" }}
+    {{ with query "previewspace:preview_status" }}
     <table>
       <tr><th>PR</th><th>Status</th><th>Commit</th><th>Health URL</th></tr>
       {{ range . | sortByLabel "pr" }}
       <tr>
         <td>{{ .Labels.pr }}</td>
-        <td>{{ if eq .Value 1.0 }}<span class="state">Reachable</span>{{ else }}<span class="state bad">Unreachable</span>{{ end }}</td>
+        <td>{{ if eq .Value 1.0 }}<span class="state">Reachable</span>{{ else if eq .Value 0.0 }}<span class="state bad">Unreachable</span>{{ else }}<span class="state warning">No probe data</span>{{ end }}</td>
         <td>{{ .Labels.commit }}</td>
         <td>{{ .Labels.instance }}</td>
       </tr>

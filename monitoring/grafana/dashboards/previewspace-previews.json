@@ -83,12 +83,14 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(probe_success{job=\"previews\", pr=~\"$pr\"}) or vector(0)",
+          "expr": "count(up{job=\"previews\",pr=~\"$pr\"}) or vector(0)",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
-          }
+          },
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
@@ -97,7 +99,21 @@
           "color": {
             "mode": "fixed",
             "fixedColor": "#00e5ff"
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -108,7 +124,7 @@
           ]
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "value",
         "justifyMode": "auto"
       }
@@ -130,12 +146,14 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(probe_success{job=\"previews\", pr=~\"$pr\"} == 0) or vector(0)",
+          "expr": "count(previewspace:preview_status{job=\"previews\",pr=~\"$pr\"} == 0) or vector(0)",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
-          }
+          },
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
@@ -156,7 +174,21 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -167,7 +199,7 @@
           ]
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "value",
         "justifyMode": "auto"
       }
@@ -307,7 +339,7 @@
       "title": "Preview status",
       "gridPos": {
         "x": 0,
-        "y": 4,
+        "y": 8,
         "w": 24,
         "h": 7
       },
@@ -318,7 +350,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (pr, commit, instance) (probe_success{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "sum by (pr, commit, instance) (previewspace:preview_status{job=\"previews\",pr=~\"$pr\"})",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -330,7 +362,7 @@
         },
         {
           "refId": "B",
-          "expr": "sum by (pr, commit, instance) (probe_duration_seconds{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "sum by (pr, commit, instance) (probe_duration_seconds{job=\"previews\", pr=~\"$pr\"} and on (job, instance, pr, commit) (previewspace:preview_status != 2))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -342,7 +374,7 @@
         },
         {
           "refId": "C",
-          "expr": "sum by (pr, commit, instance) (probe_http_status_code{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "sum by (pr, commit, instance) (probe_http_status_code{job=\"previews\", pr=~\"$pr\"} and on (job, instance, pr, commit) (previewspace:preview_status != 2))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -367,7 +399,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "noValue": "No active previews. A preview appears here after its pull request is deployed."
+          "noValue": "No data"
         },
         "overrides": [
           {
@@ -397,6 +429,11 @@
                         "text": "Reachable",
                         "color": "#0aac23",
                         "index": 1
+                      },
+                      "2": {
+                        "text": "No probe data",
+                        "color": "#ffb347",
+                        "index": 2
                       }
                     }
                   }
@@ -570,7 +607,7 @@
       "title": "Preview reachability",
       "gridPos": {
         "x": 0,
-        "y": 11,
+        "y": 15,
         "w": 24,
         "h": 6
       },
@@ -641,7 +678,7 @@
       "title": "Response time",
       "gridPos": {
         "x": 0,
-        "y": 17,
+        "y": 21,
         "w": 12,
         "h": 8
       },
@@ -697,7 +734,7 @@
       "title": "Where does the time go? (average per phase)",
       "gridPos": {
         "x": 12,
-        "y": 17,
+        "y": 21,
         "w": 12,
         "h": 8
       },
@@ -827,6 +864,82 @@
         }
       },
       "description": "Resolve = DNS, connect = TCP, tls = certificate, processing = the app itself, transfer = download."
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "No probe data",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(previewspace:preview_status{job=\"previews\",pr=~\"$pr\"} == 2) or vector(0)",
+          "legendFormat": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#0aac23",
+                "value": null
+              },
+              {
+                "color": "#ffb347",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "Monitoring unavailable",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Monitoring unavailable",
+                  "color": "#ffb347",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "auto"
+      },
+      "description": "Preview series with a failed scrape, missing probe result, or data at least 60 seconds old."
     }
   ],
   "templating": {
@@ -840,10 +953,10 @@
           "uid": "prometheus"
         },
         "query": {
-          "query": "label_values(probe_success{job=\"previews\"}, pr)",
+          "query": "label_values(up{job=\"previews\"}, pr)",
           "refId": "var"
         },
-        "definition": "label_values(probe_success{job=\"previews\"}, pr)",
+        "definition": "label_values(up{job=\"previews\"}, pr)",
         "refresh": 2,
         "includeAll": true,
         "multi": true,
