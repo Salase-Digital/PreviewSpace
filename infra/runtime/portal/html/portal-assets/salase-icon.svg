@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 110 1000 1034" role="img" aria-label="Salase Digital">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="165" y1="1124" x2="1000" y2="200">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)">
+    <path d="M428 210C428 150 480 115 530 138L795 284Q861 322 861 390L861 668Q861 710 820 733L673 816L673 655Q673 598 625 570L445 464Q428 452 428 432Z"/>
+    <path d="M165 805Q165 715 250 662L415 558Q450 538 487 558L577 610Q610 630 610 662L610 680Q610 718 575 739L465 805Q416 834 416 888L416 1124L328 1124C240 1124 165 1050 165 965Z"/>
+    <path d="M473 1030Q473 988 515 966L900 744Q934 725 970 744L1064 799Q1091 817 1091 850L1091 912Q1091 952 1057 971L840 1103Q810 1124 775 1124L473 1124Z"/>
+  </g>
+</svg>

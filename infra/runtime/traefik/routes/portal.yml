@@ -1,0 +1,46 @@
+# Homepage and demo route. Removing this file restores the app on "/".
+# The service "preview" is defined in preview.yml.
+http:
+  routers:
+    portal:
+      entryPoints:
+        - websecure
+      rule: "Host(`previewspace-salase.duckdns.org`) && (Path(`/`) || PathPrefix(`/portal-assets/`))"
+      priority: 100
+      service: portal
+      tls:
+        certResolver: duckdns
+    demo:
+      entryPoints:
+        - websecure
+      rule: "Host(`previewspace-salase.duckdns.org`) && PathPrefix(`/demo/`)"
+      priority: 100
+      service: preview
+      middlewares:
+        - demo-strip
+      tls:
+        certResolver: duckdns
+    demo-slash:
+      entryPoints:
+        - websecure
+      rule: "Host(`previewspace-salase.duckdns.org`) && Path(`/demo`)"
+      priority: 100
+      service: preview
+      middlewares:
+        - demo-slash
+      tls:
+        certResolver: duckdns
+  middlewares:
+    demo-strip:
+      stripPrefix:
+        prefixes:
+          - /demo
+    demo-slash:
+      redirectRegex:
+        regex: "^(https?://[^/]+)/demo(\\?.*)?$"
+        replacement: "${1}/demo/${2}"
+  services:
+    portal:
+      loadBalancer:
+        servers:
+          - url: "http://previewspace-portal:8080"
