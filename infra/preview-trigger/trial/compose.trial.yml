@@ -1,0 +1,39 @@
+# Local trial with a real Jenkins. Only loopback ports are published.
+name: previewspace-trigger-trial
+
+services:
+  trigger:
+    extends:
+      file: ../compose.yaml
+      service: trigger
+    build: !override
+      context: ..
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:18090:8080"
+    environment:
+      PREVIEW_BASE_URL: http://preview:8080
+    volumes: !override
+      - ${TRIAL_SECRETS:?}:/run/secrets:ro
+
+  jenkins:
+    image: jenkins/jenkins:2.580.3-lts-jdk21
+    environment:
+      JAVA_OPTS: -Djenkins.install.runSetupWizard=false -Xmx512m
+      TRIAL_TOKEN: ${TRIAL_TOKEN:?}
+    volumes:
+      - ./jenkins-init.groovy:/usr/share/jenkins/ref/init.groovy.d/trial.groovy:ro
+      - shared:/shared
+    # The volume is created by root.
+    user: root
+
+  preview:
+    image: previewspace-trigger:local
+    user: root
+    command: ["python", "-u", "/preview.py"]
+    volumes:
+      - ./preview.py:/preview.py:ro
+      - shared:/shared:ro
+
+volumes:
+  shared:
