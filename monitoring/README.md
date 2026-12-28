@@ -18,8 +18,8 @@ Prometheus, Grafana, blackbox-exporter en node-exporter als Docker Compose-stack
 | `scripts/preview-target.sh` | `add` / `remove` / `list` van previewtargets (targetcontract) |
 | `prometheus/consoles/`, `prometheus/assets/` | PreviewSpace-statuspagina die Prometheus zelf serveert |
 | `grafana/provisioning/` | Datasource en dashboardprovider |
-| `grafana/dashboards/` | Vier dashboards: overview (startpagina), previews, servers, monitoring health |
-| `grafana/Dockerfile`, `grafana/branding/` | Grafana-image met PreviewSpace-logo en stylesheet |
+| `grafana/dashboards/` | Vijf dashboards: overview (startpagina), previews, servers, server details, monitoring health |
+| `grafana/Dockerfile`, `grafana/branding/` | Grafana-image met PreviewSpace-logo, stylesheet, iconen en DM Sans |
 | `trial/` | Twee nep-previews en het automatische proefscript T14 |
 
 ## Lokaal starten
@@ -71,12 +71,24 @@ docker compose down
 | --- | --- |
 | overview | Is alles in orde, en zo niet, waar moet ik kijken? |
 | previews | Is mijn pull request online, en hoe snel? Filter op PR. |
-| servers | Hebben de VM's nog genoeg CPU, RAM en opslag? Filter op server. |
+| servers | Levert elke VM metingen? Een kaart opent de detailpagina van die VM. |
+| server details | Heeft deze VM nog genoeg CPU, RAM en opslag? Kies de server bovenaan. |
 | monitoring health | Werkt de monitoring zelf nog? |
 
-Groen is goed, oranje is opletten, rood vraagt actie. Cyaan is een neutraal aantal. De status staat in de tabellen en balken ook altijd in woorden.
+Groen is goed, oranje is opletten, rood vraagt actie. Een kaart met een oranje of rode waarde krijgt ook een gekleurde rand. Een neutraal aantal is bijna wit en een grijs streepje (—) betekent dat er geen meting is. De status staat in de kaarten, tabellen en balken ook altijd in woorden.
 
-**Wat Grafana toelaat.** Het donkere basisthema (`tron`), de startpagina en het uitschakelen van ongebruikte app-plugins zijn gewone instellingen in `compose.yml`. Een eigen logo of naam is in de gratis versie geen instelling. Daarom voegt `grafana/Dockerfile` een eigen map en één stylesheetregel toe aan de paginasjabloon. Grafana ondersteunt dat niet officieel. De bestanden in `public/img` en `public/build` blijven ongewijzigd, en de versievermelding van Grafana blijft op de loginpagina staan. Controleer bij een nieuwe Grafana-versie de loginpagina en de dashboards; de build stopt als de sjabloon veranderd is. Terug naar standaard: vervang in `compose.yml` `build`, `image` en `pull_policy` door `image: grafana/grafana:13.4.0`.
+Op server details heeft elke meting op elke VM dezelfde kleur: CPU cyaan, RAM blauw, opslag groen, netwerk in oranjegeel en netwerk uit blauw. Boven de grafieken staan de naam en het icoon van de gekozen server.
+
+| Wil je dit aanpassen? | Dan zit het hier |
+| --- | --- |
+| Lettertype | `grafana/branding/fonts.css` en `fonts/dm-sans.woff2` (DM Sans, licentie SIL OFL 1.1) |
+| Kaarten, randen, tabellen, knoppen, loginpagina | `grafana/branding/theme.css`; de basiskleuren staan bovenaan |
+| Paginatitel, icoon bij een kaart of server | `grafana/branding/theme.css`, met de iconen uit `icons.svg` (Lucide, licentie ISC en MIT) |
+| Kleur van een waarde of lijn, plaats of hoogte van een paneel | de JSON in `grafana/dashboards/` |
+
+De stylesheet herkent een scherm, kaart of server aan de naam of het paneelnummer. Hernoem je er een of komt er een VM bij, pas dan ook `theme.css` aan. Vergeet je dat, dan ontbreekt alleen de titel of het icoon; de metingen blijven werken.
+
+**Wat Grafana toelaat.** Het donkere basisthema (`tron`), de startpagina en het uitschakelen van ongebruikte app-plugins zijn gewone instellingen in `compose.yml`. Een eigen logo, naam of lettertype is in de gratis versie geen instelling. Daarom voegt `grafana/Dockerfile` een eigen map en enkele regels toe aan de paginasjabloon. Grafana vraagt overal het lettertype "Inter"; `fonts.css` laat die naam naar DM Sans wijzen, zodat ook de aslabels in de grafieken meegaan. Grafana ondersteunt dat niet officieel. De bestanden in `public/img` en `public/build` blijven ongewijzigd, en de versievermelding van Grafana blijft op de loginpagina staan. De stylesheet gebruikt alleen vaste namen van Grafana (`data-testid`, ARIA) en geen gegenereerde klassen; verdwijnt zo'n naam, dan krijgt dat onderdeel zijn standaarduiterlijk terug. Controleer bij een nieuwe Grafana-versie de loginpagina en de dashboards; de build stopt als de sjabloon veranderd is. Terug naar standaard: vervang in `compose.yml` `build`, `image` en `pull_policy` door `image: grafana/grafana:13.4.0`.
 
 **Wat Prometheus toelaat.** De ingebouwde interface heeft geen thema- of logo-instelling; alleen de paginatitel is aanpasbaar. Wel kan Prometheus eigen pagina's serveren (console templates). Daarmee is de statuspagina gemaakt. `http://127.0.0.1:9090` zelf blijft dus de standaardinterface.
 
@@ -88,7 +100,7 @@ Code, configuratie, commentaar in de code, alert- en metricnamen en scriptuitvoe
 
 - Alertregels of scrapeconfig: pas aan en voer `curl -X POST http://127.0.0.1:9090/-/reload` uit. Controleer vooraf met `docker run --rm --entrypoint promtool -v "$PWD/prometheus:/p:ro" prom/prometheus:v3.17.0 check rules /p/rules/previewspace.rules.yml`.
 - Dashboards: in Grafana zijn ze alleen-lezen. Wijzig de JSON in `grafana/dashboards/` (bijvoorbeeld via een kopie in de UI, daarna JSON exporteren) en herstart Grafana.
-- Logo of stylesheet van Grafana: pas `grafana/branding/` aan en voer `docker compose up -d` uit; het image wordt dan opnieuw gebouwd.
+- Logo, lettertype, iconen of stylesheet van Grafana: pas `grafana/branding/` aan en voer `docker compose up -d` uit; het image wordt dan opnieuw gebouwd.
 - Statuspagina van Prometheus: pas `prometheus/consoles/` of `prometheus/assets/` aan en ververs de pagina.
 
 ## Bekende beperkingen

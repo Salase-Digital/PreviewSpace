@@ -98,9 +98,21 @@
           "unit": "none",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "noValue": "—"
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -115,7 +127,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       },
       "description": "Count of registered Prometheus probe targets, including probes whose scrape is down."
@@ -157,16 +169,28 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": null
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 1
               }
             ]
           },
-          "noValue": "—"
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -181,7 +205,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -220,7 +244,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": null
               },
               {
@@ -228,13 +252,25 @@
                 "value": 95
               },
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": 99
               }
             ]
           },
           "noValue": "—",
-          "decimals": 1
+          "decimals": 1,
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -249,7 +285,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -290,7 +326,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": null
               },
               {
@@ -298,12 +334,24 @@
                 "value": 1
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 3
               }
             ]
           },
-          "noValue": "—"
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -318,7 +366,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -411,22 +459,42 @@
                     "options": {
                       "0": {
                         "text": "Unreachable",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       },
                       "1": {
                         "text": "Reachable",
-                        "color": "#0aac23",
+                        "color": "#4fdc7c",
                         "index": 1
                       },
                       "-1": {
                         "text": "Probe scrape failed",
-                        "color": "gray",
+                        "color": "#a9bccc",
                         "index": 2
                       }
                     }
                   }
                 ]
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#a9bccc",
+                      "value": null
+                    }
+                  ]
+                }
               }
             ]
           },
@@ -441,8 +509,12 @@
                 "value": "s"
               },
               {
-                "id": "decimals",
-                "value": 3
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
               }
             ]
           },
@@ -460,12 +532,24 @@
                     "options": {
                       "0": {
                         "text": "No response",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       }
                     }
                   }
                 ]
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           },
@@ -482,6 +566,18 @@
               {
                 "id": "decimals",
                 "value": 1
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "custom.width",
+                "value": 155
               }
             ]
           },
@@ -505,7 +601,7 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 120
+                "value": 150
               }
             ]
           },
@@ -518,6 +614,10 @@
               {
                 "id": "custom.width",
                 "value": 130
+              },
+              {
+                "id": "noValue",
+                "value": "—"
               }
             ]
           },
@@ -571,7 +671,9 @@
           "id": "organize",
           "options": {
             "excludeByName": {
-              "Time": true
+              "Time": true,
+              "__name__": true,
+              "job": true
             },
             "renameByName": {
               "pr": "PR",
@@ -603,7 +705,7 @@
         "x": 0,
         "y": 11,
         "w": 24,
-        "h": 6
+        "h": 7
       },
       "datasource": {
         "type": "prometheus",
@@ -628,12 +730,12 @@
               "options": {
                 "0": {
                   "text": "Unreachable",
-                  "color": "#dc3c3d",
+                  "color": "#b84a58",
                   "index": 0
                 },
                 "1": {
                   "text": "Reachable",
-                  "color": "#0aac23",
+                  "color": "#238457",
                   "index": 1
                 }
               }
@@ -641,11 +743,11 @@
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#0aac23"
+            "fixedColor": "#4fdc7c"
           },
           "custom": {
             "lineWidth": 0,
-            "fillOpacity": 80
+            "fillOpacity": 100
           },
           "noValue": "No active previews"
         },
@@ -653,7 +755,7 @@
       },
       "options": {
         "showValue": "auto",
-        "rowHeight": 0.7,
+        "rowHeight": 0.46,
         "mergeValues": true,
         "legend": {
           "displayMode": "list",
@@ -672,7 +774,7 @@
       "title": "Response time",
       "gridPos": {
         "x": 0,
-        "y": 17,
+        "y": 18,
         "w": 12,
         "h": 8
       },
@@ -701,14 +803,178 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 12,
+            "fillOpacity": 0,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           },
           "noValue": "No previews"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/0$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1fa9be"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/1$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#c98a2b"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/2$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5a8cf0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/3$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e0648f"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/4$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8f7af0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/5$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#2fa57f"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/6$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e0734a"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/7$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4f86ee"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/8$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#9c9a3e"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/9$/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#b56be0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "custom.axisGridShow",
+                "value": false
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
@@ -728,7 +994,7 @@
       "title": "Average HTTP probe time by phase",
       "gridPos": {
         "x": 12,
-        "y": 17,
+        "y": 18,
         "w": 12,
         "h": 8
       },
@@ -764,7 +1030,8 @@
             "stacking": {
               "mode": "normal",
               "group": "A"
-            }
+            },
+            "lineInterpolation": "smooth"
           },
           "noValue": "No previews"
         },
@@ -779,7 +1046,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#338ced"
+                  "fixedColor": "#d28e05"
                 }
               }
             ]
@@ -809,7 +1076,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#00a888"
+                  "fixedColor": "#8f7af0"
                 }
               }
             ]
@@ -824,7 +1091,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#d28e05"
+                  "fixedColor": "#338ced"
                 }
               }
             ]
@@ -839,8 +1106,20 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#e24d8b"
+                  "fixedColor": "#00a888"
                 }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }

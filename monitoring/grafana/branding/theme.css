@@ -1,67 +1,573 @@
 /* PreviewSpace look on top of Grafana's built-in "tron" theme.
-   Only hooks on stable names (data-testid, data-nav-id, ids, own ps-* classes),
-   never on Grafana's generated css-xxxx classes. If a hook disappears after an
-   upgrade, Grafana falls back to its normal look; nothing breaks. */
+   Only hooks on names Grafana keeps stable (data-testid, ids, ARIA roles, the
+   few class names without a hash) and on the inline styles of its panels, never
+   on generated css-xxxx classes. If a hook disappears after an upgrade, that
+   part gets Grafana's normal look back. Fonts come from fonts.css, icons from
+   icons.svg, colors of values and lines from the dashboards. */
 :root {
+  --ps-bg: #070c14;
+  --ps-text: #e6f1f8;
+  --ps-muted: #a9bccc;
+  --ps-faint: #7f96ab;
   --ps-accent: #00e5ff;
   --ps-blue: #338ced;
-  --ps-line: rgba(0, 229, 255, 0.16);
-  --ps-text: #e6f1f8;
-  --ps-muted: #9db2c4;
+  --ps-line: #29415a;
+  --ps-hair: rgb(148 193 232 / 0.13);
+  --ps-hair-strong: rgb(148 193 232 / 0.24);
+  --ps-field: rgb(10 18 29 / 0.7);
+  --ps-raised: rgb(148 193 232 / 0.08);
+  --ps-card: linear-gradient(170deg, #142233, #0c1622 72%);
+  --ps-edge: linear-gradient(180deg, #35536f, #1c2f43 45%, #182839);
   --ps-logo: url("salase-icon.svg");
+  --ps-nav: 248px;
+  --ps-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+/* ---- Page: night blue with a soft glow and a fine grid that fades out ---- */
+body { background: var(--ps-bg) !important; -webkit-font-smoothing: antialiased; }
+.main-view {
+  background:
+    radial-gradient(820px 340px at 62% -90px, rgb(0 229 255 / 0.11), transparent 72%),
+    radial-gradient(1240px 640px at 60% -160px, rgb(51 140 237 / 0.27), transparent 72%),
+    radial-gradient(1000px 620px at 62% 0, transparent, var(--ps-bg) 88%),
+    linear-gradient(rgb(148 193 232 / 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgb(148 193 232 / 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--ps-bg) !important;
+  background-attachment: fixed !important;
+}
+#pageContent > div > div,
+#pageContent div:has(> [data-testid="data-testid dashboard controls"]) { background: transparent !important; }
 
 /* ---- Logo: loading screen, login page, navigation ---- */
 .preloader__logo { background-image: var(--ps-logo) !important; }
 img[alt="Grafana"] { content: var(--ps-logo); }
-
 a[title="Home"] > span { font-size: 0 !important; }
-a[title="Home"] > span::after { content: "PreviewSpace"; font-size: 14px; font-weight: 600; }
+a[title="Home"] > span::after {
+  content: "PreviewSpace";
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ps-text);
+}
 
-/* ---- Login page ---- */
-body:has(.login-content-box) main > div,
+/* ---- Navigation and top bar ---- */
+[data-testid="data-testid navigation mega-menu"] {
+  background: #0a121c !important;
+  border-color: var(--ps-hair) !important;
+}
+/* Docked next to the page it lets the glow through; as a drawer it stays solid. */
+.main-view > [data-testid="data-testid navigation mega-menu"] { background: rgb(7 12 20 / 0.62) !important; }
+[data-testid="data-testid navigation mega-menu"] > div { border-color: transparent !important; }
+.main-view > header { background: rgb(7 12 20 / 0.38) !important; backdrop-filter: blur(16px); }
+.main-view > header > div { border-color: var(--ps-hair) !important; }
+@media (min-width: 1200px) {
+  /* A slimmer menu leaves more room for the dashboards on a laptop. */
+  .main-view > [data-testid="data-testid navigation mega-menu"],
+  .main-view > [data-testid="data-testid navigation mega-menu"] ul[aria-label="Navigation"] { width: var(--ps-nav) !important; }
+  .main-view:has(> [data-testid="data-testid navigation mega-menu"]) > header { left: var(--ps-nav) !important; }
+  .main-view:has(> [data-testid="data-testid navigation mega-menu"]) #pageContent { padding-left: var(--ps-nav) !important; }
+}
+nav[aria-label="Navigation"] a[data-testid="data-testid Nav menu item"] { color: var(--ps-muted) !important; font-weight: 500; }
+nav[aria-label="Navigation"] a[data-testid="data-testid Nav menu item"]:hover { color: var(--ps-text) !important; }
+nav[aria-label="Navigation"] div:has(> a[aria-current="page"]) {
+  background: linear-gradient(90deg, rgb(0 229 255 / 0.13), rgb(51 140 237 / 0.07)) !important;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 0.16);
+  border-radius: 10px !important;
+}
+nav[aria-label="Navigation"] div:has(> a[aria-current="page"])::before { display: none; }
+nav[aria-label="Navigation"] a[aria-current="page"] { color: var(--ps-text) !important; }
+nav[aria-label="Navigation"] a[aria-current="page"] svg { color: var(--ps-accent); }
+
+nav[aria-label="Breadcrumbs"] { font-size: 13px; }
+nav[aria-label="Breadcrumbs"] a { color: var(--ps-faint) !important; }
+nav[aria-label="Breadcrumbs"] a:hover { color: var(--ps-text) !important; }
+nav[aria-label="Breadcrumbs"] [aria-current="page"] { color: var(--ps-muted) !important; font-weight: 500; }
+[data-testid="data-testid Command palette trigger"] button {
+  background: var(--ps-field) !important;
+  border-color: var(--ps-hair) !important;
+  border-radius: 10px !important;
+}
+[data-testid="data-testid Command palette trigger"] :is(button, button *) { color: var(--ps-faint) !important; }
+
+/* The tool strip on the right only looks like a card when one of its panes is open. */
+#sidebar-container { background: transparent !important; border-color: transparent !important; border-radius: 16px !important; }
+#sidebar-container:has(> :nth-child(3)) { background: #0f1b2a !important; border-color: var(--ps-line) !important; }
+#sidebar-container button { color: var(--ps-faint) !important; }
+#sidebar-container button:hover { color: var(--ps-text) !important; }
+
+/* ---- Login page: logo and name in the light, the form in a card ---- */
 body:has(.login-content-box) .main-view {
   background:
-    radial-gradient(60% 55% at 50% 0%, rgba(51, 140, 237, 0.28), transparent 70%),
-    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px) 0 0 / 48px 48px,
-    #070c14 !important;
+    radial-gradient(420px 260px at 50% 25%, rgb(0 229 255 / 0.13), transparent 70%),
+    radial-gradient(1100px 760px at 50% 0, rgb(51 140 237 / 0.34), transparent 70%),
+    radial-gradient(900px 640px at 50% 26%, transparent, var(--ps-bg) 92%),
+    repeating-radial-gradient(circle at 50% 26%, rgb(148 200 240 / 0.09) 0 1px, transparent 1px 88px),
+    var(--ps-bg) !important;
 }
+body:has(.login-content-box) main > div { background: transparent !important; }
 div:has(> div > .login-content-box)::before { background-image: none !important; }
-.login-content-box {
-  background: rgba(13, 21, 33, 0.86) !important;
-  border: 1px solid var(--ps-line);
-  border-radius: 16px !important;
-  box-shadow: 0 0 60px rgba(0, 229, 255, 0.1);
-}
+.login-content-box { background: transparent !important; box-shadow: none !important; }
+.login-content-box img { width: 76px; margin-bottom: 6px; filter: drop-shadow(0 10px 34px rgb(0 200 255 / 0.5)); }
 .login-content-box:has(input[name="user"]) h1 { font-size: 0 !important; }
 .login-content-box:has(input[name="user"]) h1::before {
   content: "PreviewSpace";
   display: block;
-  font-size: 32px;
-  letter-spacing: -0.01em;
-  color: var(--ps-text);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #fff 25%, #a9cbe6);
+  background-clip: text;
+  color: transparent;
 }
 .login-content-box:has(input[name="user"]) h1::after {
   content: "Monitoring by Salase Digital";
   display: block;
-  margin-top: 6px;
-  font-size: 14px;
+  margin-top: 8px;
+  font-size: 16px;
   font-weight: 400;
+  letter-spacing: 0;
   color: var(--ps-muted);
 }
-
-/* ---- Dashboard canvas and panels ---- */
-section[data-testid*="Panel header"] {
-  border: 1px solid var(--ps-line) !important;
-  border-radius: 12px !important;
-  background: linear-gradient(180deg, rgba(21, 34, 52, 0.96), rgba(13, 21, 33, 0.96)) !important;
-  overflow: hidden;
+.login-content-box form {
+  padding: 30px 30px 26px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: var(--ps-card) padding-box, var(--ps-edge) border-box;
+  box-shadow: inset 0 1px 0 rgb(190 225 255 / 0.07), 0 40px 80px -30px rgb(0 0 0 / 0.8), 0 0 90px -30px rgb(0 190 255 / 0.35);
 }
-section[data-testid*="Panel header"]:hover { border-color: rgba(0, 229, 255, 0.4) !important; }
+.login-content-box input { height: 42px; background: #0a121d !important; border-color: var(--ps-line) !important; border-radius: 10px !important; }
+.login-content-box :is([data-testid="input-wrapper"], div:has(> input)) { height: 42px; }
+.login-content-box button[type="submit"] {
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #4decff, var(--ps-accent)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 26px -10px rgb(0 210 255 / 0.65);
+  color: #041119 !important;
+  font-weight: 700;
+}
+.login-content-box form a { color: var(--ps-muted) !important; }
+.login-content-box form a:hover { color: var(--ps-text) !important; }
 
-/* ---- Hero on the overview dashboard (text panel) ---- */
-.ps-hero { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; height: 100%; padding: 4px 8px; }
-.ps-hero img { width: 52px; height: 54px; }
-.ps-hero-title { font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--ps-text); }
-.ps-hero-sub { font-size: 14px; color: var(--ps-muted); }
+/* ---- Menus, lists, tooltips and the time picker ---- */
+#grafana-portal-container [role="menu"],
+#grafana-portal-container [role="tooltip"],
+#grafana-portal-container div:has(> div > div > [data-testid="data-testid Select option"]),
+[data-testid="data-testid viz-tooltip-wrapper"],
+#TimePickerContent {
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background: rgb(16 28 43 / 0.94) !important;
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 0 0 1px var(--ps-hair-strong), inset 0 1px 0 rgb(190 225 255 / 0.07), 0 24px 56px -14px rgb(0 0 0 / 0.8) !important;
+}
+#grafana-portal-container [data-role="menuitem"],
+#grafana-portal-container [data-testid="data-testid Select option"] { border-radius: 8px !important; }
+#TimePickerContent button:not([data-testid*="submit"]) {
+  background: var(--ps-raised) !important;
+  border-color: var(--ps-hair) !important;
+  color: var(--ps-text) !important;
+}
+#TimePickerContent button[data-testid*="submit"] { background: var(--ps-accent) !important; color: #041119 !important; }
+
+/* ---- Controls above a dashboard ---- */
+/* Links on the left, time on the right, a filter next to or under the links. */
+[data-testid="data-testid dashboard controls"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 10px 12px !important;
+  padding: 16px 20px 12px 24px !important;
+}
+[data-testid="data-testid dashboard controls"] > * { flex: none; }
+[data-testid="data-testid dashboard controls"] > div:has([data-testid="data-testid TimePicker Open Button"]) { order: 2; height: auto; margin: 0 0 0 auto; }
+[data-testid="data-testid dashboard controls"] > [data-testid="data-testid template variable"] { order: 3; }
+@container page (min-width: 1240px) { [data-testid="data-testid dashboard controls"] > [data-testid="data-testid template variable"] { order: 1; } }
+@container page (min-width: 1120px) {
+  body:has([data-testid="data-testid PreviewSpace - Server details breadcrumb"]) [data-testid="data-testid dashboard controls"] > [data-testid="data-testid template variable"] { order: 1; }
+}
+[data-testid="data-testid dashboard controls"] button {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--ps-muted) !important;
+  font-weight: 500;
+}
+[data-testid="data-testid dashboard controls"] button:hover { background: var(--ps-raised) !important; color: var(--ps-text) !important; }
+[data-testid="data-testid dashboard controls"] .button-group {
+  background: var(--ps-field);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ps-hair);
+}
+[data-testid="data-testid TimePicker Open Button"] { color: var(--ps-text) !important; }
+
+[data-testid="data-testid template variable"] > label {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--ps-muted) !important;
+}
+[data-testid="data-testid template variable"] > div,
+[data-testid="data-testid template variable"] > div > div {
+  background: var(--ps-field) !important;
+  border-color: var(--ps-hair) !important;
+  border-radius: 10px !important;
+}
+
+/* Dashboard links as one group of tabs; the open dashboard is highlighted. */
+div:has(> [data-testid="data-testid Dashboard link container"]) {
+  gap: 2px !important;
+  padding: 3px;
+  background: var(--ps-field);
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px var(--ps-hair);
+}
+a[data-testid="data-testid Dashboard link"] {
+  height: 28px !important;
+  padding: 0 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--ps-muted) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  transition: color 160ms, background-color 160ms;
+}
+a[data-testid="data-testid Dashboard link"] svg { display: none; }
+a[data-testid="data-testid Dashboard link"]:hover { color: var(--ps-text) !important; }
+body:has([data-testid="data-testid PreviewSpace - Overview breadcrumb"]) a[data-testid="data-testid Dashboard link"][href^="/d/previewspace-overview"],
+body:has([data-testid="data-testid PreviewSpace - Previews breadcrumb"]) a[data-testid="data-testid Dashboard link"][href^="/d/previewspace-previews"],
+body:has([data-testid="data-testid PreviewSpace - Servers breadcrumb"]) a[data-testid="data-testid Dashboard link"][href^="/d/previewspace-servers"],
+body:has([data-testid="data-testid PreviewSpace - Monitoring health breadcrumb"]) a[data-testid="data-testid Dashboard link"][href^="/d/previewspace-health"] {
+  background: linear-gradient(180deg, #20354b, #172738) !important;
+  box-shadow: inset 0 1px 0 rgb(190 225 255 / 0.1), 0 1px 3px rgb(0 0 0 / 0.45);
+  color: #fff !important;
+}
+
+/* ---- Page title: name and description of the dashboard ---- */
+body:has([data-testid="data-testid PreviewSpace - Overview breadcrumb"]) { --ps-title: "Overview"; --ps-lead: "Is everything fine, and if not, where do I look?"; }
+body:has([data-testid="data-testid PreviewSpace - Previews breadcrumb"]) { --ps-title: "Previews"; --ps-lead: "Reachability and speed per pull request."; }
+body:has([data-testid="data-testid PreviewSpace - Servers breadcrumb"]) { --ps-title: "Servers"; --ps-lead: "Load and storage per server."; }
+body:has([data-testid="data-testid PreviewSpace - Server details breadcrumb"]) { --ps-title: "Server details"; --ps-lead: "Load and storage per server."; }
+body:has([data-testid="data-testid PreviewSpace - Monitoring health breadcrumb"]) { --ps-title: "Monitoring health"; --ps-lead: "Is the monitoring itself working?"; }
+
+/* Server details shows the name and icon of the selected server. A server that
+   is not in this list gets the general title. */
+body:has([data-testid$="value link text vpn"]) { --ps-title: "VPN"; --ps-lead: "ps-vpn01"; --ps-title-icon: url("icons.svg#vpn"); --ps-inset: 84px; }
+body:has([data-testid$="value link text runtime"]) { --ps-title: "Runtime"; --ps-lead: "ps-runtime01"; --ps-title-icon: url("icons.svg#runtime"); --ps-inset: 84px; }
+body:has([data-testid$="value link text monitoring"]) { --ps-title: "Monitoring"; --ps-lead: "ps-monitor01"; --ps-title-icon: url("icons.svg#monitoring"); --ps-inset: 84px; }
+body:has([data-testid$="value link text test"]) { --ps-title: "Test"; --ps-lead: "ps-test01"; --ps-title-icon: url("icons.svg#test"); --ps-inset: 84px; }
+body:has([data-testid$="value link text ci"]) { --ps-title: "CI"; --ps-lead: "ps-ci01"; --ps-title-icon: url("icons.svg#ci"); --ps-inset: 84px; }
+
+[data-testid="data-testid DashboardSidebarSplitter body container"] { padding: 22px 12px 32px 24px !important; }
+[data-testid="data-testid DashboardSidebarSplitter body container"]::before {
+  content: var(--ps-title, none);
+  order: -2;
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  background: linear-gradient(180deg, #fff 20%, #a9cbe6);
+  background-clip: text;
+  color: transparent;
+}
+[data-testid="data-testid DashboardSidebarSplitter body container"]::after {
+  content: var(--ps-lead, none);
+  order: -1;
+  margin: 7px 0 22px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ps-muted);
+}
+/* The icon is painted by the second line: Firefox cannot mix it with text that
+   is filled with a gradient. */
+body:has([data-testid="data-testid PreviewSpace - Server details breadcrumb"]) [data-testid="data-testid DashboardSidebarSplitter body container"]::before { min-height: 66px; padding-left: var(--ps-inset, 0); }
+body:has([data-testid="data-testid PreviewSpace - Server details breadcrumb"]) [data-testid="data-testid DashboardSidebarSplitter body container"]::after {
+  margin-top: -66px;
+  padding: 44px 0 0 var(--ps-inset, 0);
+  background: var(--ps-title-icon) 16px 16px / 32px no-repeat, url("icons.svg#tile") 0 0 / 64px no-repeat;
+}
+
+/* On a low screen the title makes room for the panels. */
+@media (max-height: 720px) {
+  [data-testid="data-testid DashboardSidebarSplitter body container"] { padding-top: 8px !important; }
+  [data-testid="data-testid DashboardSidebarSplitter body container"]::before { font-size: 32px; }
+  [data-testid="data-testid DashboardSidebarSplitter body container"]::after { margin-bottom: 14px; }
+}
+
+/* ---- Cards ---- */
+[data-testid^="data-testid Layout container "] { width: calc(100% + 8px) !important; margin: 0 -4px; }
+.react-grid-item { padding: 4px; }
+section[data-testid*="Panel header"] {
+  position: relative;
+  border: 1px solid transparent !important;
+  border-radius: 16px !important;
+  background: var(--ps-tint, none) padding-box, var(--ps-card) padding-box, var(--ps-edge) border-box !important;
+  box-shadow: inset 0 1px 0 rgb(190 225 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.4), 0 18px 36px -22px rgb(0 0 0 / 0.75) !important;
+  overflow: clip;
+}
+section[data-testid*="Panel header"] > [data-testid="data-testid header-container"] {
+  box-sizing: border-box;
+  height: 40px;
+  padding: 8px 4px 0 12px !important;
+}
+:is([data-testid^="timeseries-panel-"], [data-testid^="state-timeline-panel-"], [data-testid^="bargauge-panel-"], [data-testid^="table-panel-"]) section > [data-testid="data-testid header-container"] { height: 48px; }
+/* The card menu floats over the corner, so long titles keep their room. */
+[data-testid="data-testid header-container"] > button[data-testid^="data-testid Panel menu"] {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #1b2f44 !important;
+  color: var(--ps-text) !important;
+}
+section[data-testid*="Panel header"] h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ps-text);
+}
+[data-testid="title-items-container"] svg { color: var(--ps-faint); }
+
+/* ---- Key figures: quiet label with an icon, large value on the same left edge ---- */
+[data-testid^="stat-panel-"] section h2,
+[data-testid^="gauge-panel-"] section h2 { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--ps-muted); }
+[data-testid^="stat-panel-"] [data-testid="data-testid panel content"] [style*="padding:"] {
+  align-items: flex-end !important;
+  padding: 0 17px 14px !important;
+  text-align: left;
+}
+[data-testid^="stat-panel-"] [data-testid="data-testid panel content"] [style*="padding:"]:has(> [style*="bottom: 0px"]) { align-items: flex-start !important; }
+[data-testid^="stat-panel-"] [style*="flex-grow: 1"] { justify-content: flex-start !important; align-items: flex-start !important; }
+[data-testid^="stat-panel-"] [style*="line-height: 1.2"] { text-align: left !important; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+[data-testid^="stat-panel-"] [style*="font-weight: 500"] { font-weight: 600 !important; }
+[data-testid^="stat-panel-"] span + span { margin-left: 0.25em; font-weight: 500; letter-spacing: -0.01em; color: var(--ps-muted); }
+
+[data-testid$="Panel header Homepage"] { --ps-icon: url("icons.svg#home"); }
+[data-testid$="Panel header Main demo"] { --ps-icon: url("icons.svg#rocket"); }
+[data-testid$="Panel header Registered previews"] { --ps-icon: url("icons.svg#pull-request"); }
+:is([data-testid$="Panel header Firing alerts"], [data-testid$="Panel header Alerts firing"]) { --ps-icon: url("icons.svg#bell"); }
+[data-testid$="Panel header VMs with metrics"] { --ps-icon: url("icons.svg#server"); }
+:is([data-testid$="Panel header VM targets down"], [data-testid$="Panel header Targets down"]) { --ps-icon: url("icons.svg#server-off"); }
+[data-testid$="Panel header VMs without targets"] { --ps-icon: url("icons.svg#unplug"); }
+[data-testid$="Panel header Unreachable now"] { --ps-icon: url("icons.svg#cloud-off"); }
+[data-testid$="Panel header Reachable in selected period"] { --ps-icon: url("icons.svg#signal"); }
+[data-testid$="Panel header Slowest response now"] { --ps-icon: url("icons.svg#timer"); }
+[data-testid$="Panel header Metrics storage"] { --ps-icon: url("icons.svg#database"); }
+[data-testid$="Panel header Active time series"] { --ps-icon: url("icons.svg#series"); }
+:is([data-testid$="Panel header Scrape status"], [data-testid$="Panel header VPN status source"]) { --ps-icon: url("icons.svg#radar"); }
+[data-testid$="Panel header Uptime"] { --ps-icon: url("icons.svg#clock"); }
+:is([data-testid$="Panel header vCPUs"], [data-testid$="Panel header CPU used"]) { --ps-icon: url("icons.svg#cpu"); }
+:is([data-testid$="Panel header RAM capacity"], [data-testid$="Panel header RAM used"], [data-testid$="Panel header RAM in use"]) { --ps-icon: url("icons.svg#memory"); }
+:is([data-testid$="Panel header Fullest filesystem"], [data-testid$="Panel header Root filesystem capacity"], [data-testid$="Panel header Root filesystem used"]) { --ps-icon: url("icons.svg#disk"); }
+:is([data-testid$="Panel header Last successful scrape"], [data-testid$="Panel header VPN last successful read"]) { --ps-icon: url("icons.svg#check-clock"); }
+[data-testid$="Panel header VPN active sessions"] { --ps-icon: url("icons.svg#users"); }
+:is([data-testid^="stat-panel-"], [data-testid^="gauge-panel-"]) section h2::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  background: #6f9cc4;
+  mask: var(--ps-icon) center / contain no-repeat;
+}
+@container page (max-width: 1100px) {
+  /* Four cards next to each other on a small laptop: labels need every pixel. */
+  :is([data-testid^="stat-panel-"], [data-testid^="gauge-panel-"]) section h2 { font-size: 12.5px; letter-spacing: -0.01em; }
+  :is([data-testid^="stat-panel-"], [data-testid^="gauge-panel-"]) section h2::before { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+  :is([data-testid^="stat-panel-"], [data-testid^="gauge-panel-"]) section > [data-testid="data-testid header-container"] { gap: 4px; padding-right: 0 !important; }
+}
+
+:is([data-testid^="stat-panel-"], [data-testid^="gauge-panel-"]) section:not(:has([style*="bottom: 0px"], svg[aria-label="Gauge"]))::after {
+  content: "";
+  position: absolute;
+  right: calc(var(--ps-mark, 108px) * -0.14);
+  bottom: calc(var(--ps-mark, 108px) * -0.2);
+  width: var(--ps-mark, 108px);
+  height: var(--ps-mark, 108px);
+  background: linear-gradient(200deg, rgb(120 200 255 / var(--ps-mark-tone, 0.13)), transparent 80%);
+  mask: var(--ps-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* A card whose value asks for attention gets a tinted edge and glow. */
+[data-testid^="stat-panel-"] section:has([style*="color: rgb(255, 129, 136)"]),
+[data-testid^="gauge-panel-"] section:has(path[stroke="#ff8188"]) {
+  --ps-edge: linear-gradient(180deg, rgb(255 129 136 / 0.6), rgb(255 129 136 / 0.2));
+  --ps-tint: radial-gradient(130% 120% at 0% 100%, rgb(255 129 136 / 0.13), transparent 62%);
+}
+[data-testid^="stat-panel-"] section:has([style*="color: rgb(251, 179, 21)"]),
+[data-testid^="gauge-panel-"] section:has(path[stroke="#fbb315"]):not(:has(path[stroke="#ff8188"])) {
+  --ps-edge: linear-gradient(180deg, rgb(251 179 21 / 0.5), rgb(251 179 21 / 0.16));
+  --ps-tint: radial-gradient(130% 120% at 0% 100%, rgb(251 179 21 / 0.1), transparent 62%);
+}
+
+/* A status in words becomes a label with a dot in the same color; a missing
+   status stays a plain dash. Panel ids: 20-21 Overview, 100-104 the server
+   cards, 115 and 120 Server details. */
+:is([data-testid="stat-panel-20"], [data-testid="stat-panel-21"], [data-testid^="stat-panel-10"], [data-testid="stat-panel-115"], [data-testid="stat-panel-120"])
+  [style*="font-weight: 500"]:not([style*="rgb(127, 150, 171)"]) span {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 27%, transparent);
+  font-size: 14px !important;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+:is([data-testid="stat-panel-20"], [data-testid="stat-panel-21"], [data-testid^="stat-panel-10"], [data-testid="stat-panel-115"], [data-testid="stat-panel-120"])
+  [style*="font-weight: 500"]:not([style*="rgb(127, 150, 171)"]) span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent), 0 0 12px currentColor;
+}
+
+/* ---- The five server cards: icon, role, host name, status ---- */
+[data-testid="stat-panel-100"] section { --ps-icon: url("icons.svg#vpn"); }
+[data-testid="stat-panel-101"] section { --ps-icon: url("icons.svg#runtime"); }
+[data-testid="stat-panel-102"] section { --ps-icon: url("icons.svg#monitoring"); }
+[data-testid="stat-panel-103"] section { --ps-icon: url("icons.svg#test"); }
+[data-testid="stat-panel-104"] section { --ps-icon: url("icons.svg#ci"); }
+[data-testid^="stat-panel-10"] section {
+  --ps-mark: 172px;
+  --ps-mark-tone: 0.18;
+  padding-top: 12px;
+  transition: transform 260ms var(--ps-ease), box-shadow 260ms;
+}
+[data-testid^="stat-panel-10"] section:hover {
+  --ps-edge: linear-gradient(180deg, rgb(0 229 255 / 0.75), rgb(51 140 237 / 0.35));
+  transform: translateY(-2px);
+}
+/* Keyboard focus goes around the whole card instead of only its lower half. */
+[data-testid^="stat-panel-10"] section:has([data-testid="data-testid panel content"] button:focus-visible) { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+[data-testid^="stat-panel-10"] [data-testid="data-testid panel content"] button:focus-visible { outline: none; box-shadow: none; }
+[data-testid^="stat-panel-10"] section::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background:
+    var(--ps-icon) center / 23px no-repeat,
+    linear-gradient(145deg, rgb(0 229 255 / 0.28), rgb(51 140 237 / 0.18));
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 0.26), inset 0 1px 0 rgb(255 255 255 / 0.14), 0 10px 24px -8px rgb(0 190 255 / 0.42);
+}
+/* An arrow in the corner shows that the card opens something. */
+[data-testid^="stat-panel-10"] section > [data-testid="data-testid header-container"]::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 18px;
+  height: 18px;
+  background: var(--ps-faint);
+  mask: url("icons.svg#arrow") center / contain no-repeat;
+  transition: transform 260ms var(--ps-ease), background-color 260ms;
+}
+[data-testid^="stat-panel-10"] section:hover > [data-testid="data-testid header-container"]::after { background: var(--ps-accent); transform: translate(2px, -2px); }
+[data-testid^="stat-panel-10"] [data-testid="data-testid header-container"] > button[data-testid^="data-testid Panel menu"] { top: 52px; right: 16px; }
+/* The link covers the whole card, so the arrow does what it promises. */
+[data-testid^="stat-panel-10"] [data-testid="data-testid panel content"] button::after { content: ""; position: absolute; inset: -56px 0 0; }
+[data-testid^="stat-panel-10"] :is([data-testid="title-items-container"], button[data-testid^="data-testid Panel menu"]) { z-index: 1; }
+/* Not configured: the icon steps back. */
+[data-testid^="stat-panel-10"] section:has([style*="color: rgb(169, 188, 204)"])::before { filter: grayscale(0.75) brightness(0.85); }
+[data-testid^="stat-panel-10"] section h2::before { content: none; }
+[data-testid^="stat-panel-10"] section h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.025em; line-height: 1.2; color: var(--ps-text); }
+/* Role and host name stand next to the icon, the status at the bottom. */
+[data-testid^="stat-panel-10"] section > [data-testid="data-testid header-container"] { padding-left: 78px !important; }
+[data-testid^="stat-panel-10"] [style*="flex-grow: 1"] { justify-content: space-between !important; height: 100%; }
+/* The card is not divided the way Grafana expects, so its inline height is off. */
+[data-testid^="stat-panel-10"] [data-testid="data-testid panel content"] > div > div,
+[data-testid^="stat-panel-10"] [data-testid="data-testid panel content"] > div > div > button { height: 100% !important; }
+[data-testid^="stat-panel-10"] [data-testid="data-testid panel content"] [style*="padding:"] { align-items: flex-start !important; padding: 0 20px 20px !important; }
+[data-testid^="stat-panel-10"] [style*="line-height: 1.2"]:not([style*="font-weight"]) { margin: -2px 0 0 62px; letter-spacing: 0; color: var(--ps-muted); }
+
+/* ---- Gauges: a fine scale; the ticks keep the threshold colors ---- */
+[data-testid^="gauge-panel-"] svg[aria-label="Gauge"] text { fill: var(--ps-text); font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+[data-testid^="gauge-panel-"] svg[aria-label="Gauge"] tspan:last-child { fill: var(--ps-muted); font-weight: 500; }
+[data-testid^="gauge-panel-"] svg[aria-label="Gauge"] path[stroke^="rgba"] { stroke: rgb(148 193 232 / 0.15); }
+[data-testid^="gauge-panel-"] svg[aria-label="Gauge"]:has(path[stroke="#fbb315"]) text { fill: #fbb315; }
+[data-testid^="gauge-panel-"] svg[aria-label="Gauge"]:has(path[stroke="#ff8188"]) text { fill: #ff8188; }
+
+/* ---- Charts ---- */
+[data-testid="series-icon"] { width: 8px !important; height: 8px !important; border-radius: 50% !important; }
+[data-testid^="data-testid VizLegend series"] button { font-size: 12.5px; color: var(--ps-muted) !important; }
+[data-testid^="data-testid VizLegend series"]:hover button { color: var(--ps-text) !important; }
+
+/* The sparkline behind a key figure is lower and softer than the number. */
+[data-testid^="stat-panel-"] [style*="bottom: 0px"]:has(canvas) { transform: scaleY(0.6); transform-origin: bottom; opacity: 0.8; }
+:is([data-testid$="Panel header Metrics storage"], [data-testid$="Panel header Active time series"]) [style*="font-weight: 500"] { color: var(--ps-text) !important; }
+
+/* Thin bars in one color. Grafana draws a gradient that ends in the color of
+   the current value; showing only that end gives a solid bar. */
+[data-testid^="bargauge-panel-"] [data-testid="data-testid viz-layout"] { padding-left: 8px; }
+[data-testid^="bargauge-panel-"] [style*="text-overflow: ellipsis"] { color: var(--ps-muted); }
+[data-testid="data-testid Bar gauge value"] { font-weight: 600; }
+[data-testid="data-testid Bar gauge value"] ~ div {
+  align-self: center;
+  height: 6px !important;
+  border-radius: 4px !important;
+  background-size: 10000% 100% !important;
+  background-position: 100% 0 !important;
+}
+
+/* Title of a collapsible row, such as "VPN session details". */
+.dashboard-row-header { margin-top: 10px !important; border-color: var(--ps-hair) !important; }
+.dashboard-row-header + div { margin-left: 0 !important; }
+.dashboard-row-header + div::before { display: none; }
+[data-testid^="data-testid dashboard-row-title-"] { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ps-text) !important; }
+
+/* ---- Tables ---- */
+section [role="grid"] { background: transparent !important; border: 0 !important; }
+section [role="row"] { background: transparent !important; }
+section :is([role="gridcell"], [role="columnheader"]) { border-right-width: 0 !important; }
+section [role="gridcell"] {
+  /* Grafana uses flex here, which cuts long text without an ellipsis. */
+  display: block !important;
+  align-content: center;
+  background: transparent;
+  border-color: rgb(148 193 232 / 0.09) !important;
+  font-variant-numeric: tabular-nums;
+}
+/* The header stays in place while the rows scroll under it. */
+section [role="columnheader"] {
+  background: rgb(16 29 44 / 0.9) !important;
+  backdrop-filter: blur(16px);
+  border-color: rgb(148 193 232 / 0.16) !important;
+}
+section [role="columnheader"] button { color: var(--ps-faint) !important; font-size: 12.5px; font-weight: 500; }
+section [role="row"]:hover [role="gridcell"] { background: #14263a; }
+section [role="row"]:hover [role="gridcell"]:hover { background: #1a3048; }
+section [role="gridcell"][style*="color: rgb"]:not([style*="rgb(169, 188, 204)"]) { font-weight: 600; }
+section [role="gridcell"][style*="color: rgb"]:not([style*="rgb(169, 188, 204)"])::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 9px 0 3px;
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent);
+}
+
+/* ---- Motion: cards rise in once, a healthy status breathes ---- */
+@media (prefers-reduced-motion: no-preference) {
+  section[data-testid*="Panel header"] { animation: ps-rise 480ms var(--ps-ease) backwards; }
+  :is([data-testid="stat-panel-20"], [data-testid="stat-panel-21"], [data-testid^="stat-panel-10"], [data-testid="stat-panel-115"], [data-testid="stat-panel-120"])
+    [style*="color: rgb(79, 220, 124)"] span::before { animation: ps-breathe 2.8s ease-in-out infinite; }
+}
+@keyframes ps-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ps-breathe { 50% { opacity: 0.55; } }

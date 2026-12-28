@@ -74,7 +74,7 @@
         "x": 0,
         "y": 0,
         "w": 6,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -98,7 +98,7 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -106,7 +106,7 @@
               "options": {
                 "-1": {
                   "text": "No measurement",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Unreachable",
@@ -114,7 +114,17 @@
                 },
                 "1": {
                   "text": "Reachable",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -145,7 +155,7 @@
         "x": 6,
         "y": 0,
         "w": 6,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -169,7 +179,7 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -177,7 +187,7 @@
               "options": {
                 "-1": {
                   "text": "No measurement",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Unreachable",
@@ -185,7 +195,17 @@
                 },
                 "1": {
                   "text": "Reachable",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -216,7 +236,7 @@
         "x": 12,
         "y": 0,
         "w": 6,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -240,9 +260,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "links": [
             {
               "title": "Open Previews",
@@ -264,7 +295,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       },
       "description": "Targets registered with Prometheus. A deployment appears here only once its probe has been registered."
@@ -277,7 +308,7 @@
         "x": 18,
         "y": 0,
         "w": 6,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -300,10 +331,33 @@
           "unit": "none",
           "noValue": "—",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "mode": "thresholds"
           },
-          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4fdc7c",
+                "value": null
+              },
+              {
+                "color": "#ff8188",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "links": [
             {
               "title": "Open Monitoring health",
@@ -325,7 +379,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -335,9 +389,9 @@
       "title": "VMs with metrics",
       "gridPos": {
         "x": 0,
-        "y": 3,
+        "y": 4,
         "w": 8,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -361,9 +415,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "mappings": [],
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ],
           "links": [
             {
               "title": "Open Servers",
@@ -385,7 +450,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -395,9 +460,9 @@
       "title": "VM targets down",
       "gridPos": {
         "x": 8,
-        "y": 3,
+        "y": 4,
         "w": 8,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -420,10 +485,33 @@
           "unit": "none",
           "noValue": "—",
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "mode": "thresholds"
           },
-          "mappings": []
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4fdc7c",
+                "value": null
+              },
+              {
+                "color": "#ff8188",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -438,7 +526,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -448,9 +536,9 @@
       "title": "VMs without targets",
       "gridPos": {
         "x": 16,
-        "y": 3,
+        "y": 4,
         "w": 8,
-        "h": 3
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -474,9 +562,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "mappings": []
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -491,7 +590,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -501,7 +600,7 @@
       "title": "Active alerts",
       "gridPos": {
         "x": 0,
-        "y": 6,
+        "y": 8,
         "w": 24,
         "h": 8
       },
@@ -548,7 +647,7 @@
                     "options": {
                       "firing": {
                         "text": "Firing",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       },
                       "pending": {
@@ -570,7 +669,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
@@ -586,7 +685,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
@@ -602,7 +701,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               }
             ]
           },

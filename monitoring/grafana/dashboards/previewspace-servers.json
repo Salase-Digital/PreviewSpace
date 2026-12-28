@@ -69,12 +69,12 @@
     {
       "id": 100,
       "type": "stat",
-      "title": "VPN · ps-vpn01",
+      "title": "VPN",
       "gridPos": {
         "x": 0,
         "y": 0,
         "w": 8,
-        "h": 3
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -94,11 +94,12 @@
       ],
       "fieldConfig": {
         "defaults": {
+          "displayName": "ps-vpn01",
           "unit": "none",
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -106,7 +107,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -114,7 +115,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -142,23 +153,25 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "justifyMode": "auto",
         "text": {
-          "valueSize": 20
-        }
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "wideLayout": false
       },
       "description": "Prometheus scrape status. Select the value to open the server details."
     },
     {
       "id": 101,
       "type": "stat",
-      "title": "Runtime · ps-runtime01",
+      "title": "Runtime",
       "gridPos": {
         "x": 8,
         "y": 0,
         "w": 8,
-        "h": 3
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -178,11 +191,12 @@
       ],
       "fieldConfig": {
         "defaults": {
+          "displayName": "ps-runtime01",
           "unit": "none",
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -190,7 +204,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -198,7 +212,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -226,23 +250,25 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "justifyMode": "auto",
         "text": {
-          "valueSize": 20
-        }
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "wideLayout": false
       },
       "description": "Prometheus scrape status. Select the value to open the server details."
     },
     {
       "id": 102,
       "type": "stat",
-      "title": "Monitoring · ps-monitor01",
+      "title": "Monitoring",
       "gridPos": {
         "x": 16,
         "y": 0,
         "w": 8,
-        "h": 3
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -262,11 +288,12 @@
       ],
       "fieldConfig": {
         "defaults": {
+          "displayName": "ps-monitor01",
           "unit": "none",
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -274,7 +301,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -282,7 +309,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -310,23 +347,25 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "justifyMode": "auto",
         "text": {
-          "valueSize": 20
-        }
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "wideLayout": false
       },
       "description": "Prometheus scrape status. Select the value to open the server details."
     },
     {
       "id": 103,
       "type": "stat",
-      "title": "Test · ps-test01",
+      "title": "Test",
       "gridPos": {
         "x": 0,
-        "y": 3,
+        "y": 5,
         "w": 12,
-        "h": 3
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -346,11 +385,12 @@
       ],
       "fieldConfig": {
         "defaults": {
+          "displayName": "ps-test01",
           "unit": "none",
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -358,7 +398,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -366,7 +406,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -394,23 +444,25 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "justifyMode": "auto",
         "text": {
-          "valueSize": 20
-        }
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "wideLayout": false
       },
       "description": "Prometheus scrape status. Select the value to open the server details."
     },
     {
       "id": 104,
       "type": "stat",
-      "title": "CI · ps-ci01",
+      "title": "CI",
       "gridPos": {
         "x": 12,
-        "y": 3,
+        "y": 5,
         "w": 12,
-        "h": 3
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -430,11 +482,12 @@
       ],
       "fieldConfig": {
         "defaults": {
+          "displayName": "ps-ci01",
           "unit": "none",
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -442,7 +495,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -450,7 +503,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -478,11 +541,13 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
+        "textMode": "value_and_name",
+        "justifyMode": "auto",
         "text": {
-          "valueSize": 20
-        }
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "wideLayout": false
       },
       "description": "Prometheus scrape status. Select the value to open the server details."
     }
