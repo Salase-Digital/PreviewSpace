@@ -116,3 +116,10 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 5. **Open:** beoordeling door Lars. Na een merge start `previewspace-main-check` de Jenkins-job `dashboard-deploy-verify` met de nieuwe hash van `previewspace-servers.json`. Die job staat niet in deze repository; Lars kijkt vóór de merge na of de job enkel controleert of ook uitrolt. Het volledige ontwerp vraagt ook een nieuwe build van het Grafana-image. De kaarten "Homepage" en "Main demo" vragen de Prometheus-job `services` op; die komt met [PR #43](https://github.com/Salase-Digital/PreviewSpace/pull/43) van Lars.
 6. **Volgende taak:** Lars beoordeelt het ontwerp. Daarna volgt dezelfde stijl op de homepage, in een aparte wijziging.
 7. **Besluiten en reviewer:** Lars en Senne vonden een eerste versie te veel op standaard-Grafana lijken; dit is de tweede versie. Reviewer is Lars. Nog geen review van deze versie.
+
+## Aanvulling - 27 december 2026: monitoringreview en T14
+
+- Codex controleerde in opdracht van Senne Grafana en Prometheus live: één geregistreerd hosttarget voor monitoring was UP; VPN, runtime, test en CI ontbraken in de actieve hostlijst. Er waren geen actieve previewtargets; vijf alertregels waren inactief. Dit is een momentopname en bewijst niet dat ontbrekende VM's uitstaan.
+- De Prometheus-consolelink naar Grafana op poort 3000 liep vast; toegang via de interne HTTPS-proxy werkte. Stem live wijzigingen aan configuratie en proxy af met Lars.
+- De lokale T14-pollingcorrectie is met twee fictieve previews op een afzonderlijke Docker-engine getest: eerst 10 controles en na uitbreiding met actieve targets en `up` 14 controles geslaagd; zie het [testbewijs met hashes en beperkingen](bewijs/T14-lokale-proef-2026-12-27.md). De oorspronkelijke Docker Desktop-containers zijn ongemoeid gelaten.
+- Open: gezamenlijke alertcyclus met Lars voor een echte tijdelijke preview, inclusief herstel en cleanup, commit en Jenkins-run. Test daarna apart scrape-uitval en ontbrekende probegegevens voordat de previewtellers en statusweergave als correct worden beschouwd.
