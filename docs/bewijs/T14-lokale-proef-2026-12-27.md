@@ -41,3 +41,9 @@ De test bevat geen herstart van de gestopte preview vóór cleanup. De gezamenli
 Na de eerste proef is het script uitgebreid met controles van de actieve targetlijst, `up` tijdens de storing en het verdwijnen van zowel de actieve target als de `up`-reeks na cleanup. Een nieuwe volledige proef op een afzonderlijke Docker-engine begon om 12:23 UTC en eindigde omstreeks 12:26 UTC: **14 geslaagd, 0 mislukt, exitcode 0**. De extra helpertests voor filtering van actieve targets en ongeldige API-antwoorden slaagden ook. De uitgevoerde scriptkopie had SHA-256 `16afa4582818d4f1e5c9c9f873cce57060df9f0bd0319549da46475a3c292c5c`; de helpertestkopie had SHA-256 `862c1203c12c7fe6bc97cf6526618476e35eb75bd66238bab711e375087e2d1d`. Beide hashes zijn van LF-bestanden op basis van ongecommitte wijzigingen op `monitoring/t14-polling`.
 
 Deze proef omvatte geen Prometheus-herstart. Een afzonderlijke herstartproef voor de andere monitoringbranch vond wel een oude reeks die tijdelijk bleef bestaan; zie die branch zijn eigen testbewijs. De resultaten van de 14 T14-checks bewijzen geen correcte herstartinventaris.
+
+## Herhaling op ps-test01
+
+Lars herhaalde de proef op 28 december 2026 met PR #33 op commit `c8332dc`. De pollingproef gaf zeven geslaagde controles. De geïsoleerde T14-stack gaf **14 geslaagd, 0 mislukt**. Na het stoppen van testpreview 2 werd `PreviewUnreachable` actief, terwijl testpreview 1 bereikbaar bleef. Na het opruimen verdwenen het target, de actuele meetreeksen en de alert voor preview 2. De tijdelijke containers en het aparte netwerk zijn aan het einde gestopt en opgeruimd.
+
+De proef gebruikte twee fictieve previews en een afzonderlijke Prometheus. De live preview-levenscyclus is apart getest met PR #42 en #44.
