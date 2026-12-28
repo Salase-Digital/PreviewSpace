@@ -79,6 +79,24 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 - **P09:** [PR #30](https://github.com/Salase-Digital/PreviewSpace/pull/30) voegt het beheerscript voor PR-previews toe. Een update naar een tweede image en herstel bij een gesimuleerde verificatiefout zijn op de runtime-VM getest met scriptcommit `44e5679`. Jenkins-job `previewspace-images/runtime-ssh-check #2` weigerde een niet-toegestane opdracht, rolde testpreview `999999` met een reeds opgehaald image uit en verifieerde de URL via HTTPS. De job ruimde de route en container daarna op. De hoofddemo gaf aan het einde status ok.
 - **Volgende integratie:** Laat Jenkins handmatig een echte PR-preview uitrollen met de commit en digest uit de bijbehorende geteste build. Test daarna automatisch ophalen uit GHCR, koppeling aan openen/bijwerken/sluiten van PR's en het toevoegen en opruimen van monitoringtargets.
 
+## Aanvulling - 27 december 2026: uitgebreide demo-app (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** de app toonde alleen een versie. Senne vraagt een leukere, uitgebreide app om het project mee voor te stellen.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd. De QR-code gebruikt `qrcode-generator` 2.0.4 (MIT), opgenomen in `app/static/vendor/`.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 37 geslaagd. In een testcontainer met de limieten van de server (128 MB, 0,5 CPU, geen capabilities) draaiden drie versies achter Traefik v3.5 onder `/`, `/pr-12/` en `/pr-13/`. Met 60 gelijktijdige gebruikers gaven 2280 verzoeken geen fouten; de container gebruikte ongeveer 23 MB. Uitgevoerd door Claude in opdracht van Senne.
+5. **Opgelost:** de vorige app laadde `/static/style.css` vanaf de hoofdmap. Onder `/pr-<nummer>/` kwam die stijl daardoor van de hoofddemo en niet van de preview.
+6. **Open:** nog niet uitgerold op `ps-runtime01`. De app valt onder het onderdeel van Sam; review door Sam en Lars.
+
+## Aanvulling - 27 december 2026: demo-app 3.0 met 3D-wereld (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** vervolg op de uitgebreide demo-app hierboven. Senne vraagt een gekker ontwerp als volledige website, en een eenvoudige codewijziging waarmee je toont dat een commit de draaiende preview aanpast.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md), met daarin een demoscenario. Nieuw in `app/static/`: three.js 0.188.0 (MIT) en de lettertypes Unbounded en Figtree (OFL). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 42 geslaagd. Twee verschillende commits tonen in Chromium pixel voor pixel dezelfde scène; alleen `--rocket` wijzigen verandert alleen de raket. In testcontainers met de limieten van de server achter Traefik v3.5: 60 gelijktijdige gebruikers, 3800 verzoeken zonder fouten, ongeveer 31 MB geheugen. In Chromium: lancering, beide games, quiz, pipeline-simulatie en een nieuwe versie terwijl de pagina open stond. Uitgevoerd door Claude in opdracht van Senne.
+   Na Sennes test op een echte gsm is de gsm-weergave verbeterd en nagekeken met gesimuleerde schermen van een iPhone 14 (rechtop en gekanteld) en een Galaxy S9+.
+5. **Open:** vloeiendheid op echte gsm's en laptops is niet gemeten; de testomgeving heeft geen grafische kaart. Nog niet uitgerold op `ps-runtime01`.
+
 ## Aanvulling - 27 december 2026: homepage met previewzoeker (P08/P09)
 
 1. **Begintoestand en doel:** `/` toonde de Flask-app. Bezoekers moeten een actieve preview op PR-nummer kunnen vinden.
