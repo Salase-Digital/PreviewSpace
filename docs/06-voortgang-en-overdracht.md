@@ -106,3 +106,13 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 5. **Open:** uitrol en live controles op `ps-runtime01`. Controleer of een Jenkins-job of monitor buiten deze repository op `/` de versie van de app verwacht; die moet dan `/demo/` gebruiken.
 6. **Volgende taak:** Lars en Senne stemmen de uitrol af volgens de [handleiding](../infra/runtime/portal/README.md).
 7. **Besluiten en reviewer:** nog geen review.
+
+## Aanvulling - 28 december 2026: Grafana-design met DM Sans (P10.04)
+
+1. **Begintoestand en doel:** de monitoringbasis van Lars staat in main ([PR #41](https://github.com/Salase-Digital/PreviewSpace/pull/41)): vijf dashboards en een hosts-scrape om de 5 seconden. Lars vraagt één consistente visuele afwerking van alle vijf schermen, met de DM Sans-demo als referentie en zonder wijziging aan de werking.
+2. **Gewijzigd:** `monitoring/grafana/branding/` (stylesheet, DM Sans, iconen), `monitoring/grafana/Dockerfile`, de presentatie-instellingen in de vijf dashboards en de [monitoringhandleiding](../monitoring/README.md). Panelen, queries, databronnen, links, tijdvensters en verversopties zijn gelijk aan main. Prometheus, Compose, Jenkins en de homepage zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's. Alles draaide in een tijdelijke testcontainer.
+4. **Controles:** alle schermen bekeken in een echte Grafana 13.4.0 met Chromium en Firefox, doorklikken getest en de dashboards automatisch vergeleken met main; zie [bewijs](bewijs/P10-grafana-design-2026-12-28.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** beoordeling door Lars. Na een merge start `previewspace-main-check` de Jenkins-job `dashboard-deploy-verify` met de nieuwe hash van `previewspace-servers.json`. Die job staat niet in deze repository; Lars kijkt vóór de merge na of de job enkel controleert of ook uitrolt. Het volledige ontwerp vraagt ook een nieuwe build van het Grafana-image. De kaarten "Homepage" en "Main demo" vragen de Prometheus-job `services` op; die komt met [PR #43](https://github.com/Salase-Digital/PreviewSpace/pull/43) van Lars.
+6. **Volgende taak:** Lars beoordeelt het ontwerp. Daarna volgt dezelfde stijl op de homepage, in een aparte wijziging.
+7. **Besluiten en reviewer:** Lars en Senne vonden een eerste versie te veel op standaard-Grafana lijken; dit is de tweede versie. Reviewer is Lars. Nog geen review van deze versie.
