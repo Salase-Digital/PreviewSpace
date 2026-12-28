@@ -13,7 +13,7 @@ spec.loader.exec_module(module)
 
 
 def status(now, clients=(), separator=','):
-    rows = [['TITLE', 'OpenVPN'], ['UPDATED', 'fictional', str(now)],
+    rows = [['TITLE', 'OpenVPN'], ['TIME', 'fictional', str(now)],
             ['HEADER', 'CLIENT_LIST', 'Common Name', 'Real Address', 'Connected Since (time_t)']]
     rows.extend([['CLIENT_LIST', name, 'redacted', str(start)] for name, start in clients])
     rows.append(['END'])
