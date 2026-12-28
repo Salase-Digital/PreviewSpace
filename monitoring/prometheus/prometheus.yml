@@ -16,6 +16,8 @@ scrape_configs:
 
   # Host load: CPU, RAM, storage. One file per host in targets/hosts/.
   - job_name: hosts
+    scrape_interval: 5s
+    scrape_timeout: 4s
     file_sd_configs:
       - files: ["/etc/prometheus/targets/hosts/*.yml"]
         refresh_interval: 30s
