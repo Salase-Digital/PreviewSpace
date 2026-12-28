@@ -1,6 +1,6 @@
 {
   "uid": "previewspace-overview",
-  "title": "PreviewSpace - overview",
+  "title": "PreviewSpace - Overview",
   "description": "Start page: is everything fine, and if not, where do I look?",
   "tags": [
     "previewspace"
@@ -67,32 +67,13 @@
   ],
   "panels": [
     {
-      "id": 1,
-      "type": "text",
-      "title": "",
+      "id": 20,
+      "type": "stat",
+      "title": "Homepage",
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 24,
-        "h": 3
-      },
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": []
-      },
-      "options": {
-        "mode": "html",
-        "content": "<div class=\"ps-hero\">\n  <img src=\"/public/previewspace/salase-icon.svg\" alt=\"Salase Digital\">\n  <div>\n    <div class=\"ps-hero-title\">PreviewSpace</div>\n    <div class=\"ps-hero-sub\">A live preview for every pull request. Green is good, red needs you. Use the tabs above to zoom in.</div>\n  </div>\n</div>"
-      }
-    },
-    {
-      "id": 2,
-      "type": "stat",
-      "title": "Previews",
-      "gridPos": {
-        "x": 0,
-        "y": 3,
-        "w": 4,
+        "w": 6,
         "h": 4
       },
       "datasource": {
@@ -102,8 +83,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "previewspace:active_previews:count",
-          "legendFormat": "",
+          "expr": "max(probe_success{job=\"services\",service=\"portal\"} and on(instance, job) (up{job=\"services\"} == 1)) or vector(-1)",
+          "instant": true,
+          "range": false,
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -113,14 +95,38 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
+          "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "links": [
+          "mappings": [
             {
-              "title": "Open previews",
-              "url": "/d/previewspace-previews"
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "No measurement",
+                  "color": "#a9bccc"
+                },
+                "0": {
+                  "text": "Unreachable",
+                  "color": "#ff8188"
+                },
+                "1": {
+                  "text": "Reachable",
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
+                }
+              }
             }
           ]
         },
@@ -133,20 +139,22 @@
           ]
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "auto"
-      },
-      "description": "Number of preview targets in targets/previews/ (one per open PR)."
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 20
+        }
+      }
     },
     {
-      "id": 3,
+      "id": 21,
       "type": "stat",
-      "title": "Unreachable",
+      "title": "Main demo",
       "gridPos": {
-        "x": 4,
-        "y": 3,
-        "w": 4,
+        "x": 6,
+        "y": 0,
+        "w": 6,
         "h": 4
       },
       "datasource": {
@@ -156,8 +164,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(probe_success{job=\"previews\"} == 0) or vector(0)",
-          "legendFormat": "",
+          "expr": "max(probe_success{job=\"services\",service=\"demo\"} and on(instance, job) (up{job=\"services\"} == 1)) or vector(-1)",
+          "instant": true,
+          "range": false,
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -167,26 +176,38 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
+          "noValue": "—",
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#e6f1f8"
           },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#0aac23",
-                "value": null
-              },
-              {
-                "color": "#dc3c3d",
-                "value": 1
-              }
-            ]
-          },
-          "links": [
+          "mappings": [
             {
-              "title": "Open previews",
-              "url": "/d/previewspace-previews"
+              "type": "value",
+              "options": {
+                "-1": {
+                  "text": "No measurement",
+                  "color": "#a9bccc"
+                },
+                "0": {
+                  "text": "Unreachable",
+                  "color": "#ff8188"
+                },
+                "1": {
+                  "text": "Reachable",
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
+                }
+              }
             }
           ]
         },
@@ -199,19 +220,94 @@
           ]
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "auto"
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 20
+        }
       }
     },
     {
-      "id": 4,
+      "id": 22,
       "type": "stat",
-      "title": "Alerts",
+      "title": "Registered previews",
       "gridPos": {
-        "x": 8,
-        "y": 3,
-        "w": 4,
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(up{job=\"previews\"}) or vector(0)",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "—",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ],
+          "links": [
+            {
+              "title": "Open Previews",
+              "url": "/d/previewspace-previews?from=${__from}&to=${__to}",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "description": "Targets registered with Prometheus. A deployment appears here only once its probe has been registered."
+    },
+    {
+      "id": 23,
+      "type": "stat",
+      "title": "Firing alerts",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
         "h": 4
       },
       "datasource": {
@@ -222,7 +318,8 @@
         {
           "refId": "A",
           "expr": "count(ALERTS{alertstate=\"firing\"}) or vector(0)",
-          "legendFormat": "",
+          "instant": true,
+          "range": false,
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
@@ -232,6 +329,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "none",
+          "noValue": "—",
           "color": {
             "mode": "thresholds"
           },
@@ -239,161 +337,34 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": null
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 1
               }
             ]
           },
-          "links": [
+          "mappings": [
             {
-              "title": "Open monitoring health",
-              "url": "/d/previewspace-health"
-            }
-          ]
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "colorMode": "value",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "auto"
-      }
-    },
-    {
-      "id": 5,
-      "type": "stat",
-      "title": "Peak CPU",
-      "gridPos": {
-        "x": 12,
-        "y": 3,
-        "w": 4,
-        "h": 4
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "max(100 * (1 - avg by (host) (rate(node_cpu_seconds_total{mode=\"idle\"}[$__rate_interval]))))",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#0aac23",
-                "value": null
-              },
-              {
-                "color": "#fbb315",
-                "value": 70
-              },
-              {
-                "color": "#dc3c3d",
-                "value": 90
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
               }
-            ]
-          },
-          "links": [
-            {
-              "title": "Open servers",
-              "url": "/d/previewspace-servers"
             }
           ],
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "colorMode": "value",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "auto"
-      }
-    },
-    {
-      "id": 6,
-      "type": "stat",
-      "title": "Peak RAM",
-      "gridPos": {
-        "x": 16,
-        "y": 3,
-        "w": 4,
-        "h": 4
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "max(100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes))",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#0aac23",
-                "value": null
-              },
-              {
-                "color": "#fbb315",
-                "value": 70
-              },
-              {
-                "color": "#dc3c3d",
-                "value": 90
-              }
-            ]
-          },
           "links": [
             {
-              "title": "Open servers",
-              "url": "/d/previewspace-servers"
+              "title": "Open Monitoring health",
+              "url": "/d/previewspace-health?from=${__from}&to=${__to}",
+              "targetBlank": false
             }
-          ],
-          "decimals": 0
+          ]
         },
         "overrides": []
       },
@@ -404,90 +375,23 @@
           ]
         },
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "textMode": "value",
-        "justifyMode": "auto"
-      }
-    },
-    {
-      "id": 7,
-      "type": "stat",
-      "title": "Peak disk",
-      "gridPos": {
-        "x": 20,
-        "y": 3,
-        "w": 4,
-        "h": 4
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "max(100 * (1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\"}))",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          }
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
         }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#0aac23",
-                "value": null
-              },
-              {
-                "color": "#fbb315",
-                "value": 70
-              },
-              {
-                "color": "#dc3c3d",
-                "value": 85
-              }
-            ]
-          },
-          "links": [
-            {
-              "title": "Open servers",
-              "url": "/d/previewspace-servers"
-            }
-          ],
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ]
-        },
-        "colorMode": "value",
-        "graphMode": "area",
-        "textMode": "value",
-        "justifyMode": "auto"
       }
     },
     {
-      "id": 8,
-      "type": "table",
-      "title": "Preview status",
+      "id": 24,
+      "type": "stat",
+      "title": "VMs with metrics",
       "gridPos": {
         "x": 0,
-        "y": 7,
-        "w": 14,
-        "h": 8
+        "y": 4,
+        "w": 8,
+        "h": 4
       },
       "datasource": {
         "type": "prometheus",
@@ -496,193 +400,208 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (pr, commit, instance) (probe_success{job=\"previews\"})",
-          "legendFormat": "",
+          "expr": "sum(max by (host) (up{job=\"hosts\"})) or vector(0)",
+          "instant": true,
+          "range": false,
           "datasource": {
             "type": "prometheus",
             "uid": "prometheus"
-          },
-          "instant": true,
-          "range": false,
-          "format": "table"
-        },
-        {
-          "refId": "B",
-          "expr": "sum by (pr, commit, instance) (probe_duration_seconds{job=\"previews\"})",
-          "legendFormat": "",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "instant": true,
-          "range": false,
-          "format": "table"
+          }
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "noValue": "No active previews. A preview appears here after its pull request is deployed."
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Status"
-            },
-            "properties": [
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
+          "unit": "none",
+          "noValue": "—",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
                 }
-              },
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "Unreachable",
-                        "color": "#dc3c3d",
-                        "index": 0
-                      },
-                      "1": {
-                        "text": "Reachable",
-                        "color": "#0aac23",
-                        "index": 1
-                      }
-                    }
-                  }
-                ]
               }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Response time"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "s"
-              },
-              {
-                "id": "decimals",
-                "value": 3
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "PR"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 60
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Status"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 120
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Commit"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 130
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Response time"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 130
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "PR"
-            },
-            "properties": [
-              {
-                "id": "links",
-                "value": [
-                  {
-                    "title": "Open details for this preview",
-                    "url": "/d/previewspace-previews?var-pr=${__value.raw}&${__url_time_range}"
-                  }
-                ]
-              }
-            ]
-          }
-        ]
+            }
+          ],
+          "links": [
+            {
+              "title": "Open Servers",
+              "url": "/d/previewspace-servers?from=${__from}&to=${__to}",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": []
       },
       "options": {
-        "showHeader": true,
-        "cellHeight": "sm"
-      },
-      "description": "One line per open preview. Click a PR number for details.",
-      "transformations": [
-        {
-          "id": "merge",
-          "options": {}
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
         },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      }
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "title": "VM targets down",
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
         {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true
-            },
-            "renameByName": {
-              "pr": "PR",
-              "commit": "Commit",
-              "instance": "Health URL",
-              "Value #A": "Status",
-              "Value #B": "Response time"
-            },
-            "indexByName": {
-              "pr": 0,
-              "Value #A": 1,
-              "Value #B": 2,
-              "commit": 3,
-              "instance": 4
-            }
+          "refId": "A",
+          "expr": "count(max by (host) (up{job=\"hosts\"}) == 0) or vector(0)",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
           }
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4fdc7c",
+                "value": null
+              },
+              {
+                "color": "#ff8188",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      }
+    },
+    {
+      "id": 26,
+      "type": "stat",
+      "title": "VMs without targets",
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "clamp_min(5 - (count(max by (host) (up{job=\"hosts\",host=~\"vpn|runtime|monitoring|test|ci\"})) or vector(0)), 0)",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "noValue": "—",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      }
     },
     {
       "id": 9,
       "type": "table",
       "title": "Active alerts",
       "gridPos": {
-        "x": 14,
-        "y": 7,
-        "w": 10,
+        "x": 0,
+        "y": 8,
+        "w": 24,
         "h": 8
       },
       "datasource": {
@@ -728,7 +647,7 @@
                     "options": {
                       "firing": {
                         "text": "Firing",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       },
                       "pending": {
@@ -750,7 +669,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
@@ -766,7 +685,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
@@ -782,7 +701,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               }
             ]
           },
@@ -832,133 +751,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 10,
-      "type": "state-timeline",
-      "title": "Preview reachability",
-      "gridPos": {
-        "x": 0,
-        "y": 15,
-        "w": 12,
-        "h": 7
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "probe_success{job=\"previews\"}",
-          "legendFormat": "PR {{pr}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "Unreachable",
-                  "color": "#dc3c3d",
-                  "index": 0
-                },
-                "1": {
-                  "text": "Reachable",
-                  "color": "#0aac23",
-                  "index": 1
-                }
-              }
-            }
-          ],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#0aac23"
-          },
-          "custom": {
-            "lineWidth": 0,
-            "fillOpacity": 80
-          },
-          "noValue": "No active previews"
-        },
-        "overrides": []
-      },
-      "options": {
-        "showValue": "auto",
-        "rowHeight": 0.7,
-        "mergeValues": true,
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "mode": "single"
-        }
-      },
-      "description": "One bar per preview. A bar that simply ends means the preview was cleaned up, not that it failed."
-    },
-    {
-      "id": 11,
-      "type": "timeseries",
-      "title": "Preview response time",
-      "gridPos": {
-        "x": 12,
-        "y": 15,
-        "w": 12,
-        "h": 7
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "probe_duration_seconds{job=\"previews\"}",
-          "legendFormat": "PR {{pr}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "min": 0,
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "fillOpacity": 12,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false
-          },
-          "noValue": "No active previews"
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
     }
   ],
   "templating": {
@@ -966,5 +758,17 @@
   },
   "annotations": {
     "list": []
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "15s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h"
+    ]
   }
 }

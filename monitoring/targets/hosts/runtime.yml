@@ -1,0 +1,4 @@
+- targets: ["192.168.0.12:9100"]
+  labels:
+    host: runtime
+    role: runtime

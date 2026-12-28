@@ -1,0 +1,17 @@
+[Unit]
+Description=Publish PreviewSpace OpenVPN session metrics
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/previewspace/openvpn-status-to-metrics.py --status /run/openvpn-server/status-previewspace.log --output /var/lib/node_exporter/textfile_collector/openvpn.prom --max-age 120
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/node_exporter/textfile_collector

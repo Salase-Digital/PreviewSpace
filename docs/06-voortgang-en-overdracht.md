@@ -78,3 +78,48 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 - **P08:** [PR #29](https://github.com/Salase-Digital/PreviewSpace/pull/29) legt de runtimeconfiguratie vast. De hoofddemo was via 5G bereikbaar na een herstart van de runtime-VM. De automatische DuckDNS-update is bevestigd. Een volledige heropbouw vanuit Git en een echte WAN-IP-wissel zijn nog te testen.
 - **P09:** [PR #30](https://github.com/Salase-Digital/PreviewSpace/pull/30) voegt het beheerscript voor PR-previews toe. Een update naar een tweede image en herstel bij een gesimuleerde verificatiefout zijn op de runtime-VM getest met scriptcommit `44e5679`. Jenkins-job `previewspace-images/runtime-ssh-check #2` weigerde een niet-toegestane opdracht, rolde testpreview `999999` met een reeds opgehaald image uit en verifieerde de URL via HTTPS. De job ruimde de route en container daarna op. De hoofddemo gaf aan het einde status ok.
 - **Volgende integratie:** Laat Jenkins handmatig een echte PR-preview uitrollen met de commit en digest uit de bijbehorende geteste build. Test daarna automatisch ophalen uit GHCR, koppeling aan openen/bijwerken/sluiten van PR's en het toevoegen en opruimen van monitoringtargets.
+
+## Aanvulling - 27 december 2026: uitgebreide demo-app (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** de app toonde alleen een versie. Senne vraagt een leukere, uitgebreide app om het project mee voor te stellen.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd. De QR-code gebruikt `qrcode-generator` 2.0.4 (MIT), opgenomen in `app/static/vendor/`.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 37 geslaagd. In een testcontainer met de limieten van de server (128 MB, 0,5 CPU, geen capabilities) draaiden drie versies achter Traefik v3.5 onder `/`, `/pr-12/` en `/pr-13/`. Met 60 gelijktijdige gebruikers gaven 2280 verzoeken geen fouten; de container gebruikte ongeveer 23 MB. Uitgevoerd door Claude in opdracht van Senne.
+5. **Opgelost:** de vorige app laadde `/static/style.css` vanaf de hoofdmap. Onder `/pr-<nummer>/` kwam die stijl daardoor van de hoofddemo en niet van de preview.
+6. **Open:** nog niet uitgerold op `ps-runtime01`. De app valt onder het onderdeel van Sam; review door Sam en Lars.
+
+## Aanvulling - 27 december 2026: demo-app 3.0 met 3D-wereld (P05, voorbereiding P13)
+
+1. **Begintoestand en doel:** vervolg op de uitgebreide demo-app hierboven. Senne vraagt een gekker ontwerp als volledige website, en een eenvoudige codewijziging waarmee je toont dat een commit de draaiende preview aanpast.
+2. **Gewijzigd:** `app/`, `tests/test_app.py` en [de handleiding van de app](runbooks/applicatie.md), met daarin een demoscenario. Nieuw in `app/static/`: three.js 0.188.0 (MIT) en de lettertypes Unbounded en Figtree (OFL). Dockerfile, `compose.yaml`, `preview.py` en `requirements.txt` zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de servers.
+4. **Controles:** pytest met Python 3.12: 42 geslaagd. Twee verschillende commits tonen in Chromium pixel voor pixel dezelfde scène; alleen `--rocket` wijzigen verandert alleen de raket. In testcontainers met de limieten van de server achter Traefik v3.5: 60 gelijktijdige gebruikers, 3800 verzoeken zonder fouten, ongeveer 31 MB geheugen. In Chromium: lancering, beide games, quiz, pipeline-simulatie en een nieuwe versie terwijl de pagina open stond. Uitgevoerd door Claude in opdracht van Senne.
+   Na Sennes test op een echte gsm is de gsm-weergave verbeterd en nagekeken met gesimuleerde schermen van een iPhone 14 (rechtop en gekanteld) en een Galaxy S9+.
+5. **Open:** vloeiendheid op echte gsm's en laptops is niet gemeten; de testomgeving heeft geen grafische kaart. Nog niet uitgerold op `ps-runtime01`.
+
+## Aanvulling - 27 december 2026: homepage met previewzoeker (P08/P09)
+
+1. **Begintoestand en doel:** `/` toonde de Flask-app. Bezoekers moeten een actieve preview op PR-nummer kunnen vinden.
+2. **Gewijzigd:** nieuwe service in `infra/runtime/portal/`, routebestand `infra/runtime/traefik/routes/portal.yml` en de runtimehandleiding. De Flask-app verhuist op de publieke site naar `/demo/`. `/health` en de PR-routes blijven gelijk.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's.
+4. **Controles:** route-, browser- en terugzetproef lokaal geslaagd; zie [bewijs](bewijs/P08-homepage-2026-12-27.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** uitrol en live controles op `ps-runtime01`. Controleer of een Jenkins-job of monitor buiten deze repository op `/` de versie van de app verwacht; die moet dan `/demo/` gebruiken.
+6. **Volgende taak:** Lars en Senne stemmen de uitrol af volgens de [handleiding](../infra/runtime/portal/README.md).
+7. **Besluiten en reviewer:** nog geen review.
+
+## Aanvulling - 28 december 2026: Grafana-design met DM Sans (P10.04)
+
+1. **Begintoestand en doel:** de monitoringbasis van Lars staat in main ([PR #41](https://github.com/Salase-Digital/PreviewSpace/pull/41)): vijf dashboards en een hosts-scrape om de 5 seconden. Lars vraagt één consistente visuele afwerking van alle vijf schermen, met de DM Sans-demo als referentie en zonder wijziging aan de werking.
+2. **Gewijzigd:** `monitoring/grafana/branding/` (stylesheet, DM Sans, iconen), `monitoring/grafana/Dockerfile`, de presentatie-instellingen in de vijf dashboards en de [monitoringhandleiding](../monitoring/README.md). Panelen, queries, databronnen, links, tijdvensters en verversopties zijn gelijk aan main. Prometheus, Compose, Jenkins en de homepage zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's. Alles draaide in een tijdelijke testcontainer.
+4. **Controles:** alle schermen bekeken in een echte Grafana 13.4.0 met Chromium en Firefox, doorklikken getest en de dashboards automatisch vergeleken met main; zie [bewijs](bewijs/P10-grafana-design-2026-12-28.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** beoordeling door Lars. Na een merge start `previewspace-main-check` de Jenkins-job `dashboard-deploy-verify` met de nieuwe hash van `previewspace-servers.json`. Die job staat niet in deze repository; Lars kijkt vóór de merge na of de job enkel controleert of ook uitrolt. Het volledige ontwerp vraagt ook een nieuwe build van het Grafana-image. De kaarten "Homepage" en "Main demo" vragen de Prometheus-job `services` op; die komt met [PR #43](https://github.com/Salase-Digital/PreviewSpace/pull/43) van Lars.
+6. **Volgende taak:** Lars beoordeelt het ontwerp. Daarna volgt dezelfde stijl op de homepage, in een aparte wijziging.
+7. **Besluiten en reviewer:** Lars en Senne vonden een eerste versie te veel op standaard-Grafana lijken; dit is de tweede versie. Reviewer is Lars. Nog geen review van deze versie.
+
+## Aanvulling - 27 december 2026: monitoringreview en T14
+
+- Codex controleerde in opdracht van Senne Grafana en Prometheus live: één geregistreerd hosttarget voor monitoring was UP; VPN, runtime, test en CI ontbraken in de actieve hostlijst. Er waren geen actieve previewtargets; vijf alertregels waren inactief. Dit is een momentopname en bewijst niet dat ontbrekende VM's uitstaan.
+- De Prometheus-consolelink naar Grafana op poort 3000 liep vast; toegang via de interne HTTPS-proxy werkte. Stem live wijzigingen aan configuratie en proxy af met Lars.
+- De lokale T14-pollingcorrectie is met twee fictieve previews op een afzonderlijke Docker-engine getest: eerst 10 controles en na uitbreiding met actieve targets en `up` 14 controles geslaagd; zie het [testbewijs met hashes en beperkingen](bewijs/T14-lokale-proef-2026-12-27.md). De oorspronkelijke Docker Desktop-containers zijn ongemoeid gelaten.
+- Open: gezamenlijke alertcyclus met Lars voor een echte tijdelijke preview, inclusief herstel en cleanup, commit en Jenkins-run. Test daarna apart scrape-uitval en ontbrekende probegegevens voordat de previewtellers en statusweergave als correct worden beschouwd.

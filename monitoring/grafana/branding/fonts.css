@@ -1,0 +1,11 @@
+/* DM Sans for all of Grafana, including the axis labels drawn on canvas.
+   Grafana asks for "Inter" everywhere and has no setting for another font, so
+   the same family name points to DM Sans here. This file is linked at the end
+   of <body>: it has to come after Grafana's own @font-face rules to win. The
+   weights and styles repeat Grafana's list; a face that is missing here falls
+   back to Inter. License: fonts/LICENSE-dm-sans.txt (SIL OFL 1.1). */
+@font-face { font-family: "Inter"; font-weight: 300; font-display: swap; src: url("fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/dm-sans.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/dm-sans.woff2") format("woff2"); }
