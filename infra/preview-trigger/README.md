@@ -1,5 +1,9 @@
 # Afgeschermde startactie voor PR-previews
 
+## Live inrichting op 28 december 2026
+
+Op `ps-ci01` draait de teamapp als `previewspace-team.service`, achter de bestaande Nginx-login en de publieke teamroute. De Python-code en stylesheet zijn byte voor byte vergeleken met de pilot uit PR #38. De live toevoeging **Kopieer link** is opgenomen in deze branch. De onderstaande Compose-inrichting dient als lokale of aparte testomgeving voor deze versie.
+
 Teamleden kunnen op deze pagina een PR-nummer aan één Jenkins-job doorgeven en de voortgang volgen. **Online** met de link verschijnt pas als de eigen build geslaagd is en de preview de commit van die build toont. De openbare homepage werkt zonder deze service.
 
 ## Keuzes

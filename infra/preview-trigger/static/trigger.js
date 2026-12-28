@@ -42,6 +42,7 @@ function showStatus(state, message, detail = "") {
 
 function clearResult() {
   byId("result").hidden = true;
+  byId("copy-preview-status").textContent = "";
   byId("preview-url").value = "";
   byId("open-preview").removeAttribute("href");
 }
@@ -114,4 +115,18 @@ byId("start").addEventListener("submit", async (event) => {
   if (request !== current) return;
   if (answer.ok) follow(answer.body, request);
   else showStatus("failed", "Niet gestart", ERRORS[answer.body.error] || ERRORS.jenkins);
+});
+
+byId("copy-preview-link").addEventListener("click", async () => {
+  const field = byId("preview-url");
+  if (!field.value) return;
+  const status = byId("copy-preview-status");
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = "Link gekopieerd.";
+  } catch {
+    field.focus();
+    field.select();
+    status.textContent = "Druk op Ctrl+C om de link te kopiëren.";
+  }
 });
