@@ -1,6 +1,6 @@
 {
   "uid": "previewspace-health",
-  "title": "PreviewSpace - monitoring health",
+  "title": "PreviewSpace - Monitoring health",
   "description": "Is the monitoring itself working?",
   "tags": [
     "previewspace"
@@ -101,24 +101,23 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": null
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 1
               }
             ]
           },
-          "noValue": "Monitoring unavailable",
+          "noValue": "—",
           "mappings": [
             {
               "type": "special",
               "options": {
-                "match": "null",
+                "match": "null+nan",
                 "result": {
-                  "text": "Monitoring unavailable",
-                  "color": "#ffb347",
+                  "color": "#7f96ab",
                   "index": 0
                 }
               }
@@ -136,7 +135,10 @@
         "colorMode": "value",
         "graphMode": "area",
         "textMode": "value",
-        "justifyMode": "auto"
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
       },
       "description": "Exporters or Prometheus itself that cannot be scraped."
     },
@@ -175,24 +177,23 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#4fdc7c",
                 "value": null
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 1
               }
             ]
           },
-          "noValue": "Monitoring unavailable",
+          "noValue": "—",
           "mappings": [
             {
               "type": "special",
               "options": {
-                "match": "null",
+                "match": "null+nan",
                 "result": {
-                  "text": "Monitoring unavailable",
-                  "color": "#ffb347",
+                  "color": "#7f96ab",
                   "index": 0
                 }
               }
@@ -210,7 +211,10 @@
         "colorMode": "value",
         "graphMode": "area",
         "textMode": "value",
-        "justifyMode": "auto"
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
       }
     },
     {
@@ -243,17 +247,16 @@
           "unit": "bytes",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#35d9eb"
           },
-          "noValue": "Monitoring unavailable",
+          "noValue": "—",
           "mappings": [
             {
               "type": "special",
               "options": {
-                "match": "null",
+                "match": "null+nan",
                 "result": {
-                  "text": "Monitoring unavailable",
-                  "color": "#ffb347",
+                  "color": "#7f96ab",
                   "index": 0
                 }
               }
@@ -271,7 +274,10 @@
         "colorMode": "value",
         "graphMode": "area",
         "textMode": "value",
-        "justifyMode": "auto"
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
       },
       "description": "Disk space used by Prometheus."
     },
@@ -305,17 +311,16 @@
           "unit": "short",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#35d9eb"
           },
-          "noValue": "Monitoring unavailable",
+          "noValue": "—",
           "mappings": [
             {
               "type": "special",
               "options": {
-                "match": "null",
+                "match": "null+nan",
                 "result": {
-                  "text": "Monitoring unavailable",
-                  "color": "#ffb347",
+                  "color": "#7f96ab",
                   "index": 0
                 }
               }
@@ -333,7 +338,10 @@
         "colorMode": "value",
         "graphMode": "area",
         "textMode": "value",
-        "justifyMode": "auto"
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
       }
     },
     {
@@ -366,7 +374,7 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "noValue": "No alert data"
+          "noValue": "No active alerts. All clear."
         },
         "overrides": [
           {
@@ -389,7 +397,7 @@
                     "options": {
                       "firing": {
                         "text": "Firing",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       },
                       "pending": {
@@ -411,7 +419,7 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
@@ -427,11 +435,11 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               },
               {
                 "id": "custom.width",
-                "value": 120
+                "value": 84
               }
             ]
           },
@@ -443,7 +451,11 @@
             "properties": [
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
+              },
+              {
+                "id": "custom.minWidth",
+                "value": 90
               }
             ]
           },
@@ -455,7 +467,19 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 90
+                "value": 92
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alert"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 158
               }
             ]
           }
@@ -545,17 +569,21 @@
                     "options": {
                       "0": {
                         "text": "Down",
-                        "color": "#dc3c3d",
+                        "color": "#ff8188",
                         "index": 0
                       },
                       "1": {
                         "text": "Up",
-                        "color": "#0aac23",
+                        "color": "#4fdc7c",
                         "index": 1
                       }
                     }
                   }
                 ]
+              },
+              {
+                "id": "custom.align",
+                "value": "left"
               }
             ]
           },
@@ -567,7 +595,7 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 70
+                "value": 78
               }
             ]
           },
@@ -579,7 +607,7 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 100
+                "value": 98
               }
             ]
           },
@@ -591,11 +619,11 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 100
+                "value": 92
               },
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
               }
             ]
           },
@@ -607,11 +635,39 @@
             "properties": [
               {
                 "id": "custom.width",
-                "value": 50
+                "value": 42
               },
               {
                 "id": "noValue",
-                "value": "-"
+                "value": "—"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 66
+              },
+              {
+                "id": "noValue",
+                "value": "—"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Target"
+            },
+            "properties": [
+              {
+                "id": "custom.minWidth",
+                "value": 110
               }
             ]
           }
@@ -637,14 +693,16 @@
               "job": "Job",
               "instance": "Target",
               "host": "Host",
-              "pr": "PR"
+              "pr": "PR",
+              "service": "Service"
             },
             "indexByName": {
               "Value": 0,
               "job": 1,
               "instance": 2,
               "host": 3,
-              "pr": 4
+              "pr": 4,
+              "service": 5
             }
           }
         }
@@ -658,7 +716,7 @@
         "x": 0,
         "y": 13,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -685,10 +743,11 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 12,
+            "fillOpacity": 6,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           }
         },
         "overrides": [
@@ -751,6 +810,33 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "custom.axisGridShow",
+                "value": false
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "services"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#e24d8b"
+                }
+              }
+            ]
           }
         ]
       },
@@ -775,7 +861,7 @@
         "x": 12,
         "y": 13,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -802,10 +888,11 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 12,
+            "fillOpacity": 26,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           }
         },
         "overrides": [
@@ -821,6 +908,18 @@
                   "mode": "fixed",
                   "fixedColor": "#338ced"
                 }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byType",
+              "options": "time"
+            },
+            "properties": [
+              {
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }
@@ -845,5 +944,17 @@
   },
   "annotations": {
     "list": []
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "5s",
+      "15s",
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "30m",
+      "1h"
+    ]
   }
 }

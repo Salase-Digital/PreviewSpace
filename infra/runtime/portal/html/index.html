@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Zoek de actieve preview van een pull request van PreviewSpace.">
+  <title>PreviewSpace</title>
+  <link rel="icon" href="/portal-assets/salase-icon.svg">
+  <link rel="stylesheet" href="/portal-assets/portal.css">
+  <script src="/portal-assets/portal.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="/portal-assets/salase-icon.svg" alt="" width="40" height="42">
+    <h1>PreviewSpace</h1>
+  </header>
+
+  <main>
+    <p class="intro">Elke pull request kan een eigen preview krijgen. Vul het nummer in om te zien of die nu draait.</p>
+
+    <form id="search" class="panel" novalidate>
+      <label for="pr-number">PR-nummer</label>
+      <div class="field">
+        <input id="pr-number" type="text" inputmode="numeric" enterkeyhint="search" autocomplete="off"
+          placeholder="Bijvoorbeeld 32" aria-describedby="status detail">
+        <button type="submit">Zoek preview</button>
+      </div>
+
+      <div class="feedback" role="status">
+        <p id="status"></p>
+        <p id="detail"></p>
+      </div>
+      <noscript><p>Zet JavaScript aan om een preview te zoeken.</p></noscript>
+
+      <div id="result" hidden>
+        <label for="preview-url">Link naar de preview</label>
+        <input id="preview-url" type="text" readonly>
+        <div class="actions">
+          <a id="open-preview" class="button" target="_blank" rel="noopener">Open preview</a>
+          <button id="copy-link" class="secondary" type="button">Kopieer link</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </form>
+
+    <section class="demo">
+      <div>
+        <h2>Nog geen PR-nummer?</h2>
+        <p>Bekijk de app die op onze server draait.</p>
+      </div>
+      <a class="button secondary" href="/demo/">Open voorbeeldapp</a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/Salase-Digital/PreviewSpace">Salase-Digital/PreviewSpace op GitHub</a>
+  </footer>
+</body>
+</html>

@@ -14,7 +14,7 @@ def parse_status(text, now, max_age):
     rows = list(csv.reader(io.StringIO(text), delimiter=delimiter))
     if not rows or rows[-1] != ['END']:
         raise ValueError('incomplete status')
-    updated = next((r for r in rows if r and r[0] == 'UPDATED'), None)
+    updated = next((r for r in rows if r and r[0] in ('TIME', 'UPDATED')), None)
     if not updated or len(updated) < 3:
         raise ValueError('missing update epoch')
     age = now - int(updated[2])

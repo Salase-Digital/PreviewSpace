@@ -113,3 +113,36 @@ tests:
       - expr: previewspace:preview_status
         eval_time: 30s
         exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 2}]
+
+  - name: current runtime inventory excludes removed previews with surviving scrape samples
+    interval: 30s
+    input_series:
+      - series: 'up{job="hosts",host="runtime",instance="runtime:9100"}'
+        values: '1 1 1 0'
+      - series: 'previewspace_inventory_last_success_timestamp_seconds{job="hosts",host="runtime",instance="runtime:9100"}'
+        values: '0 30 60 60'
+      - series: 'previewspace_runtime_preview_registered{job="hosts",host="runtime",instance="runtime:9100",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'previewspace_runtime_preview_registered{job="hosts",host="runtime",instance="runtime:9100",pr="2"}'
+        values: '1 1 stale _'
+      - series: 'up{job="previews",instance="https://one/health",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'up{job="previews",instance="https://two/health",pr="2"}'
+        values: '1 1 1 1'
+      - series: 'probe_success{job="previews",instance="https://two/health",pr="2"}'
+        values: '1 1 1 1'
+    promql_expr_test:
+      - expr: count(previewspace:runtime_preview_registered)
+        eval_time: 1m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: previewspace:runtime_preview_status{pr="2"}
+        eval_time: 1m
+        exp_samples: []
+      - expr: previewspace:runtime_preview_status{pr="1"}
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:runtime_preview_status{instance="https://one/health",job="previews",pr="1"}', value: 1}]
+      - expr: previewspace:runtime_preview_status
+        eval_time: 2m
+        exp_samples: []

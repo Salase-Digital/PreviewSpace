@@ -27,6 +27,22 @@ groups:
       - record: previewspace:unmeasurable_previews:count
         expr: count(previewspace:preview_status == 2) or vector(0)
 
+      # Runtime routes are the current inventory. A removed target can still
+      # have recent probe samples after Prometheus restarts.
+      - record: previewspace:runtime_inventory_current
+        expr: |
+          (time() - previewspace_inventory_last_success_timestamp_seconds{job="hosts",host="runtime"} < 60)
+          and on(instance,job,host) (up{job="hosts",host="runtime"} == 1)
+
+      - record: previewspace:runtime_preview_registered
+        expr: |
+          max by (pr) (previewspace_runtime_preview_registered{job="hosts",host="runtime"} == 1
+            and on(instance,job,host) previewspace:runtime_inventory_current)
+
+      - record: previewspace:runtime_preview_status
+        expr: |
+          previewspace:preview_status and on(pr) previewspace:runtime_preview_registered
+
       - alert: PreviewProbeScrapeFailed
         # TargetDown reports exporter-wide failures; avoid one alert per PR then.
         expr: (up{job="previews"} == 0) and on() (up{job="blackbox"} == 1)

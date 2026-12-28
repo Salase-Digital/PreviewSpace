@@ -28,6 +28,10 @@ Lars herhaalde T14 op `ps-test01` met Ubuntu 24.04 LTS, Docker Engine 29.10.2 en
 
 Met twee testpreviews gaf het stoppen van PR 2 de alert `PreviewUnreachable`. Na het verwijderen van de preview en het target verdwenen target en alert. PR 1 bleef bereikbaar. T14 met echte previews en automatische targetupdates blijft open.
 
+## Aanvullende lokale voorproef T14 - 27 december 2026
+
+Codex herhaalde in opdracht van Senne de proef op een afzonderlijke Docker-engine met twee fictieve previews en een lokale pollingcorrectie op basis van main `0d49bd2`. De eerste proef gaf 10 geslaagde controles; een hertest met aanvullende controles op `up` en de actieve targetlijst gaf **14 geslaagd, 0 mislukt**, exitcode 0. De gewijzigde code was bij de proef nog niet gecommit; de scripthashes, omgeving en beperkingen staan in het [testbewijs](bewijs/T14-lokale-proef-2026-12-27.md). T14 met echte previews, herstel vóór cleanup en automatische targetupdates blijft open.
+
 ## Resultaatregistratie per test
 
 - Test-ID, datum, tester en reviewer.

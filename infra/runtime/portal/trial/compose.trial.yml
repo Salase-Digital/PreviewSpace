@@ -1,0 +1,68 @@
+# Isolated test stack: own project, own networks, loopback port only.
+name: previewspace-portal-trial
+
+services:
+  traefik:
+    extends:
+      file: ../../traefik/compose.yaml
+      service: traefik
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${TRIAL_PORT:-18443}:8443"
+    volumes: !override
+      - ${TRIAL_ROUTES:?Run portal-trial.sh}:/etc/traefik/routes:ro
+    environment: !reset {}
+    # No certificate resolver: the trial uses the built-in self-signed certificate.
+    # The API stays inside the container and shows which routes are loaded.
+    command: !override
+      - --entrypoints.websecure.address=:8443
+      - --entrypoints.traefik.address=127.0.0.1:8080
+      - --api.insecure=true
+      - --providers.file.directory=/etc/traefik/routes
+    networks:
+      - preview
+      - internal_preview
+
+  portal:
+    extends:
+      file: ../compose.yaml
+      service: portal
+    restart: "no"
+
+  stable:
+    image: ${APP_IMAGE:-previewspace-p06:local}
+    environment:
+      APP_VERSION: ${STABLE_COMMIT:?}
+    networks:
+      internal_preview:
+        aliases:
+          - previewspace-ghcr-preview-app-1
+
+  pr-32:
+    image: ${APP_IMAGE:-previewspace-p06:local}
+    environment:
+      APP_VERSION: ${PR_COMMIT:?}
+    networks:
+      internal_preview:
+        aliases:
+          - previewspace-pr-32-000000000032-app-1
+
+  fixture:
+    image: ${APP_IMAGE:-previewspace-p06:local}
+    command: ["python", "-u", "/fixture.py"]
+    volumes:
+      - ./fixture.py:/fixture.py:ro
+    networks:
+      internal_preview:
+        aliases:
+          - previewspace-pr-900500-000000000001-app-1
+          - previewspace-pr-900302-000000000001-app-1
+          - previewspace-pr-900200-000000000001-app-1
+          - previewspace-pr-900201-000000000001-app-1
+          - previewspace-pr-900002-000000000001-app-1
+          - previewspace-pr-900012-000000000001-app-1
+
+networks:
+  preview:
+  internal_preview:
+    internal: true

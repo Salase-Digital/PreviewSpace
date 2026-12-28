@@ -72,8 +72,9 @@ docker stats --no-stream p06-preview1-app-1 p06-preview2-app-1
 ```
 
 De huidige voorlopige instellingen per container zijn 128 MiB geheugen,
-een halve CPU en maximaal drie logbestanden van 10 MB. Deze waarden moeten
-nog worden afgestemd en getest op de runtime-VM.
+een halve CPU en maximaal drie logbestanden van 10 MB. Docker bevestigde
+deze limieten voor beide containers op de runtime-VM. De meting van het
+CPU- en geheugengebruik met beide previews actief staat nog open.
 
 ## Een preview stoppen en opruimen
 
@@ -119,9 +120,20 @@ Controleer vervolgens de pagina en healthcheck opnieuw.
   `PREVIEW_PORT` en start het betreffende Compose-project opnieuw.
 - Gebruik voor elk gelijktijdig project een eigen projectnaam en poort.
 
-## Nog te doen
+## Runtimeproef op ps-runtime01
 
-De proef is lokaal uitgevoerd. Herhaal de build, de twee previews, de
-healthchecks en het gericht opruimen op de runtime-VM volgens de afspraken
-met Lars. De bovenstaande adressen zijn alleen lokaal bereikbaar; de
-definitieve toegang en integratie worden nog met het team afgestemd.
+De proef op commit `ca9c03e` is geslaagd. `preview-1` draaide op poort
+`8081` en `preview-2` op `8082`. Beide healthchecks gaven HTTP 200 met
+`{"status":"ok"}`. Compose maakte voor elk project een apart standaardnetwerk.
+
+Na het opruimen van preview 1 kwam poort `8081` vrij en bleef preview 2
+antwoorden met HTTP 200 en `{"status":"ok"}`. Bij aanvang draaiden er geen
+andere containers. De proef toont isolatie tussen de twee previews.
+Na de finale opruiming waren beide poorten vrij en waren er geen actieve
+Compose-projecten of draaiende containers.
+
+Nog open:
+
+- De instelbare netwerkkeuze met Lars afstemmen.
+- Het CPU- en geheugengebruik op de VM meten met beide previews actief.
+- De opruimproef met een gedeelde dienst uitvoeren.
