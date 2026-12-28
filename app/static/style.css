@@ -4,7 +4,7 @@
   --panel: #0f1b2a;
   --accent: #00e5ff;
   --accent2: #338ced;
-  --rocket: #2ecc71; /* nose and fins of the rocket, nothing else */
+  --rocket: #338ced; /* nose and fins of the rocket, nothing else */
 }
 
 @font-face { font-family: Unbounded; src: url("fonts/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
