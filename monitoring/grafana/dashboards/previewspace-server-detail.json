@@ -64,7 +64,7 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
           "mappings": [
             {
@@ -72,7 +72,7 @@
               "options": {
                 "-1": {
                   "text": "Not configured",
-                  "color": "#a7b5c7"
+                  "color": "#a9bccc"
                 },
                 "0": {
                   "text": "Scrape failed",
@@ -80,7 +80,17 @@
                 },
                 "1": {
                   "text": "Metrics available",
-                  "color": "#73cf92"
+                  "color": "#4fdc7c"
+                }
+              }
+            },
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 3
                 }
               }
             }
@@ -135,9 +145,21 @@
           "decimals": 1,
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "noValue": "—"
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -152,7 +174,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -188,8 +210,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
-          }
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -204,7 +238,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -240,8 +274,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
-          }
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -256,7 +302,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -268,7 +314,7 @@
         "x": 0,
         "y": 3,
         "w": 6,
-        "h": 4
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -300,7 +346,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#35d9eb",
                 "value": null
               },
               {
@@ -308,7 +354,7 @@
                 "value": 70
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 90
               }
             ]
@@ -322,10 +368,21 @@
             "lastNotNull"
           ]
         },
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "showThresholdLabels": false,
         "text": {
-          "valueSize": 26
+          "valueSize": 32
+        },
+        "shape": "gauge",
+        "barWidthFactor": 0.3,
+        "barShape": "flat",
+        "segmentCount": 60,
+        "segmentSpacing": 0.5,
+        "endpointMarker": "none",
+        "effects": {
+          "gradient": false,
+          "barGlow": false,
+          "centerGlow": false
         }
       }
     },
@@ -337,7 +394,7 @@
         "x": 6,
         "y": 3,
         "w": 6,
-        "h": 4
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -369,7 +426,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#7daeff",
                 "value": null
               },
               {
@@ -377,7 +434,7 @@
                 "value": 70
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 90
               }
             ]
@@ -391,10 +448,21 @@
             "lastNotNull"
           ]
         },
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "showThresholdLabels": false,
         "text": {
-          "valueSize": 26
+          "valueSize": 32
+        },
+        "shape": "gauge",
+        "barWidthFactor": 0.3,
+        "barShape": "flat",
+        "segmentCount": 60,
+        "segmentSpacing": 0.5,
+        "endpointMarker": "none",
+        "effects": {
+          "gradient": false,
+          "barGlow": false,
+          "centerGlow": false
         }
       }
     },
@@ -406,7 +474,7 @@
         "x": 12,
         "y": 3,
         "w": 6,
-        "h": 4
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -438,7 +506,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#77d9aa",
                 "value": null
               },
               {
@@ -446,7 +514,7 @@
                 "value": 70
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 85
               }
             ]
@@ -460,10 +528,21 @@
             "lastNotNull"
           ]
         },
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "showThresholdLabels": false,
         "text": {
-          "valueSize": 26
+          "valueSize": 32
+        },
+        "shape": "gauge",
+        "barWidthFactor": 0.3,
+        "barShape": "flat",
+        "segmentCount": 60,
+        "segmentSpacing": 0.5,
+        "endpointMarker": "none",
+        "effects": {
+          "gradient": false,
+          "barGlow": false,
+          "centerGlow": false
         }
       }
     },
@@ -475,7 +554,7 @@
         "x": 18,
         "y": 3,
         "w": 6,
-        "h": 4
+        "h": 5
       },
       "datasource": {
         "type": "prometheus",
@@ -499,9 +578,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
+            "fixedColor": "#e6f1f8"
           },
-          "mappings": []
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -516,7 +606,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 17
+          "valueSize": 20
         }
       },
       "description": "Timestamp of the most recent successful scrape in the 15 minutes before the end of the selected time range."
@@ -527,9 +617,9 @@
       "title": "CPU usage",
       "gridPos": {
         "x": 0,
-        "y": 7,
+        "y": 8,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -557,57 +647,24 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 10,
+            "fillOpacity": 26,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           },
-          "max": 100,
-          "decimals": 1
+          "max": 100
         },
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring"
+              "id": "byType",
+              "options": "time"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring in"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring out"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }
@@ -631,9 +688,9 @@
       "title": "RAM usage",
       "gridPos": {
         "x": 12,
-        "y": 7,
+        "y": 8,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -661,57 +718,24 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 10,
+            "fillOpacity": 26,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           },
-          "max": 100,
-          "decimals": 1
+          "max": 100
         },
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring"
+              "id": "byType",
+              "options": "time"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring in"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring out"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }
@@ -735,7 +759,7 @@
       "title": "Usage by filesystem",
       "gridPos": {
         "x": 0,
-        "y": 25,
+        "y": 24,
         "w": 24,
         "h": 6
       },
@@ -769,7 +793,7 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#0aac23",
+                "color": "#77d9aa",
                 "value": null
               },
               {
@@ -777,7 +801,7 @@
                 "value": 70
               },
               {
-                "color": "#dc3c3d",
+                "color": "#ff8188",
                 "value": 85
               }
             ]
@@ -787,13 +811,17 @@
       },
       "options": {
         "orientation": "horizontal",
-        "displayMode": "basic",
-        "valueMode": "color",
+        "displayMode": "gradient",
+        "valueMode": "text",
         "showUnfilled": true,
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
           ]
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 15
         }
       }
     },
@@ -803,9 +831,9 @@
       "title": "Root filesystem usage",
       "gridPos": {
         "x": 0,
-        "y": 18,
+        "y": 16,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -833,57 +861,24 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 10,
+            "fillOpacity": 26,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           },
-          "max": 100,
-          "decimals": 1
+          "max": 100
         },
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring"
+              "id": "byType",
+              "options": "time"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring in"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#338ced"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "monitoring out"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }
@@ -907,9 +902,9 @@
       "title": "Network throughput",
       "gridPos": {
         "x": 12,
-        "y": 18,
+        "y": 16,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "datasource": {
         "type": "prometheus",
@@ -945,56 +940,54 @@
           "custom": {
             "drawStyle": "line",
             "lineWidth": 2,
-            "fillOpacity": 10,
+            "fillOpacity": 26,
             "gradientMode": "opacity",
             "showPoints": "never",
-            "spanNulls": false
+            "spanNulls": false,
+            "lineInterpolation": "smooth"
           },
           "decimals": 1
         },
         "overrides": [
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#338ced"
+                  "fixedColor": "#f0bf78"
                 }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring in"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#338ced"
+                  "fixedColor": "#7daeff"
                 }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byName",
-              "options": "monitoring out"
+              "id": "byType",
+              "options": "time"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
+                "id": "custom.axisGridShow",
+                "value": false
               }
             ]
           }
@@ -1018,7 +1011,7 @@
       "title": "RAM in use",
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 30,
         "w": 8,
         "h": 3
       },
@@ -1044,8 +1037,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
-          }
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -1060,7 +1065,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -1070,7 +1075,7 @@
       "title": "Root filesystem capacity",
       "gridPos": {
         "x": 8,
-        "y": 31,
+        "y": 30,
         "w": 8,
         "h": 3
       },
@@ -1096,8 +1101,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
-          }
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -1112,7 +1129,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -1122,7 +1139,7 @@
       "title": "Root filesystem used",
       "gridPos": {
         "x": 16,
-        "y": 31,
+        "y": 30,
         "w": 8,
         "h": 3
       },
@@ -1148,8 +1165,20 @@
           "noValue": "—",
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00e5ff"
-          }
+            "fixedColor": "#e6f1f8"
+          },
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
         },
         "overrides": []
       },
@@ -1164,7 +1193,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 26
+          "valueSize": 36
         }
       }
     },
@@ -1180,7 +1209,7 @@
           "title": "VPN status source",
           "gridPos": {
             "x": 0,
-            "y": 24,
+            "y": 34,
             "w": 8,
             "h": 4
           },
@@ -1206,7 +1235,7 @@
               "noValue": "—",
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00e5ff"
+                "fixedColor": "#e6f1f8"
               },
               "mappings": [
                 {
@@ -1218,7 +1247,17 @@
                     },
                     "1": {
                       "text": "Current",
-                      "color": "#73cf92"
+                      "color": "#4fdc7c"
+                    }
+                  }
+                },
+                {
+                  "type": "special",
+                  "options": {
+                    "match": "null+nan",
+                    "result": {
+                      "color": "#7f96ab",
+                      "index": 2
                     }
                   }
                 }
@@ -1248,7 +1287,7 @@
           "title": "VPN active sessions",
           "gridPos": {
             "x": 8,
-            "y": 24,
+            "y": 34,
             "w": 8,
             "h": 4
           },
@@ -1274,8 +1313,20 @@
               "noValue": "—",
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00e5ff"
-              }
+                "fixedColor": "#e6f1f8"
+              },
+              "mappings": [
+                {
+                  "type": "special",
+                  "options": {
+                    "match": "null+nan",
+                    "result": {
+                      "color": "#7f96ab",
+                      "index": 0
+                    }
+                  }
+                }
+              ]
             },
             "overrides": []
           },
@@ -1290,7 +1341,7 @@
             "textMode": "value",
             "justifyMode": "center",
             "text": {
-              "valueSize": 26
+              "valueSize": 36
             }
           }
         },
@@ -1300,7 +1351,7 @@
           "title": "VPN last successful read",
           "gridPos": {
             "x": 16,
-            "y": 24,
+            "y": 34,
             "w": 8,
             "h": 4
           },
@@ -1326,8 +1377,20 @@
               "noValue": "—",
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00e5ff"
-              }
+                "fixedColor": "#e6f1f8"
+              },
+              "mappings": [
+                {
+                  "type": "special",
+                  "options": {
+                    "match": "null+nan",
+                    "result": {
+                      "color": "#7f96ab",
+                      "index": 0
+                    }
+                  }
+                }
+              ]
             },
             "overrides": []
           },
@@ -1342,7 +1405,7 @@
             "textMode": "value",
             "justifyMode": "center",
             "text": {
-              "valueSize": 26
+              "valueSize": 20
             }
           }
         },
@@ -1353,7 +1416,7 @@
           "description": "No rows can mean zero sessions; check VPN status source and session count above.",
           "gridPos": {
             "x": 0,
-            "y": 28,
+            "y": 38,
             "w": 24,
             "h": 7
           },
@@ -1416,6 +1479,10 @@
                   {
                     "id": "custom.width",
                     "value": 220
+                  },
+                  {
+                    "id": "custom.align",
+                    "value": "left"
                   }
                 ]
               }
@@ -1429,7 +1496,7 @@
       ],
       "gridPos": {
         "x": 0,
-        "y": 34,
+        "y": 33,
         "w": 24,
         "h": 1
       }
