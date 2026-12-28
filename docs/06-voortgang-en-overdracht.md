@@ -96,3 +96,13 @@ Controles: `bash -n` op beide scripts, YAML- en JSON-syntax, en `preview-target.
 4. **Controles:** pytest met Python 3.12: 42 geslaagd. Twee verschillende commits tonen in Chromium pixel voor pixel dezelfde scène; alleen `--rocket` wijzigen verandert alleen de raket. In testcontainers met de limieten van de server achter Traefik v3.5: 60 gelijktijdige gebruikers, 3800 verzoeken zonder fouten, ongeveer 31 MB geheugen. In Chromium: lancering, beide games, quiz, pipeline-simulatie en een nieuwe versie terwijl de pagina open stond. Uitgevoerd door Claude in opdracht van Senne.
    Na Sennes test op een echte gsm is de gsm-weergave verbeterd en nagekeken met gesimuleerde schermen van een iPhone 14 (rechtop en gekanteld) en een Galaxy S9+.
 5. **Open:** vloeiendheid op echte gsm's en laptops is niet gemeten; de testomgeving heeft geen grafische kaart. Nog niet uitgerold op `ps-runtime01`.
+
+## Aanvulling - 27 december 2026: homepage met previewzoeker (P08/P09)
+
+1. **Begintoestand en doel:** `/` toonde de Flask-app. Bezoekers moeten een actieve preview op PR-nummer kunnen vinden.
+2. **Gewijzigd:** nieuwe service in `infra/runtime/portal/`, routebestand `infra/runtime/traefik/routes/portal.yml` en de runtimehandleiding. De Flask-app verhuist op de publieke site naar `/demo/`. `/health` en de PR-routes blijven gelijk.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's.
+4. **Controles:** route-, browser- en terugzetproef lokaal geslaagd; zie [bewijs](bewijs/P08-homepage-2026-12-27.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** uitrol en live controles op `ps-runtime01`. Controleer of een Jenkins-job of monitor buiten deze repository op `/` de versie van de app verwacht; die moet dan `/demo/` gebruiken.
+6. **Volgende taak:** Lars en Senne stemmen de uitrol af volgens de [handleiding](../infra/runtime/portal/README.md).
+7. **Besluiten en reviewer:** nog geen review.
