@@ -83,7 +83,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(up{job=\"previews\",pr=~\"$pr\"}) or vector(0)",
+          "expr": "count(previewspace:runtime_preview_registered{pr=~\"$pr\"}) or (0 * count(previewspace:runtime_inventory_current))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -130,7 +130,7 @@
           "valueSize": 36
         }
       },
-      "description": "Count of registered Prometheus probe targets, including probes whose scrape is down."
+      "description": "Previews registered in the current runtime inventory."
     },
     {
       "id": 2,
@@ -149,7 +149,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count((probe_success{job=\"previews\",pr=~\"$pr\"} == 0) and on(job,instance) (up{job=\"previews\"} == 1)) or vector(0)",
+          "expr": "count(previewspace:runtime_preview_status{pr=~\"$pr\"} == 0) or (0 * count(previewspace:runtime_inventory_current))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -306,7 +306,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "max(probe_duration_seconds{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "max(probe_duration_seconds{job=\"previews\",pr=~\"$pr\"} and on(job,instance,pr,commit) (previewspace:runtime_preview_status{pr=~\"$pr\"} != 2))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -371,12 +371,90 @@
       }
     },
     {
+      "id": 9,
+      "type": "stat",
+      "title": "No probe data",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count((previewspace:runtime_preview_status{pr=~\"$pr\"} == 2) or on(pr) (previewspace:runtime_preview_registered{pr=~\"$pr\"} unless on(pr) previewspace:runtime_preview_status{pr=~\"$pr\"})) or (0 * count(previewspace:runtime_inventory_current))",
+          "legendFormat": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#4fdc7c",
+                "value": null
+              },
+              {
+                "color": "#ff8188",
+                "value": 1
+              }
+            ]
+          },
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null+nan",
+                "result": {
+                  "color": "#7f96ab",
+                  "index": 0
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "description": "Registered previews with a failed, missing or stale probe."
+    },
+    {
       "id": 5,
       "type": "table",
       "title": "Preview status",
       "gridPos": {
         "x": 0,
-        "y": 4,
+        "y": 8,
         "w": 24,
         "h": 7
       },
@@ -387,7 +465,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "(probe_success{job=\"previews\",pr=~\"$pr\"} and on(job,instance) (up{job=\"previews\",pr=~\"$pr\"} == 1)) or on(job,instance) (-1 + 0 * (up{job=\"previews\",pr=~\"$pr\"} == 0))",
+          "expr": "previewspace:runtime_preview_status{pr=~\"$pr\"}",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -399,7 +477,7 @@
         },
         {
           "refId": "B",
-          "expr": "sum by (pr, commit, instance) (probe_duration_seconds{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "sum by (pr, commit, instance) (probe_duration_seconds{job=\"previews\",pr=~\"$pr\"} and on(job,instance,pr,commit) (previewspace:runtime_preview_status{pr=~\"$pr\"} != 2))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -411,7 +489,7 @@
         },
         {
           "refId": "C",
-          "expr": "sum by (pr, commit, instance) (probe_http_status_code{job=\"previews\", pr=~\"$pr\"})",
+          "expr": "sum by (pr, commit, instance) (probe_http_status_code{job=\"previews\",pr=~\"$pr\"} and on(job,instance,pr,commit) (previewspace:runtime_preview_status{pr=~\"$pr\"} != 2))",
           "legendFormat": "",
           "datasource": {
             "type": "prometheus",
@@ -467,9 +545,9 @@
                         "color": "#4fdc7c",
                         "index": 1
                       },
-                      "-1": {
-                        "text": "Probe scrape failed",
-                        "color": "#a9bccc",
+                      "2": {
+                        "text": "No probe data",
+                        "color": "#fbb315",
                         "index": 2
                       }
                     }
@@ -703,7 +781,7 @@
       "title": "Preview reachability",
       "gridPos": {
         "x": 0,
-        "y": 11,
+        "y": 15,
         "w": 24,
         "h": 7
       },
@@ -774,7 +852,7 @@
       "title": "Response time",
       "gridPos": {
         "x": 0,
-        "y": 18,
+        "y": 22,
         "w": 12,
         "h": 8
       },
@@ -994,7 +1072,7 @@
       "title": "Average HTTP probe time by phase",
       "gridPos": {
         "x": 12,
-        "y": 18,
+        "y": 22,
         "w": 12,
         "h": 8
       },

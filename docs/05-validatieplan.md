@@ -42,6 +42,10 @@ Codex herhaalde in opdracht van Senne de proef op een afzonderlijke Docker-engin
 
 Bewaar publieke, opgeschoonde samenvattingen onder `docs/bewijs/` zodra ze bestaan. Grote ruwe logs en gevoelig materiaal buiten de openbare repository; deel alleen noodzakelijke fragmenten.
 
+## Aanvullende lokale statusproef - 27 december 2026
+
+Codex testte in opdracht van Senne de voorgestelde previewstatus op een afzonderlijke Docker-engine: geen previews, gezonde en gestopte preview, HTTP 500, ontbrekende probe-metric, exporteruitval, herstel en cleanup. De individuele waarschuwing en onderdrukking bij exporteruitval zijn ook getest. Zie het [testbewijs](bewijs/preview-status-2026-12-27.md). Een herstartproef toonde nog een afwijking in de actuele inventaris; die moet worden opgelost en hertest. Dit is geen live integratieproef. De wijziging staat als concept in [PR #34](https://github.com/Salase-Digital/PreviewSpace/pull/34).
+
 ## Oplevercontrole
 
 - [ ] Actuele opdrachtcriteria en indienwijze gecontroleerd.

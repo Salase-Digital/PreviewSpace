@@ -245,7 +245,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "count(up{job=\"previews\"}) or vector(0)",
+          "expr": "count(previewspace:runtime_preview_registered) or (0 * count(previewspace:runtime_inventory_current))",
           "instant": true,
           "range": false,
           "datasource": {
@@ -298,7 +298,7 @@
           "valueSize": 36
         }
       },
-      "description": "Targets registered with Prometheus. A deployment appears here only once its probe has been registered."
+      "description": "Previews registered in the current runtime inventory."
     },
     {
       "id": 23,

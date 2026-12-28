@@ -57,6 +57,10 @@ Prometheus leest de map elke 15 seconden opnieuw; herstarten is niet nodig. De U
 
 Het script start de stack en twee nep-previews (`traefik/whoami`), registreert beide, stopt dan één container (storing) en ruimt hem daarna bewust op. Het controleert via de Prometheus-API dat de storing een alert geeft en dat de opgeruimde preview geen blijvend fouttarget achterlaat. Uitvoer is een Markdown-tabel voor `docs/bewijs/`. Duurt ongeveer 3 minuten.
 
+Grafana gebruikt de actuele runtime-inventaris voor de previewteller en de actuele status. Bij een ontbrekende of verouderde inventaris blijven actuele waarden leeg. Historische grafieken behouden de gemeten probegegevens. De Prometheus-console toont de afzonderlijke probe- en scrapegegevens. Een gefaalde individuele probe-scrape geeft na twee minuten `PreviewProbeScrapeFailed`, zolang de blackbox-exporter zelf bereikbaar is. Bij exporterbrede uitval meldt de bestaande `TargetDown` de exporter, om niet voor iedere preview een identieke melding te maken. Een ontbrekende `probe_success` ondanks een geslaagde scrape is zichtbaar als `No probe data`, maar heeft nog geen aparte alert.
+
+De status volgt de laatste Prometheus-evaluatie en gebruikt de identiteit `job`, `instance`, `pr`, `commit`. Een `up`- of `probe_success`-sample van 60 seconden of ouder krijgt status `No probe data`. Dit voorkomt een blijvend groene status voor oude samples, maar bewijst niet dat een target nog geregistreerd is. Na een Prometheus-herstart kan de `up`-gebaseerde teller een verwijderd target tot het einde van de lookback nog meetellen. Gebruik in die situatie de actieve Targets-lijst als inventaris; de precieze inventaris na een herstart is een open punt. Controleer vóór live uitrol samen met Lars de werkelijk gebruikte labels en de werkende proxyconfiguratie. Bij een mislukte of lege query tonen de aangepaste statpanelen `Monitoring unavailable`. Bij verversen kunnen vorige waarden zichtbaar blijven zolang Grafana de nieuwe query nog uitvoert; controleer de foutindicator en wacht tot het verversen klaar is.
+
 Opruimen na de proef:
 
 ```bash

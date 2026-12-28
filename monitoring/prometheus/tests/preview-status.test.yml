@@ -1,0 +1,148 @@
+rule_files:
+  - ../rules/previewspace.rules.yml
+evaluation_interval: 1m
+tests:
+  - name: no previews
+    interval: 1m
+    promql_expr_test:
+      - expr: previewspace:active_previews:count
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:active_previews:count', value: 0}]
+      - expr: previewspace:unmeasurable_previews:count
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:unmeasurable_previews:count', value: 0}]
+  - name: distinct preview states
+    interval: 1m
+    input_series:
+      - series: 'up{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 1'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 1'
+      - series: 'up{job="previews",instance="https://two/health",pr="2",commit="bbbbbbb"}'
+        values: '1 1'
+      - series: 'probe_success{job="previews",instance="https://two/health",pr="2",commit="bbbbbbb"}'
+        values: '0 0'
+      - series: 'up{job="previews",instance="https://three/health",pr="3",commit="ccccccc"}'
+        values: '0 0'
+      - series: 'up{job="previews",instance="https://four/health",pr="4",commit="ddddddd"}'
+        values: '1 1'
+    promql_expr_test:
+      - expr: previewspace:active_previews:count
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:active_previews:count', value: 4}]
+      - expr: previewspace:unreachable_previews:count
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:unreachable_previews:count', value: 1}]
+      - expr: previewspace:unmeasurable_previews:count
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:unmeasurable_previews:count', value: 2}]
+      - expr: previewspace:preview_status
+        eval_time: 1m
+        exp_samples:
+          - labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+            value: 1
+          - labels: 'previewspace:preview_status{job="previews",instance="https://two/health",pr="2",commit="bbbbbbb"}'
+            value: 0
+          - labels: 'previewspace:preview_status{job="previews",instance="https://three/health",pr="3",commit="ccccccc"}'
+            value: 2
+          - labels: 'previewspace:preview_status{job="previews",instance="https://four/health",pr="4",commit="ddddddd"}'
+            value: 2
+  - name: recovery and cleanup
+    interval: 1m
+    input_series:
+      - series: 'up{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 0 1 stale'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '0 stale 1 stale'
+    promql_expr_test:
+      - expr: previewspace:preview_status
+        eval_time: 0m
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 0}]
+      - expr: previewspace:preview_status
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 2}]
+      - expr: previewspace:preview_status
+        eval_time: 2m
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 1}]
+      - expr: previewspace:active_previews:count
+        eval_time: 3m
+        exp_samples: [{labels: 'previewspace:active_previews:count', value: 0}]
+  - name: per preview scrape alert is suppressed when exporter is down
+    interval: 1m
+    input_series:
+      - series: 'up{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '0 0 0 0 0'
+      - series: 'up{job="blackbox",instance="blackbox:9115"}'
+        values: '1 1 1 0 0'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: PreviewProbeScrapeFailed
+        exp_alerts:
+          - exp_labels: {job: previews, instance: 'https://one/health', pr: '1', commit: aaaaaaa, severity: warning}
+            exp_annotations:
+              summary: 'Probe scrape failed for PR 1'
+              description: 'Prometheus could not scrape the probe for https://one/health (commit aaaaaaa) for 2 minutes.'
+      - eval_time: 4m
+        alertname: PreviewProbeScrapeFailed
+        exp_alerts: []
+  - name: old scrape or probe samples are not shown as reachable
+    interval: 30s
+    input_series:
+      - series: 'up{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 _ _ 1'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 _ _ _'
+    promql_expr_test:
+      - expr: previewspace:preview_status
+        eval_time: 30s
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 1}]
+      - expr: previewspace:preview_status
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 2}]
+      - expr: previewspace:preview_status
+        eval_time: 1m30s
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 2}]
+  - name: probe from a different commit cannot satisfy the current target
+    interval: 30s
+    input_series:
+      - series: 'up{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}'
+        values: '1 1'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1",commit="bbbbbbb"}'
+        values: '1 1'
+    promql_expr_test:
+      - expr: previewspace:preview_status
+        eval_time: 30s
+        exp_samples: [{labels: 'previewspace:preview_status{job="previews",instance="https://one/health",pr="1",commit="aaaaaaa"}', value: 2}]
+
+  - name: current runtime inventory excludes removed previews with surviving scrape samples
+    interval: 30s
+    input_series:
+      - series: 'up{job="hosts",host="runtime",instance="runtime:9100"}'
+        values: '1 1 1 0'
+      - series: 'previewspace_inventory_last_success_timestamp_seconds{job="hosts",host="runtime",instance="runtime:9100"}'
+        values: '0 30 60 60'
+      - series: 'previewspace_runtime_preview_registered{job="hosts",host="runtime",instance="runtime:9100",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'previewspace_runtime_preview_registered{job="hosts",host="runtime",instance="runtime:9100",pr="2"}'
+        values: '1 1 stale _'
+      - series: 'up{job="previews",instance="https://one/health",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'probe_success{job="previews",instance="https://one/health",pr="1"}'
+        values: '1 1 1 1'
+      - series: 'up{job="previews",instance="https://two/health",pr="2"}'
+        values: '1 1 1 1'
+      - series: 'probe_success{job="previews",instance="https://two/health",pr="2"}'
+        values: '1 1 1 1'
+    promql_expr_test:
+      - expr: count(previewspace:runtime_preview_registered)
+        eval_time: 1m
+        exp_samples: [{labels: '{}', value: 1}]
+      - expr: previewspace:runtime_preview_status{pr="2"}
+        eval_time: 1m
+        exp_samples: []
+      - expr: previewspace:runtime_preview_status{pr="1"}
+        eval_time: 1m
+        exp_samples: [{labels: 'previewspace:runtime_preview_status{instance="https://one/health",job="previews",pr="1"}', value: 1}]
+      - expr: previewspace:runtime_preview_status
+        eval_time: 2m
+        exp_samples: []
