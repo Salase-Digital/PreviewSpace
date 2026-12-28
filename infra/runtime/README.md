@@ -10,3 +10,12 @@ De geteste opstelling gebruikt één Traefik-proxy en één appcontainer. De app
 6. De modem stuurt TCP 443 door naar `192.168.0.12:443`. Controleer HTTPS lokaal met `curl -fsS --resolve previewspace-salase.duckdns.org:443:192.168.0.12 https://previewspace-salase.duckdns.org/health` en daarna extern via 5G. Controleer de timer met `systemctl list-timers --all previewspace-duckdns.timer`.
 
 De live opstelling is getest via 5G, na een reboot en met een automatische DuckDNS-update. Heropbouw uit deze bestanden en een echte WAN-IP-wissel moeten nog worden getest.
+
+
+### Geplande preview-cleanup
+
+Installeer op een ingerichte `ps-runtime01` met `bash infra/runtime/install-preview-cleanup.sh` vanuit de checkout. Het script verwacht de bestaande SSH-wrapper, het beperkte account `previewspace-runtime-deploy` en de geïnstalleerde geïsoleerde preview-runtime. Het maakt een back-up van de wrapper en voert eerst een proefcontrole uit.
+
+Gebruik daarna `ci/pr-preview-cleanup.Jenkinsfile` voor de Jenkins-job `previewspace-images/pr-preview-cleanup`. Die gebruikt de bestaande credential `previewspace-runtime-ssh` en de vertrouwde hostkey op de agent. De job draait elke vijf minuten. Voor een handmatige proefrun kan `APPLY_CLEANUP` uit. De cleanup verwerkt beheerde routes en vraagt de PR-status op in GitHub voordat de bestaande runtime de verwijdering uitvoert en controleert.
+
+Controleer in een geplande run `Started by timer`, de verwijdering van de gesloten testpreview, een gezonde demo en `Finished: SUCCESS`. Herstel bij rollback de door het installatiescript gemelde wrapperback-up voordat je de aparte sudoers-regel en helper verwijdert.
