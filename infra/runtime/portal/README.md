@@ -24,6 +24,12 @@ De homepage op `https://previewspace-salase.duckdns.org/` zoekt een preview op P
 
 De previews delen hun origin met de homepage. Code uit een PR kan dus verzoeken doen naar alles onder dit domein. Een Jenkins-startactie hoort daarom op een apart, afgeschermd adres.
 
+## Vormgeving
+
+De homepage volgt de stijl van Grafana uit `monitoring/grafana/branding/`: DM Sans, de nachtblauwe achtergrond, de kaarten, de knoppen en de statuskleuren. De opmaak staat in `html/portal-assets/portal.css`. Het lettertype en de pictogrammen staan ernaast, met hun licenties. Verander je kleuren of kaarten in Grafana, pas ze dan ook hier aan.
+
+DM Sans laadt pas als de Content Security Policy in `nginx.conf` ook `font-src 'self'` bevat. Zonder die regel gebruikt de browser het systeemlettertype.
+
 ## Uitrollen
 
 Lars voert dit uit op `ps-runtime01`, na afstemming met Senne. Vul in `REPO` de checkout op de VM in en in `COMMIT` de gemergede commit. De bestanden in de checkout veranderen niet. Voer alle stappen uit in dezelfde Bash-sessie.
