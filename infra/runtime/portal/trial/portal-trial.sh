@@ -84,9 +84,16 @@ names = ("preview", "portal", "demo", "demo-slash", "pr-32")
 print(" ".join(f"{name}={routers.get(name)}" for name in names))'
 }
 
+stylesheet_status() {
+  local asset
+  asset=$(get "$BASE$1" | sed -nE 's#.*href="(assets/[^"]+/style\.css)".*#\1#p')
+  test -n "$asset" || return 1
+  status "$1$asset"
+}
+
 existing_routes() {
   check "$1: /health" '{"status":"ok"}' health /health
-  check "$1: /static/style.css" 200 status /static/style.css
+  check "$1: app stylesheet" 200 stylesheet_status "$2"
   check "$1: /pr-32/" "app PR" shows /pr-32/
   check "$1: /pr-32/health" '{"status":"ok"}' health /pr-32/health
   check "$1: absent PR health" 404 status /pr-999998/health
@@ -108,7 +115,7 @@ echo "| --- | --- | --- | --- |"
 
 check "Before: /" "app stable" shows /
 check "Before: /demo/" 404 status /demo/
-existing_routes "Before"
+existing_routes "Before" /
 
 install_route ../../traefik/routes/portal.yml portal.yml
 check "Portal: /" homepage shows /
@@ -118,13 +125,12 @@ check "Portal: script" 200 status /portal-assets/portal.js
 check "Portal: unknown asset" 404 status /portal-assets/missing.js
 check "Portal: /demo/" "app stable" shows /demo/
 check "Portal: /demo/health" '{"status":"ok"}' health /demo/health
-check "Portal: /demo/static/style.css" 200 status /demo/static/style.css
 check "Portal: /demo" "302 $BASE/demo/" redirect /demo
 check "Portal: /demo with query" "302 $BASE/demo/?a=1" redirect "/demo?a=1"
 check "Portal: /demolition" 404 status /demolition
 check "Portal: routers with errors" 0 router_errors
 check "Portal: priorities" "preview=39 portal=100 demo=100 demo-slash=100 pr-32=100" priorities
-existing_routes "Portal"
+existing_routes "Portal" /demo/
 
 rm "$TRIAL_ROUTES/pr-32.yml"
 check "Preview removed: /pr-32/health" 404 status /pr-32/health
@@ -136,7 +142,7 @@ check "Rollback: /" "app stable" shows /
 check "Rollback: /demo/" 404 status /demo/
 compose stop portal >/dev/null 2>&1
 check "Rollback, portal stopped: /" "app stable" shows /
-existing_routes "Rollback, portal stopped"
+existing_routes "Rollback, portal stopped" /
 
 if [ "$KEEP" = "--keep" ]; then
   compose up -d --wait >/dev/null 2>&1

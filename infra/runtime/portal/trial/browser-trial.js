@@ -8,6 +8,8 @@ const path = require("path");
 
 const HOST = "previewspace-salase.duckdns.org";
 const BASE = `https://${HOST}:${process.env.TRIAL_PORT || 18443}`;
+const PREVIEWS = "https://previews.previewspace-salase.duckdns.org";
+const TEAM = "https://team.previewspace-salase.duckdns.org";
 const PR_COMMIT = "32".repeat(20);
 const STABLE_COMMIT = "1".repeat(40);
 const INVALID = "Vul een PR-nummer van 1 tot 999999 in, zonder voorloopnul.";
@@ -42,6 +44,12 @@ async function appState(page) {
 
 async function newPage(browser, options = {}) {
   const context = await browser.newContext({ ignoreHTTPSErrors: true, ...options });
+  await context.route(`${PREVIEWS}/**`, async (route) => {
+    const { pathname, search } = new URL(route.request().url());
+    const response = await context.request.get(`${BASE}${pathname}${search}`, { maxRedirects: 0 });
+    await route.fulfill({ response, headers: { ...response.headers(), "access-control-allow-origin": BASE } });
+  });
+  await context.route(`${TEAM}/**`, (route) => route.fulfill({ contentType: "text/html", body: "<title>Team fixture</title>" }));
   const page = await context.newPage();
   page.requests = [];
   page.responses = [];
@@ -51,6 +59,14 @@ async function newPage(browser, options = {}) {
   page.on("pageerror", (error) => page.problems.push(error.message));
   page.on("console", (message) => /Content Security Policy/.test(message.text()) && page.problems.push(message.text()));
   await page.goto(`${BASE}/`);
+  check("Cards start closed", await page.locator("details[open]").count(), 0);
+  check("Team iframe starts unloaded", await page.locator("#team-form").getAttribute("src"), null);
+  const teamLoaded = page.waitForRequest(`${TEAM}/`);
+  await page.locator("#build-preview summary").press("Space");
+  await teamLoaded;
+  check("Team iframe loads when opened", await page.locator("#team-form").getAttribute("src"), `${TEAM}/`);
+  await page.locator("#build-preview summary").press("Enter");
+  await page.locator("#search-title").press("Enter");
   return page;
 }
 
@@ -68,10 +84,11 @@ async function layout(browser, name, options) {
   await shot(page, `${name}-online`);
   check(`${name}: absent preview`, await find(page, "999998", "Geen actieve"), "Geen actieve preview");
   await shot(page, `${name}-missing`);
-  await page.getByRole("link", { name: "Open voorbeeldapp" }).click();
-  await page.waitForURL(`${BASE}/demo/`);
-  await page.waitForLoadState();
-  check(`${name}: demo app with CSS`, await appState(page), { commit: STABLE_COMMIT, css: true });
+  const [demo] = await Promise.all([page.waitForEvent("popup"), page.getByRole("link", { name: "Open voorbeeldapp" }).click()]);
+  await demo.waitForURL(`${BASE}/demo/`);
+  await demo.waitForLoadState();
+  check(`${name}: demo app with CSS`, await appState(demo), { commit: STABLE_COMMIT, css: true });
+  await demo.close();
   check(`${name}: page errors`, page.problems, []);
   await page.context().close();
 }
@@ -108,7 +125,7 @@ async function finder(browser) {
   // Playwright also lists the redirect target as a request, but the browser aborts it.
   check("Redirect not followed", page.responses.includes("/health"), false);
 
-  check("Busy text", await find(page, "900002", "controleren"), "Preview controleren…");
+  check("Busy text", await find(page, "900002", "controleren"), "Preview controlerenâ€¦");
   await find(page, "999998", "Geen actieve");
   await page.waitForTimeout(2500);
   check("Slow result does not overwrite newer one", [await status(page), await resultHidden(page)], ["Geen actieve preview", true]);

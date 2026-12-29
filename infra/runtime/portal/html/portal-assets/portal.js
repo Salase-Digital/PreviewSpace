@@ -28,7 +28,7 @@ function reset() {
 }
 
 async function checkPreview(number, signal) {
-  const response = await fetch(`/pr-${number}/health`, {
+  const response = await fetch(`https://previews.previewspace-salase.duckdns.org/pr-${number}/health`, {
     cache: "no-store",
     credentials: "omit",
     redirect: "manual",
@@ -103,5 +103,13 @@ byId("copy-link").addEventListener("click", async () => {
   } else {
     urlField.select();
     byId("copy-status").textContent = "Kopiëren lukte niet. De link is geselecteerd, zodat je hem zelf kunt kopiëren.";
+  }
+});
+
+const buildPanel = byId("build-preview");
+buildPanel.addEventListener("toggle", () => {
+  const frame = byId("team-form");
+  if (buildPanel.open && !frame.hasAttribute("src")) {
+    frame.src = frame.dataset.src;
   }
 });
