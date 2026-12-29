@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Zoek de actieve preview van een pull request van PreviewSpace.">
+  <meta name="description" content="Maak of zoek een preview van een pull request van PreviewSpace.">
   <title>PreviewSpace</title>
   <link rel="icon" href="/portal-assets/salase-icon.svg">
   <link rel="stylesheet" href="/portal-assets/portal.css">
@@ -17,9 +17,16 @@
   </header>
 
   <main>
-    <p class="intro">Elke pull request kan een eigen preview krijgen. Vul het nummer in om te zien of die nu draait.</p>
+    <p class="intro">Maak een preview van een pull request of zoek een preview die al draait.</p>
 
-    <form id="search" class="panel" novalidate>
+    <details id="build-preview" class="panel build-panel">
+      <summary>Preview maken of vernieuwen</summary>
+      <iframe id="team-form" data-src="https://team.previewspace-salase.duckdns.org/" title="Preview maken of vernieuwen" allow="clipboard-write"></iframe>
+    </details>
+
+    <details class="panel search-panel">
+      <summary id="search-title">Bestaande preview zoeken</summary>
+      <form id="search" aria-labelledby="search-title" novalidate>
       <label for="pr-number">PR-nummer</label>
       <div class="field">
         <input id="pr-number" type="text" inputmode="numeric" enterkeyhint="search" autocomplete="off"
@@ -42,14 +49,15 @@
         </div>
         <p id="copy-status" role="status"></p>
       </div>
-    </form>
+      </form>
+    </details>
 
     <section class="demo">
       <div>
         <h2>Nog geen PR-nummer?</h2>
         <p>Bekijk de app die op onze server draait.</p>
       </div>
-      <a class="button secondary" href="/demo/">Open voorbeeldapp</a>
+      <a class="button secondary" href="/demo/" target="_blank" rel="noopener">Open voorbeeldapp</a>
     </section>
   </main>
 
