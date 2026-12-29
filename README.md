@@ -1,7 +1,7 @@
 # PreviewSpace
 
 **Salase Digital - Sam, Lars en Senne - DevOps, Thomas More**  
-**Planversie:** 1.0, 4 december 2026. **Projectstand:** De publieke HTTPS-demo draait. Jenkins heeft een geteste image naar GHCR gepubliceerd en heeft via een handmatige job een tijdelijke preview uitgerold en opgeruimd. Uitrol bij het openen, bijwerken en sluiten van pull requests staat nog open. Zie de [voortgang en overdracht](docs/06-voortgang-en-overdracht.md).
+De publieke demo en het teamportaal draaien. Voor een goedgekeurde PR start een teamlid de preview vanuit het portaal. Jenkins test de gekozen commit, bouwt en publiceert een image naar GHCR en rolt de preview uit. De cleanup controleert gesloten en gemergede pull requests.
 
 PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren, image bouwen, eigen URL aanbieden, bijwerken bij nieuwe commits en opruimen bij sluiten of samenvoegen.
 
@@ -27,7 +27,7 @@ PreviewSpace maakt tijdelijke previewomgevingen voor pull requests: controleren,
 
 Ontwikkelteams kunnen wijzigingen bekijken zonder zelf iedere branch lokaal op te zetten. Onze eigen groep demonstreert dit met één kleine Flask-website zonder database. Een eigen URL en versie-identificatie maken zichtbaar welke wijziging draait. Mogelijke tijdwinst en vraag zijn hypotheses, geen bewezen commerciële resultaten.
 
-De basis omvat vertrouwde code uit deze repository, tests, build, deployment, updates, cleanup, monitoring, reproduceerbare infrastructuur en documentatie. Twee gelijktijdige previews is het te bevestigen startvoorstel. Willekeurige externe repositories, onbetrouwbare forks en een uitgebreid beheerdashboard vallen buiten de basis.
+De basis omvat vertrouwde code uit deze repository, tests, build, deployment, updates, cleanup, monitoring, reproduceerbare infrastructuur en documentatie. Voor de demo werken we met maximaal twee gelijktijdige previews. Willekeurige externe repositories, onbetrouwbare forks en een uitgebreid beheerdashboard vallen buiten de basis.
 
 ## Vastgelegde toolset
 
@@ -49,7 +49,7 @@ De basis omvat vertrouwde code uit deze repository, tests, build, deployment, up
 
 Proxmox vervangt publieke cloudhosting. **Lars heeft op 4 december 2026 gemeld dat de docent dit toestaat.** Dit is een door de student gerapporteerde afspraak; geen nieuwe schriftelijke docentbron. AWS en Azure zijn geen vereiste onderdelen van ons ontwerp meer. GitHub en GHCR blijven externe diensten.
 
-De Lenovo is eerder beschreven als model 82R4, Ryzen 7 5700U, 16 GB RAM en 512 GB SSD. Dit is context, geen actuele capaciteitsmeting. De Proxmox-host is operationeel en OpenVPN is eerder extern getest. Toegang tot de nieuwe VM’s via VPN en herstel vanuit de Windows-image vragen nog afzonderlijke controles.
+De Lenovo is eerder beschreven als model 82R4, Ryzen 7 5700U, 16 GB RAM en 512 GB SSD. Dit is context, geen actuele capaciteitsmeting. De Proxmox-host is operationeel en OpenVPN is eerder extern getest. Voor Senne is Jenkins via OpenVPN zonder SSH-tunnel bevestigd.
 
 ## Fasen en samenwerking
 
@@ -85,11 +85,11 @@ We gebruiken AI voor uitleg, voorstellen, foutanalyse en ondersteuning bij docum
 
 ## Oplevering
 
-De eindversie moet PR openen, bijwerken en sluiten aantoonbaar verwerken, twee previews gescheiden houden, falende builds blokkeren, monitoring tonen en een heropbouw plus restore demonstreren. Zie de [testmatrix](docs/05-validatieplan.md). Installeren, configureren, testen en indienen zijn afzonderlijke statussen.
+- Open de [publieke PreviewSpace-homepage](https://previewspace-salase.duckdns.org/) voor de demo en het teamportaal.
+- Bekijk het [testbewijs](docs/05-validatieplan.md#eindvalidatie-op-basis-van-0c7ef05) en de [overdracht](docs/06-voortgang-en-overdracht.md) voor de uitgevoerde proeven en beperkingen.
+- Volg [issue #6](https://github.com/Salase-Digital/PreviewSpace/issues/6) voor de documentatie, PowerPoint, demorepetitie en indiening.
 
-Backups op dezelfde SSD helpen tegen configuratiefouten, maar dekken geen SSD-/hostverlies. Twee herstelpunten en circa 150 GB zijn het gekozen beleid en een voorlopige opslagraming; capaciteit eerst meten.
-
-Exacte VM-indeling, versies, Terraform-provider/state, DNS/HTTPS, Jenkins-triggers en rechten worden tijdens de betreffende fase getest en vastgelegd. De monitoringcode staat op main via PR #18. De Flask-app is getest in PR #19. De platformcode staat voorlopig op de Management-VM.
+De backups staan lokaal op de Proxmox-host. Volledig herstel na hostverlies, volledige live heropbouw en een derde gelijktijdige preview zijn niet aangetoond.
 
 ## Later mogelijke extra’s
 
