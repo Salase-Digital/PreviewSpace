@@ -1,0 +1,17 @@
+<!-- Icons of the homepage: portal.css uses them as masks, one per fragment, such
+     as icons.svg#search. No <style> here, because the page only allows style
+     files. Source: Lucide 1.96.0, license in LICENSE-lucide.txt (ISC, parts MIT). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <view id="create" viewBox="0 0 24 24"/>
+  <g transform="translate(0 0)"><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M13 6h3a2 2 0 0 1 2 2v3"/><path d="M18 15v6"/><path d="M21 18h-6"/></g>
+  <view id="search" viewBox="0 24 24 24"/>
+  <g transform="translate(0 24)"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>
+  <view id="rocket" viewBox="0 48 24 24"/>
+  <g transform="translate(0 48)"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g>
+  <view id="chevron" viewBox="0 72 24 24"/>
+  <g transform="translate(0 72)"><path d="m6 9 6 6 6-6"/></g>
+  <view id="arrow" viewBox="0 96 24 24"/>
+  <g transform="translate(0 96)"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g>
+  <view id="copy" viewBox="0 120 24 24"/>
+  <g transform="translate(0 120)"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></g>
+</svg>

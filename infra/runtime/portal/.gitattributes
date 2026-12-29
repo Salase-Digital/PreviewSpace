@@ -1,0 +1,2 @@
+# infra/runtime treats every file as text, which would damage a font.
+*.woff2 binary
