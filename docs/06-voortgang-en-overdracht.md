@@ -137,3 +137,11 @@ Codex bereidde in opdracht van Senne op basis van main `0d49bd2` een wijziging v
 - De Prometheus-consolelink naar Grafana op poort 3000 liep vast; toegang via de interne HTTPS-proxy werkte. Stem live wijzigingen aan configuratie en proxy af met Lars.
 - De lokale T14-pollingcorrectie is met twee fictieve previews op een afzonderlijke Docker-engine getest: eerst 10 controles en na uitbreiding met actieve targets en `up` 14 controles geslaagd; zie het [testbewijs met hashes en beperkingen](bewijs/T14-lokale-proef-2026-12-27.md). De oorspronkelijke Docker Desktop-containers zijn ongemoeid gelaten.
 - Open: gezamenlijke alertcyclus met Lars voor een echte tijdelijke preview, inclusief herstel en cleanup, commit en Jenkins-run. Test daarna apart scrape-uitval en ontbrekende probegegevens voordat de previewtellers en statusweergave als correct worden beschouwd.
+
+## Overdracht na de technische eindvalidatie
+
+- De geteste homepageversie is `0c7ef05`. [PR #50](https://github.com/Salase-Digital/PreviewSpace/pull/50) legde de resultaten en beperkingen vast in het [validatieplan](05-validatieplan.md#eindvalidatie-op-basis-van-0c7ef05).
+- De demonstratie gebruikt maximaal twee gelijktijdige previews. T02 omvat een geïsoleerde Terraform-proef met een herhaalplan en Ansible-syntax- en doelcontrole. De volledige APT-run valt buiten de opleverproef.
+- Senne bevestigde Jenkins-toegang en zijn teamlogin. Voor Sam blijft eigen verificatie open. De opruiming van de tijdelijke Terraform-rechten en proef-VM is nog niet bevestigd.
+- Werk eerst de opleverdocumentatie en PowerPoint af onder [issue #6](https://github.com/Salase-Digital/PreviewSpace/issues/6). Bereid daarna in een aparte sessie de presentatievolgorde, sprekers, demoaccounts, laptop en tabbladen, repetitie en uitwijkmateriaal voor.
+- Controleer de inleververeisten en bevestig de daadwerkelijke indiening afzonderlijk in issue #6.

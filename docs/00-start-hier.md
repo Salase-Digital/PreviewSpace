@@ -1,6 +1,6 @@
 # Start hier - projectteam
 
-**Basisversie 1.0 - 4 december 2026.** Dit is een uitvoeringsplan, geen bewijs dat de software al draait.
+Start bij de [actuele projectstand](../README.md), het [testbewijs](05-validatieplan.md) en de [overdracht](06-voortgang-en-overdracht.md). Het oorspronkelijke faseplan blijft beschikbaar als referentie.
 
 ## Leesvolgorde
 
@@ -15,7 +15,7 @@
 
 ## Ondersteuning inschakelen met projectcontext
 
-> We bouwen PreviewSpace voor het Thomas More DevOps-project als team Salase Digital (Sam, Lars en Senne). Lees eerst AGENTS.md en docs/00-start-hier.md in de actuele repository. Proxmox op Lars’ Lenovo vervangt cloudhosting; Lars meldt toestemming van de docent. De stack is vastgelegd; de inrichting nog niet. Werk aan de afgesproken fase/issue, controleer eerst actuele code en voortgang en beweer niet dat geplande taken al getest zijn. Voer geen installatie of destructieve hostwijziging uit als de vraag alleen over planning gaat. Houd secrets buiten Git en werk met review.
+> We bouwen PreviewSpace voor het Thomas More DevOps-project als team Salase Digital (Sam, Lars en Senne). Lees eerst AGENTS.md en docs/00-start-hier.md in de actuele repository. Proxmox op Lars’ Lenovo vervangt cloudhosting; Lars meldt toestemming van de docent. Raadpleeg de actuele README, het validatieplan en de overdracht voor de ingerichte diensten en teststatus. Werk aan de afgesproken fase/issue, controleer eerst actuele code en voortgang en beweer niet dat geplande taken al getest zijn. Voer geen installatie of destructieve hostwijziging uit als de vraag alleen over planning gaat. Houd secrets buiten Git en werk met review.
 
 De groepsleden blijven uitvoerder en inhoudelijk verantwoordelijk. Geef bij gebruik van Codex of Claude je eigen concrete taak en gewenste begeleiding door. Laat voorstellen toelichten, controleer wijzigingen en voer de relevante tests uit. Zie ook [AGENTS.md](../AGENTS.md) voor de aanvullende instructies aan hulpmiddelen.
 
