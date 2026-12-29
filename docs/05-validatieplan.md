@@ -55,3 +55,17 @@ Codex testte in opdracht van Senne de voorgestelde previewstatus op een afzonder
 - [ ] Individuele bijdragen en reviews traceerbaar.
 - [ ] Presentatie en live demo geoefend; beperkingen eerlijk benoemd.
 - [ ] Release/commit en links vastgelegd; indiening afzonderlijk bevestigd.
+
+## Eindvalidatie op basis van `0c7ef05`
+
+| Proef | Resultaat en bewijs | Beperking |
+| --- | --- | --- |
+| T02 – heropbouw | Terraform maakte één proef-VM (9104) aan uit template 9000. Het volgende plan gaf `No changes`. Ubuntu startte geïsoleerd en kreeg na herstart een nieuwe boot-ID. Op de management-VM gaf Ansible een geldige syntax en selecteerde alleen `ps-t02-rebuild`. | De APT-update op de geïsoleerde VM en volledige heropbouw van alle diensten zijn niet uitgevoerd. De APT-proef is buiten de resterende demonstratiescope geplaatst. |
+| T06 – falende tests | [Test-PR #48](https://github.com/Salase-Digital/PreviewSpace/pull/48), Jenkins-build 24. Pytest faalde bewust. Imagebouw, publicatie en uitrol werden overgeslagen en beide preview-healthroutes gaven 404. | De proef gebruikte een bewust falende pytest. |
+| T11 – sluiten tijdens build | [Test-PR #49](https://github.com/Salase-Digital/PreviewSpace/pull/49). De job weigerde de gesloten PR bij de controle vlak vóór uitrol. Beide preview-healthroutes gaven 404. | Het venster tussen de laatste controle en uitrol is niet apart getest. |
+| T12 – derde preview | Voor de demo werken we met hoogstens twee gelijktijdige previews. | Een derde preview is bewust niet getest en er is geen technische limiet aangetoond. |
+| T15 – backup en restore | Geplande nachtelijke job gaf TASK OK. Op de lokale opslag stonden twee generaties per project-VM. Een backup van VM 103 werd eerder teruggezet als geïsoleerde VM. Het herstelde systeem startte en de lokale Grafana-healthcheck gaf database OK. | De backups staan op dezelfde Proxmox-host. Volledig herstel na verlies van de host is niet getest. |
+| T16 – herstart en capaciteit | Senne rapporteerde in een geïsoleerde monitoringstack 6/6 geslaagde controles na containerherstart, met behouden samples en één gemiste scrape. Proxmox-uitvoer toont boot en reboot van de afzonderlijke proef-VM en 2,7 GiB beschikbaar RAM op de host na die herstart. | Een herstart van de volledige live stack en belasting met een derde preview zijn niet getest. |
+| Teamtoegang | Senne bevestigde toegang tot Jenkins na de VPN-wijziging en kon met zijn teamlogin het PR-formulier openen. Sam kreeg dezelfde rechten en VPN-inrichting. | Sams persoonlijke controle en een previewstart met een nieuw teamaccount zijn nog niet bevestigd. |
+
+Bij de afsluitende alleen-lezen controle antwoordden de homepage, demo-health, Grafana-health en Jenkins-login met HTTP 200. Het teampaneel gaf zonder login HTTP 401. Codex voerde die HTTP-controles uit en bundelde de testresultaten op basis van de door het team aangeleverde uitvoer.
