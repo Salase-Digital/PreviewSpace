@@ -1,5 +1,7 @@
 # Architectuur en verbindingen
 
+**Ontwerp- en planningscontext.** Zie [Actuele projectstand en bewijs](13-actuele-projectstand.md) voor de opstelling en keuzes die inmiddels zijn gerealiseerd.
+
 ## Vast ontwerpprincipe
 
 Proxmox beheert Ubuntu Server LTS-VM’s. Docker draait binnen geschikte Ubuntu-VM’s. Een preview is een Compose-project per pull request, niet automatisch een nieuwe Proxmox-VM. Terraform beheert blijvende VM-infrastructuur; Ansible configureert Ubuntu en services. Jenkins verwerkt codewijzigingen en lifecycle. GitHub/GHCR blijven externe diensten; er wordt geen AWS/Azure-hosting gebruikt.

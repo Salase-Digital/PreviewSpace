@@ -1,5 +1,7 @@
 # PreviewSpace
 
+**Voor documentatie en presentatie:** [Actuele projectstand en bewijs](docs/13-actuele-projectstand.md).
+
 **Salase Digital - Sam, Lars en Senne - DevOps, Thomas More**  
 De publieke demo en het teamportaal draaien. Voor een goedgekeurde PR start een teamlid de preview vanuit het portaal. Jenkins test de gekozen commit, bouwt en publiceert een image naar GHCR en rolt de preview uit. De cleanup controleert gesloten en gemergede pull requests.
 
