@@ -121,6 +121,16 @@ Codex bereidde in opdracht van Senne op basis van main `0d49bd2` een wijziging v
 6. **Volgende taak:** Lars beoordeelt het ontwerp. Daarna volgt dezelfde stijl op de homepage, in een aparte wijziging.
 7. **Besluiten en reviewer:** Lars en Senne vonden een eerste versie te veel op standaard-Grafana lijken; dit is de tweede versie. Reviewer is Lars. Nog geen review van deze versie.
 
+## Aanvulling - 29 december 2026: homepage in de stijl van Grafana (P08)
+
+1. **Begintoestand en doel:** het Grafana-design uit [PR #45](https://github.com/Salase-Digital/PreviewSpace/pull/45) staat in main. De homepage krijgt dezelfde stijl, zonder wijziging aan de werking. De live homepage is nieuwer dan main: `index.html`, `portal.css`, `portal.js` en `nginx.conf` verschillen, en die versie staat in geen enkele branch.
+2. **Gewijzigd:** `portal.css`, met DM Sans, pictogrammen en licenties in `infra/runtime/portal/html/portal-assets/`. Een `.gitattributes` in de portalmap beschermt het lettertype. De [handleiding](../infra/runtime/portal/README.md) kreeg een stuk over de vormgeving. `index.html`, `portal.js`, `nginx.conf`, Compose, routes, Jenkins, Grafana en het teampaneel zijn niet gewijzigd.
+3. **Geïnstalleerd/geconfigureerd:** niets op de VM's.
+4. **Controles:** werking vergeleken met de oude stijl, browser- en routeproef, contrast, toetsenbord en schermgroottes; zie [bewijs](bewijs/P08-homepage-design-2026-12-29.md). Uitgevoerd door Claude in opdracht van Senne.
+5. **Open:** de live bestanden moeten eerst in main staan, anders verdwijnt bij een uitrol de kaart met het teampaneel. DM Sans heeft `font-src 'self'` nodig in `nginx.conf`. Het teampaneel op het andere domein houdt zijn eigen stijl; dat is een aparte wijziging in `infra/preview-trigger/static/`.
+6. **Volgende taak:** Lars beoordeelt de screenshots en de diff. Daarna spreken Lars en Senne de PR, de merge en de uitrol af.
+7. **Besluiten en reviewer:** reviewer is Lars. Nog geen review.
+
 ## Aanvulling - 27 december 2026: monitoringreview en T14
 
 - Codex controleerde in opdracht van Senne Grafana en Prometheus live: één geregistreerd hosttarget voor monitoring was UP; VPN, runtime, test en CI ontbraken in de actieve hostlijst. Er waren geen actieve previewtargets; vijf alertregels waren inactief. Dit is een momentopname en bewijst niet dat ontbrekende VM's uitstaan.
