@@ -1,5 +1,7 @@
 # Start hier - projectteam
 
+**Bron voor de oplevering:** [Actuele projectstand en bewijs](13-actuele-projectstand.md).
+
 Start bij de [actuele projectstand](../README.md), het [testbewijs](05-validatieplan.md) en de [overdracht](06-voortgang-en-overdracht.md). Het oorspronkelijke faseplan blijft beschikbaar als referentie.
 
 ## Leesvolgorde

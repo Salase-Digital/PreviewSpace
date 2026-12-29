@@ -1,5 +1,7 @@
 # Besluiten en open uitvoeringskeuzes
 
+**Ontwerp- en planningscontext.** Zie [Actuele projectstand en bewijs](13-actuele-projectstand.md) voor de opstelling en keuzes die inmiddels zijn gerealiseerd.
+
 ## Vastgelegd door Lars in het projectgesprek
 
 | Onderdeel | Vastgelegde keuze |
